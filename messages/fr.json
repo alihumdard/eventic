@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "title": "EvenTIC — Billetterie en ligne",
+    "description": "Achetez vos billets d'événements au Niger et payez avec Wave, Airtel Money, NITA ou AMANA."
+  },
+  "common": {
+    "appName": "EvenTIC",
+    "loading": "Chargement…",
+    "retry": "Réessayer",
+    "back": "Retour",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "currency": "FCFA",
+    "comingSoon": "Bientôt disponible"
+  },
+  "nav": {
+    "home": "Accueil",
+    "events": "Événements",
+    "organizers": "Organisateurs",
+    "about": "À propos",
+    "contact": "Contact",
+    "login": "Connexion",
+    "register": "Créer un compte",
+    "logout": "Déconnexion",
+    "dashboard": "Mon espace",
+    "language": "Langue"
+  },
+  "roles": {
+    "buyer": "Acheteur",
+    "organizer": "Organisateur",
+    "box_office": "Guichet",
+    "gate": "Contrôle d'accès",
+    "super_admin": "Super administrateur"
+  },
+  "categories": {
+    "festival": "Festival",
+    "concert": "Concert",
+    "conference": "Conférence",
+    "sport": "Sport",
+    "theatre": "Théâtre",
+    "other": "Autre"
+  },
+  "payments": {
+    "wave": "Wave",
+    "airtel": "Airtel Money",
+    "nita": "NITA",
+    "amana": "AMANA",
+    "cash": "Espèces"
+  },
+  "errors": {
+    "generic": "Une erreur est survenue. Veuillez réessayer.",
+    "network": "Impossible de joindre le serveur. Vérifiez votre connexion.",
+    "notFoundTitle": "Page introuvable",
+    "notFoundText": "La page que vous cherchez n'existe pas ou a été déplacée.",
+    "backHome": "Retour à l'accueil",
+    "forbidden": "Vous n'avez pas accès à cette page."
+  },
+  "setup": {
+    "title": "La plateforme EvenTIC est en place",
+    "subtitle": "Base technique de la semaine 1 : API Laravel, i18n FR/EN et authentification. Les écrans arrivent étape par étape.",
+    "apiOk": "API connectée : {count} événements publiés",
+    "apiDown": "API injoignable. Lancez « php artisan serve » dans backend/."
+  }
+}

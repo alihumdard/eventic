@@ -1,0 +1,58 @@
+// Shapes returned by the Laravel API (/api/v1).
+
+export type Role = "buyer" | "organizer" | "box_office" | "gate" | "super_admin";
+
+export interface User {
+  id: number;
+  name: string;
+  email: string;
+  phone: string | null;
+  locale: "fr" | "en";
+  role: Role;
+  status: "active" | "suspended";
+  email_verified: boolean;
+  organizer?: { id: number; name: string; status: "pending" | "verified" | "suspended" } | null;
+}
+
+export interface TicketCategory {
+  id: number;
+  name: string;
+  description: string | null;
+  price: number;
+  remaining: number;
+  sold_out: boolean;
+}
+
+export interface EventSummary {
+  id: number;
+  slug: string;
+  title: string;
+  description: string | null;
+  category: string;
+  venue_name: string;
+  venue_address: string | null;
+  city: string;
+  starts_at: string;
+  ends_at: string | null;
+  poster_url: string | null;
+  is_featured: boolean;
+  is_on_sale: boolean;
+  max_tickets_per_order: number;
+  price_from: number | null;
+  currency: string;
+  organizer?: { name: string; slug: string };
+  ticket_categories?: TicketCategory[];
+}
+
+export interface Paginated<T> {
+  data: T[];
+  meta: { current_page: number; last_page: number; total: number; per_page: number };
+}
+
+export interface HomeData {
+  featured: EventSummary[];
+  upcoming: EventSummary[];
+  categories: Record<string, number>;
+  testimonials: { author_name: string; author_role: string | null; quote: string }[];
+  partners: { name: string; logo_path: string; url: string | null }[];
+}

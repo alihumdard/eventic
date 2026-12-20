@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "title": "EvenTIC — Online ticketing",
+    "description": "Buy event tickets in Niger and pay with Wave, Airtel Money, NITA or AMANA."
+  },
+  "common": {
+    "appName": "EvenTIC",
+    "loading": "Loading…",
+    "retry": "Try again",
+    "back": "Back",
+    "save": "Save",
+    "cancel": "Cancel",
+    "currency": "FCFA",
+    "comingSoon": "Coming soon"
+  },
+  "nav": {
+    "home": "Home",
+    "events": "Events",
+    "organizers": "Organizers",
+    "about": "About",
+    "contact": "Contact",
+    "login": "Log in",
+    "register": "Sign up",
+    "logout": "Log out",
+    "dashboard": "My account",
+    "language": "Language"
+  },
+  "roles": {
+    "buyer": "Buyer",
+    "organizer": "Organizer",
+    "box_office": "Box office",
+    "gate": "Gate staff",
+    "super_admin": "Super admin"
+  },
+  "categories": {
+    "festival": "Festival",
+    "concert": "Concert",
+    "conference": "Conference",
+    "sport": "Sport",
+    "theatre": "Theatre",
+    "other": "Other"
+  },
+  "payments": {
+    "wave": "Wave",
+    "airtel": "Airtel Money",
+    "nita": "NITA",
+    "amana": "AMANA",
+    "cash": "Cash"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "network": "Cannot reach the server. Check your connection.",
+    "notFoundTitle": "Page not found",
+    "notFoundText": "The page you are looking for does not exist or has moved.",
+    "backHome": "Back to home",
+    "forbidden": "You do not have access to this page."
+  },
+  "setup": {
+    "title": "The EvenTIC platform is set up",
+    "subtitle": "Week 1 foundation: Laravel API, FR/EN i18n and authentication. Screens come next, step by step.",
+    "apiOk": "API connected: {count} published events",
+    "apiDown": "API unreachable. Run “php artisan serve” in backend/."
+  }
+}
