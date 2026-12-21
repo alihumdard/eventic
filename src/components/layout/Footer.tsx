@@ -65,12 +65,12 @@ export async function Footer() {
           </div>
         ))}
 
-        <div className="md:col-span-3 lg:col-span-1">
+        <div className="col-span-2 md:col-span-3 lg:col-span-1">
           <h3 className="font-display text-sm font-bold text-white">{t("availableIn")}</h3>
-          <div className="mt-4 max-w-56">
+          <div className="mt-4 max-w-60">
             <LanguageSwitcher variant="full" />
           </div>
-          <PaymentLogos size="sm" className="mt-5 max-w-64" />
+          <PaymentLogos size="sm" className="mt-5 max-w-sm lg:max-w-64" />
         </div>
       </div>
 

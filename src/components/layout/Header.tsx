@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import {
-  ArrowRight,
   CalendarDays,
   ChevronDown,
   House,
@@ -246,19 +245,19 @@ function MobileItem({
   }, [visible]);
   const Icon = item.icon;
   const base = cn(
-    "group flex w-full items-center gap-3 rounded-xl px-3 py-3 text-[15px] font-semibold transition-colors",
+    "group flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-[15px] font-semibold transition-colors",
     active ? "bg-brand-50 text-brand-700" : "text-ink-800 hover:bg-ink-50",
   );
   const icon = (
     <span
       className={cn(
-        "grid size-9 shrink-0 place-items-center rounded-lg transition-colors",
+        "grid size-8 shrink-0 place-items-center rounded-lg transition-colors",
         active
           ? "bg-brand-600 text-white"
           : "bg-brand-50 text-brand-600 group-hover:bg-brand-100",
       )}
     >
-      <Icon className="size-[18px]" aria-hidden />
+      <Icon className="size-4" aria-hidden />
     </span>
   );
   // Items slide in one after another when the drawer opens.
@@ -432,7 +431,7 @@ export function Header() {
 
       {/* ---- Main bar ---- */}
       <div className="border-b border-ink-100 bg-white shadow-[0_1px_8px_rgb(30_10_69/0.04)]">
-        <div className="container-page flex h-[72px] items-center gap-6">
+        <div className="container-page flex h-16 items-center gap-6 lg:h-[72px]">
           <div className="flex shrink-0 items-center gap-4">
             <Logo />
             <span
@@ -516,14 +515,10 @@ export function Header() {
             open ? "translate-x-0" : "translate-x-full",
           )}
         >
-          {/* Drawer head */}
-          <div className="relative overflow-hidden bg-brand-gradient px-5 pb-5 pt-4 text-white sm:rounded-tl-3xl">
+          {/* Drawer head (compact, so everything fits on one phone screen without scrolling) */}
+          <div className="relative overflow-hidden bg-brand-gradient px-5 py-3.5 text-white sm:rounded-tl-3xl">
             <div
-              className="absolute -right-10 -top-10 size-40 rounded-full bg-white/10"
-              aria-hidden
-            />
-            <div
-              className="absolute -bottom-16 right-16 size-32 rounded-full bg-white/5"
+              className="absolute -right-10 -top-12 size-36 rounded-full bg-white/10"
               aria-hidden
             />
             <div className="relative flex items-center justify-between">
@@ -532,19 +527,16 @@ export function Header() {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label={th("close")}
-                className="grid size-10 place-items-center rounded-full bg-white/15 text-white transition hover:rotate-90 hover:bg-white/25"
+                className="grid size-9 place-items-center rounded-full bg-white/15 text-white transition hover:rotate-90 hover:bg-white/25"
               >
                 <X className="size-5" />
               </button>
             </div>
-            <p className="relative mt-3 text-[13px] text-brand-100">
-              {th("platform")}
-            </p>
           </div>
 
-          {/* Links */}
-          <nav className="flex-1 overflow-y-auto px-3 py-4" aria-label="Mobile">
-            <div className="flex flex-col gap-1">
+          {/* Links (scrolls only if a sub-menu makes it too long) */}
+          <nav className="flex-1 overflow-y-auto px-3 py-3" aria-label="Mobile">
+            <div className="flex flex-col gap-0.5">
               {nav.map((item, i) => (
                 <MobileItem
                   key={item.label}
@@ -557,41 +549,42 @@ export function Header() {
               ))}
             </div>
 
-            <div className="mx-2 mt-5 border-t border-ink-100 pt-5">
+            <div className="mx-1 mt-3 border-t border-ink-100 pt-3">
               <LanguageSwitcher variant="segmented" />
             </div>
 
-            <div className="mx-2 mt-5 space-y-2.5 text-sm text-ink-600">
+            {/* Phone, email and social links as one row of round icons */}
+            <div className="mx-1 mt-3 flex flex-wrap items-center gap-2">
               <a
                 href={`tel:${site.phone.replace(/\s/g, "")}`}
-                className="flex items-center gap-3 hover:text-brand-700"
+                aria-label={site.phone}
+                className="grid size-9 place-items-center rounded-full bg-brand-50 text-brand-700 transition hover:bg-brand-100"
               >
-                <Phone className="size-4 text-brand-600" aria-hidden />
-                {site.phone}
+                <Phone className="size-4" aria-hidden />
               </a>
               <a
                 href={`mailto:${site.email}`}
-                className="flex items-center gap-3 hover:text-brand-700"
+                aria-label={site.email}
+                className="grid size-9 place-items-center rounded-full bg-brand-50 text-brand-700 transition hover:bg-brand-100"
               >
-                <Mail className="size-4 text-brand-600" aria-hidden />
-                {site.email}
+                <Mail className="size-4" aria-hidden />
               </a>
-              <SocialLinks className="pt-1 text-brand-700" />
+              <span className="mx-1 h-5 w-px bg-ink-200" aria-hidden />
+              <SocialLinks className="gap-3 text-brand-700" />
             </div>
           </nav>
 
-          {/* Actions */}
-          <div className="grid gap-2.5 border-t border-ink-100 bg-ink-50/60 p-4">
-            <ButtonLink href={createHref} className="h-12 w-full">
-              {th("createEvent")}
-              <ArrowRight className="size-4" aria-hidden />
-            </ButtonLink>
+          {/* Actions, side by side */}
+          <div className="grid grid-cols-2 gap-2.5 border-t border-ink-100 bg-ink-50/60 p-3.5">
             <ButtonLink
               href={accountHref}
               variant="outline"
-              className="h-12 w-full bg-white"
+              className="h-11 w-full bg-white px-2 text-sm"
             >
               {accountLabel}
+            </ButtonLink>
+            <ButtonLink href={createHref} className="h-11 w-full px-2 text-sm">
+              {th("createEvent")}
             </ButtonLink>
           </div>
         </aside>

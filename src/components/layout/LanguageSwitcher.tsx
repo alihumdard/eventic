@@ -72,7 +72,7 @@ export function LanguageSwitcher({
               aria-checked={on}
               onClick={() => choose(l)}
               className={cn(
-                "flex h-10 items-center justify-center gap-2 rounded-lg text-sm font-semibold transition-all",
+                "flex h-9 items-center justify-center gap-2 rounded-lg text-sm font-semibold transition-all",
                 on
                   ? "bg-white text-brand-700 shadow-sm"
                   : "text-ink-600 hover:text-ink-900",

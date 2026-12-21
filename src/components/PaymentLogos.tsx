@@ -22,14 +22,14 @@ export function PaymentLogos({ size = "md", className }: { size?: "sm" | "md"; c
           key={p.key}
           className={cn(
             "flex items-center justify-center rounded-xl bg-white shadow-sm",
-            size === "md" ? "h-14 border border-ink-100 px-6" : "h-11 rounded-lg px-1.5",
+            size === "md" ? "h-14 border border-ink-100 px-6" : "h-12 rounded-lg px-2 lg:h-11 lg:px-1.5",
           )}
         >
           <Image
             src={p.logo}
             alt={p.label}
             sizes={size === "md" ? "120px" : "64px"}
-            className={cn("w-auto object-contain", size === "md" ? "h-8" : "h-6")}
+            className={cn("w-auto object-contain", size === "md" ? "h-8" : "h-auto max-h-7 w-full lg:max-h-6")}
           />
         </li>
       ))}
