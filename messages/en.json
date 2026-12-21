@@ -287,5 +287,55 @@
       "security": "On-site security",
       "seating": "Seated venue"
     }
+  },
+  "about": {
+    "metaTitle": "About us",
+    "metaDescription": "EvenTIC, the bilingual ticketing platform to create, manage and sell tickets online and on site, with secure QR access control.",
+    "breadcrumb": "About us",
+    "titleA": "About",
+    "titleB": "EvenTIC",
+    "heroText": "A modern, bilingual event ticketing platform that helps organizers create, manage and sell event tickets online and on site, with secure QR access control.",
+    "ctaCreate": "Create your event",
+    "ctaEvents": "Browse events",
+    "missionTitle": "Our mission",
+    "missionText": "To make event ticketing simple, secure and accessible for everyone, from organizers to attendees, through a reliable, bilingual and easy-to-use platform.",
+    "mission": [
+      "Simplify event management and ticket sales",
+      "Provide secure and seamless entry with QR codes",
+      "Support both online and on-site (box office) ticketing",
+      "Deliver a great experience for organizers and audiences"
+    ],
+    "solutionsTitle": "Our solutions",
+    "solutionsText": "A complete ticketing ecosystem for all types of events.",
+    "solutions": {
+      "events": "Event management",
+      "online": "Online ticketing",
+      "pos": "Box office (POS)",
+      "access": "Access control (QR)",
+      "reports": "Sales & reports",
+      "bilingual": "Bilingual platform (FR/EN)"
+    },
+    "valuesTitle": "Our values",
+    "valuesText": "The principles that drive everything we do.",
+    "values": {
+      "security": {
+        "title": "Security",
+        "text": "Trusted, fraud-resistant ticketing with QR validation."
+      },
+      "reliability": {
+        "title": "Reliability",
+        "text": "A stable, high-performance platform you can count on."
+      },
+      "simplicity": {
+        "title": "Simplicity",
+        "text": "Easy to use for organizers, staff and attendees."
+      },
+      "inclusivity": {
+        "title": "Inclusivity",
+        "text": "Accessible, bilingual and built for diverse audiences."
+      }
+    },
+    "bannerTitle": "Ready to host your next event?",
+    "bannerText": "Create, manage and sell tickets with EvenTIC today."
   }
 }

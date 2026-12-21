@@ -31,7 +31,7 @@ export async function CategoryChips({ filters }: { filters: EventFilters }) {
 
   return (
     <nav aria-label={t("type")} className="-mx-4 overflow-x-auto px-4 py-1 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
-      <ul className="flex w-max gap-3 pr-4 sm:pr-0 lg:grid lg:w-auto lg:grid-cols-8">
+      <ul className="flex w-max gap-3 lg:grid lg:w-auto lg:grid-cols-8">
         {tiles.map(({ key, icon: Icon, href, active }) => (
           <li key={key} className="shrink-0">
             <Link
@@ -39,7 +39,7 @@ export async function CategoryChips({ filters }: { filters: EventFilters }) {
               scroll={false}
               aria-current={active ? "true" : undefined}
               className={cn(
-                "flex h-[76px] min-w-[96px] flex-col items-center justify-center gap-1.5 rounded-2xl border px-3 text-sm font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2",
+                "flex h-[76px] min-w-[96px] flex-col items-center justify-center gap-1.5 rounded-2xl border px-3 text-sm font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-300",
                 active
                   ? "border-brand-600 bg-gradient-to-br from-brand-600 to-fuchsia-600 text-white"
                   : "border-ink-200 bg-white text-ink-700 hover:border-brand-400 hover:bg-brand-50/50 hover:text-brand-700",

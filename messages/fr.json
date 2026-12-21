@@ -287,5 +287,55 @@
       "security": "Sécurité sur place",
       "seating": "Places assises"
     }
+  },
+  "about": {
+    "metaTitle": "À propos",
+    "metaDescription": "EvenTIC, la plateforme bilingue de billetterie pour créer, gérer et vendre vos billets en ligne et au guichet, avec un contrôle d'accès QR sécurisé.",
+    "breadcrumb": "À propos",
+    "titleA": "À propos de",
+    "titleB": "EvenTIC",
+    "heroText": "Une plateforme de billetterie moderne et bilingue qui aide les organisateurs à créer, gérer et vendre leurs billets en ligne et sur place, avec un contrôle d'accès QR sécurisé.",
+    "ctaCreate": "Créer votre événement",
+    "ctaEvents": "Voir les événements",
+    "missionTitle": "Notre mission",
+    "missionText": "Rendre la billetterie simple, sûre et accessible à tous, des organisateurs au public, grâce à une plateforme fiable, bilingue et facile à utiliser.",
+    "mission": [
+      "Simplifier la gestion des événements et la vente de billets",
+      "Offrir une entrée rapide et sécurisée grâce aux codes QR",
+      "Gérer la vente en ligne et au guichet (box office)",
+      "Offrir une belle expérience aux organisateurs et au public"
+    ],
+    "solutionsTitle": "Nos solutions",
+    "solutionsText": "Un écosystème de billetterie complet pour tous types d'événements.",
+    "solutions": {
+      "events": "Gestion des événements",
+      "online": "Billetterie en ligne",
+      "pos": "Guichet (POS)",
+      "access": "Contrôle d'accès (QR)",
+      "reports": "Ventes et rapports",
+      "bilingual": "Plateforme bilingue (FR/EN)"
+    },
+    "valuesTitle": "Nos valeurs",
+    "valuesText": "Les principes qui guident tout ce que nous faisons.",
+    "values": {
+      "security": {
+        "title": "Sécurité",
+        "text": "Des billets fiables et infalsifiables, validés par QR."
+      },
+      "reliability": {
+        "title": "Fiabilité",
+        "text": "Une plateforme stable et performante sur laquelle compter."
+      },
+      "simplicity": {
+        "title": "Simplicité",
+        "text": "Facile à utiliser pour les organisateurs, le personnel et le public."
+      },
+      "inclusivity": {
+        "title": "Inclusion",
+        "text": "Accessible, bilingue et pensée pour tous les publics."
+      }
+    },
+    "bannerTitle": "Prêt à organiser votre prochain événement ?",
+    "bannerText": "Créez, gérez et vendez vos billets avec EvenTIC dès aujourd'hui."
   }
 }
