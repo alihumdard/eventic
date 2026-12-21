@@ -101,20 +101,18 @@ export default async function AboutPage({ params }: Props) {
           placeholder="blur"
           fill
           sizes="100vw"
-          className="-z-10 object-cover object-[72%_top] lg:object-right"
+          className="-z-10 object-cover object-[72%_center] lg:object-right"
         />
         <div
-          className="absolute inset-0 -z-10 bg-gradient-to-b from-brand-950/40 from-10% via-brand-950/70 via-45% to-brand-950/95 lg:bg-gradient-to-r lg:from-brand-950/95 lg:from-25% lg:via-brand-950/50 lg:via-50% lg:to-transparent"
+          className="absolute inset-0 -z-10 bg-gradient-to-b from-brand-950/55 via-brand-950/50 to-brand-950/80 lg:bg-gradient-to-r lg:from-brand-950/95 lg:from-25% lg:via-brand-950/50 lg:via-50% lg:to-transparent"
           aria-hidden
         />
-        <div className="container-page py-10 sm:py-14 lg:flex lg:min-h-[380px] lg:flex-col lg:justify-center">
+        <div className="container-page flex min-h-[480px] flex-col justify-center py-10 sm:min-h-[440px] sm:py-14 lg:flex lg:min-h-[380px] lg:flex-col lg:justify-center">
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-sm text-brand-200">
             <Link href="/" className="hover:text-white">{nav("home")}</Link>
             <ChevronRight className="size-4 text-brand-400" aria-hidden />
             <span className="text-white">{t("breadcrumb")}</span>
           </nav>
-          {/* Phones: leave the stage and the raised hands visible above the text. */}
-          <div className="h-36 sm:h-44 lg:hidden" aria-hidden />
           <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[56px]">
             {t("titleA")}{" "}
             <span className="bg-gradient-to-r from-fuchsia-400 via-brand-400 to-violet-300 bg-clip-text text-transparent">{t("titleB")}</span>
