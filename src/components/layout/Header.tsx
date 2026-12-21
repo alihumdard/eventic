@@ -15,7 +15,7 @@ import { Logo } from "./Logo";
 type NavLink = { href: string; label: string };
 type NavItem = NavLink & { match?: string; children?: NavLink[] };
 
-const CATEGORIES = ["concert", "festival", "conference", "sport", "theatre"] as const;
+const CATEGORIES = ["concert", "conference", "comedy", "sport", "festival", "theatre"] as const;
 
 function useNav(): NavItem[] {
   const t = useTranslations("nav");

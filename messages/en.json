@@ -48,6 +48,7 @@
     "festival": "Festival",
     "concert": "Concert",
     "conference": "Conference",
+    "comedy": "Comedy",
     "sport": "Sport",
     "theatre": "Theatre",
     "other": "Other"
@@ -161,6 +162,10 @@
       "organizers": "Verified organizers",
       "signedValue": "100%",
       "signed": "Signed and verified QR tickets"
+    },
+    "favorite": {
+      "add": "Add to favourites",
+      "remove": "Remove from favourites"
     }
   },
   "footer": {

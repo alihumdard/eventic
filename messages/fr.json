@@ -48,6 +48,7 @@
     "festival": "Festival",
     "concert": "Concert",
     "conference": "Conférence",
+    "comedy": "Humour",
     "sport": "Sport",
     "theatre": "Théâtre",
     "other": "Autre"
@@ -161,6 +162,10 @@
       "organizers": "Organisateurs vérifiés",
       "signedValue": "100 %",
       "signed": "Billets QR signés et vérifiés"
+    },
+    "favorite": {
+      "add": "Ajouter aux favoris",
+      "remove": "Retirer des favoris"
     }
   },
   "footer": {
