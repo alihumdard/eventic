@@ -420,7 +420,13 @@ export function Header() {
           </div>
 
           <nav className="mx-auto hidden min-[1360px]:block" aria-label="Main">
-            <ul className="flex items-center gap-[clamp(14px,1.5vw,28px)]">
+            {/* English labels are shorter than French ones: wider gaps keep the menu as balanced as in French. */}
+            <ul
+              className={cn(
+                "flex items-center",
+                locale === "en" ? "gap-[clamp(22px,2.4vw,40px)]" : "gap-[clamp(14px,1.5vw,28px)]",
+              )}
+            >
               {nav.map((item) => (
                 <DesktopItem
                   key={item.label}

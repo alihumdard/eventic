@@ -276,7 +276,7 @@ export default async function EventPage({ params }: Props) {
                     return (
                       <li
                         key={h}
-                        className="flex flex-col items-center gap-3 rounded-2xl border border-ink-200 bg-white px-3 py-5 text-center transition-colors hover:border-brand-300 hover:bg-brand-50/40"
+                        className="flex flex-col items-center gap-3 rounded-2xl border border-ink-200 bg-white px-3 py-5 text-center transition duration-300 ease-out hover:-translate-y-1.5 hover:border-brand-300 hover:shadow-[0_14px_30px_rgb(91_33_182/0.14)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                       >
                         <span className="grid size-14 place-items-center rounded-full bg-brand-100 text-brand-600">
                           <Icon className="size-7" strokeWidth={1.7} aria-hidden />

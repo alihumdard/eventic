@@ -101,10 +101,10 @@ export default async function AboutPage({ params }: Props) {
           placeholder="blur"
           fill
           sizes="100vw"
-          className="-z-10 object-cover object-[70%_center] lg:object-right"
+          className="-z-10 object-cover object-[72%_top] lg:object-right"
         />
         <div
-          className="absolute inset-0 -z-10 bg-gradient-to-b from-brand-950/80 via-brand-950/70 to-brand-950/85 lg:bg-gradient-to-r lg:from-brand-950/95 lg:from-25% lg:via-brand-950/50 lg:via-50% lg:to-transparent"
+          className="absolute inset-0 -z-10 bg-gradient-to-b from-brand-950/40 from-10% via-brand-950/70 via-45% to-brand-950/95 lg:bg-gradient-to-r lg:from-brand-950/95 lg:from-25% lg:via-brand-950/50 lg:via-50% lg:to-transparent"
           aria-hidden
         />
         <div className="container-page py-10 sm:py-14 lg:flex lg:min-h-[380px] lg:flex-col lg:justify-center">
@@ -113,6 +113,8 @@ export default async function AboutPage({ params }: Props) {
             <ChevronRight className="size-4 text-brand-400" aria-hidden />
             <span className="text-white">{t("breadcrumb")}</span>
           </nav>
+          {/* Phones: leave the stage and the raised hands visible above the text. */}
+          <div className="h-36 sm:h-44 lg:hidden" aria-hidden />
           <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[56px]">
             {t("titleA")}{" "}
             <span className="bg-gradient-to-r from-fuchsia-400 via-brand-400 to-violet-300 bg-clip-text text-transparent">{t("titleB")}</span>
@@ -155,7 +157,7 @@ export default async function AboutPage({ params }: Props) {
 
       {/* ---- Stats band: real figures from the API ---------------------- */}
       <section className="container-page">
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-6 rounded-3xl bg-gradient-to-r from-brand-700 via-brand-600 to-fuchsia-600 px-4 py-6 text-white shadow-[0_16px_40px_rgb(91_33_182/0.25)] sm:px-6 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-white/25 lg:px-4">
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-6 rounded-2xl bg-gradient-to-r from-brand-800 via-brand-700 to-purple-700 px-4 py-6 text-white shadow-[0_10px_30px_rgb(46_16_101/0.25)] ring-1 ring-white/10 sm:px-6 lg:py-5 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-white/25 lg:px-4">
           {stats.map(({ icon: Icon, value, label }) => (
             <li key={label} className="flex items-start gap-2.5 sm:items-center sm:gap-4 lg:justify-center lg:px-4">
               <Icon className="size-7 shrink-0 sm:size-9" strokeWidth={1.5} aria-hidden />
@@ -175,9 +177,9 @@ export default async function AboutPage({ params }: Props) {
           {solutions.map(({ icon: Icon, key }) => (
             <li
               key={key}
-              className="flex min-h-[130px] flex-col items-center justify-center gap-3 rounded-2xl border border-ink-200 bg-white px-3 py-5 text-center transition-colors hover:border-brand-300 hover:bg-brand-50/40"
+              className="group flex min-h-[140px] flex-col items-center justify-start gap-3 rounded-2xl border border-ink-200 bg-white px-3 pb-5 pt-6 text-center transition duration-300 ease-out hover:-translate-y-1.5 hover:border-brand-300 hover:shadow-[0_14px_30px_rgb(91_33_182/0.14)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
-              <span className="grid size-14 place-items-center rounded-full bg-brand-100 text-brand-600">
+              <span className="grid size-14 shrink-0 place-items-center rounded-full bg-brand-100 text-brand-600 transition-colors duration-300 group-hover:bg-brand-600 group-hover:text-white">
                 <Icon className="size-7" strokeWidth={1.7} aria-hidden />
               </span>
               <span className="font-display text-sm font-bold leading-snug text-ink-900">{t(`solutions.${key}`)}</span>
