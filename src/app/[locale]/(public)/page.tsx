@@ -91,6 +91,16 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* Desktop: the hero fits the first screen and the picture stops above the search bar, so the phone is never cut. */}
       <section className="relative isolate overflow-hidden bg-brand-950 lg:flex lg:h-[calc(100svh-108px-40px)] lg:max-h-[620px] lg:min-h-[470px] lg:items-center">
         <div className="absolute inset-x-0 top-0 bottom-0 -z-10 lg:bottom-12">
+          {/* Phones and tablets: the ticket phone sits behind the text (the wide picture cannot fit a narrow screen). */}
+          <Image
+            src={heroPhone}
+            alt=""
+            priority
+            placeholder="blur"
+            fill
+            sizes="100vw"
+            className="scale-105 object-cover object-[center_70%] opacity-60 blur-[2px] lg:hidden"
+          />
           <Image
             src={heroImage}
             alt=""
@@ -98,10 +108,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             placeholder="blur"
             fill
             sizes="100vw"
-            className="object-cover object-[18%_center] lg:object-right"
+            className="hidden object-cover object-right lg:block"
           />
         </div>
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-950 via-brand-950/85 to-brand-950/10 lg:via-brand-950/60" aria-hidden />
+        <div
+          className="absolute inset-0 -z-10 bg-gradient-to-b from-brand-950/90 via-brand-950/85 to-brand-950/70 lg:bg-gradient-to-r lg:from-brand-950 lg:via-brand-950/60 lg:to-brand-950/10"
+          aria-hidden
+        />
         <div className="container-page pb-20 pt-10 sm:pb-28 sm:pt-20 lg:pb-16 lg:pt-6">
           <div className="max-w-xl lg:max-w-2xl">
             <p className="inline-flex items-center gap-2 rounded-md bg-brand-600/40 px-3 py-1.5 text-xs font-semibold text-brand-100 ring-1 ring-brand-400/40 backdrop-blur">
@@ -125,14 +138,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 {t("createYourEvent")}
               </ButtonLink>
             </div>
-            {/* Phones and tablets: the wide picture cannot fit, so the ticket phone is shown whole here. */}
-            <Image
-              src={heroPhone}
-              alt=""
-              placeholder="blur"
-              sizes="(min-width: 640px) 380px, 80vw"
-              className="mx-auto mt-10 w-[82%] max-w-[380px] [mask-image:radial-gradient(ellipse_at_center,black_55%,transparent_78%)] lg:hidden"
-            />
           </div>
         </div>
       </section>

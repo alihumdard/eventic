@@ -511,12 +511,12 @@ export function Header() {
           aria-label={th("menu")}
           inert={!open}
           className={cn(
-            "absolute inset-y-0 right-0 flex w-[min(88vw,380px)] flex-col bg-white shadow-[-20px_0_60px_rgb(30_10_69/0.25)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:rounded-l-3xl",
+            "absolute right-0 top-0 flex max-h-[100dvh] w-[min(88vw,380px)] flex-col overflow-hidden rounded-bl-3xl bg-white shadow-[-20px_10px_60px_rgb(30_10_69/0.3)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
             open ? "translate-x-0" : "translate-x-full",
           )}
         >
           {/* Drawer head (compact, so everything fits on one phone screen without scrolling) */}
-          <div className="relative overflow-hidden bg-brand-gradient px-5 py-3.5 text-white sm:rounded-tl-3xl">
+          <div className="relative overflow-hidden bg-brand-gradient px-5 py-3.5 text-white">
             <div
               className="absolute -right-10 -top-12 size-36 rounded-full bg-white/10"
               aria-hidden
@@ -535,7 +535,7 @@ export function Header() {
           </div>
 
           {/* Links (scrolls only if a sub-menu makes it too long) */}
-          <nav className="flex-1 overflow-y-auto px-3 py-3" aria-label="Mobile">
+          <nav className="min-h-0 flex-auto overflow-y-auto px-3 py-3" aria-label="Mobile">
             <div className="flex flex-col gap-0.5">
               {nav.map((item, i) => (
                 <MobileItem
@@ -579,11 +579,11 @@ export function Header() {
             <ButtonLink
               href={accountHref}
               variant="outline"
-              className="h-11 w-full bg-white px-2 text-sm"
+              className="h-11 w-full whitespace-nowrap bg-white px-2 text-[13px]"
             >
               {accountLabel}
             </ButtonLink>
-            <ButtonLink href={createHref} className="h-11 w-full px-2 text-sm">
+            <ButtonLink href={createHref} className="h-11 w-full whitespace-nowrap px-2 text-[13px]">
               {th("createEvent")}
             </ButtonLink>
           </div>

@@ -184,6 +184,8 @@
     "salesReports": "Ventes et rapports",
     "pricing": "Tarifs et commission",
     "rights": "Tous droits réservés.",
-    "signature": "Une billetterie moderne pour vos concerts, conférences, festivals et plus encore."
+    "signature": "Une billetterie moderne pour vos concerts, conférences, festivals et plus encore.",
+    "language": "Langue",
+    "acceptedPayments": "Paiements acceptés"
   }
 }

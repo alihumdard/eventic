@@ -65,19 +65,32 @@ export async function Footer() {
           </div>
         ))}
 
-        <div className="col-span-2 md:col-span-3 lg:col-span-1">
-          <h3 className="font-display text-sm font-bold text-white">{t("availableIn")}</h3>
-          <div className="mt-4 max-w-60">
-            <LanguageSwitcher variant="full" />
+        {/* Phones and tablets: language sits next to "Support" and payments get a full-width row.
+            Desktop: both stack in the last column ("max-lg:contents" lets the children join the grid). */}
+        <div className="max-lg:contents">
+          <div>
+            <h3 className="font-display text-sm font-bold text-white">
+              <span className="lg:hidden">{t("language")}</span>
+              <span className="hidden lg:inline">{t("availableIn")}</span>
+            </h3>
+            <div className="mt-4 max-w-60">
+              <LanguageSwitcher variant="full" />
+            </div>
           </div>
-          <PaymentLogos size="sm" className="mt-5 max-w-sm lg:max-w-64" />
+          <div className="col-span-2 md:col-span-3 lg:mt-5">
+            <h3 className="font-display text-sm font-bold text-white lg:sr-only">{t("acceptedPayments")}</h3>
+            <PaymentLogos size="sm" className="mt-4 max-w-sm lg:mt-0 lg:max-w-64" />
+          </div>
         </div>
       </div>
 
-      <div className="border-t border-white/10">
-        <div className="container-page flex flex-col gap-2 py-5 text-xs text-brand-300 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} EvenTIC. {t("rights")}</p>
-          <p>{t("signature")}</p>
+      {/* Bottom bar */}
+      <div className="border-t border-white/10 bg-black/15">
+        <div className="container-page flex flex-col items-center gap-1.5 py-5 text-center text-xs sm:flex-row sm:justify-between sm:text-left">
+          <p className="text-brand-200">
+            © {new Date().getFullYear()} <span translate="no" className="font-semibold text-white">EvenTIC</span>. {t("rights")}
+          </p>
+          <p className="max-w-xs text-brand-300 sm:max-w-none">{t("signature")}</p>
         </div>
       </div>
     </footer>

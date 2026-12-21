@@ -184,6 +184,8 @@
     "salesReports": "Sales & reports",
     "pricing": "Pricing & commission",
     "rights": "All rights reserved.",
-    "signature": "A modern ticketing solution for concerts, conferences, festivals and more."
+    "signature": "A modern ticketing solution for concerts, conferences, festivals and more.",
+    "language": "Language",
+    "acceptedPayments": "Accepted payments"
   }
 }
