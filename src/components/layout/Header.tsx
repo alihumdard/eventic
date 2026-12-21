@@ -245,7 +245,7 @@ function MobileItem({
   }, [visible]);
   const Icon = item.icon;
   const base = cn(
-    "group flex w-full items-center gap-3 rounded-xl px-2.5 py-[clamp(8px,1.3dvh,13px)] text-[15px] font-semibold transition-colors",
+    "group flex w-full items-center gap-3 rounded-xl px-2.5 py-[clamp(8px,calc((100dvh_-_400px)/14),24px)] text-[15px] font-semibold transition-colors",
     active ? "bg-brand-50 text-brand-700" : "text-ink-800 hover:bg-ink-50",
   );
   const icon = (
@@ -536,11 +536,11 @@ export function Header() {
 
           {/* Links (scrolls only if a sub-menu makes it too long) */}
           <nav
-            className="flex min-h-0 flex-1 flex-col justify-between gap-4 overflow-y-auto px-3 py-3"
+            className="flex min-h-0 flex-1 flex-col justify-evenly gap-3 overflow-y-auto px-3 py-2"
             aria-label="Mobile"
           >
             {/* Links on top, language + contact at the bottom: the screen is filled without an empty block. */}
-            <div className="flex flex-col gap-[clamp(2px,0.8dvh,8px)]">
+            <div className="flex flex-col gap-1">
               {nav.map((item, i) => (
                 <MobileItem
                   key={item.label}
