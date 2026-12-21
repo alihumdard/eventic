@@ -53,6 +53,7 @@ export interface HomeData {
   featured: EventSummary[];
   upcoming: EventSummary[];
   categories: Record<string, number>;
+  cities: string[];
   testimonials: { author_name: string; author_role: string | null; quote: string }[];
   partners: { name: string; logo_path: string; url: string | null }[];
 }

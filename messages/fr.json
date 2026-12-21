@@ -23,7 +23,19 @@
     "register": "Créer un compte",
     "logout": "Déconnexion",
     "dashboard": "Mon espace",
-    "language": "Langue"
+    "language": "Langue",
+    "solutions": "Solutions",
+    "pricing": "Tarifs",
+    "allEvents": "Tous les événements",
+    "thisWeek": "Cette semaine",
+    "forOrganizers": "Espace organisateurs",
+    "startSelling": "Vendre des billets",
+    "organizerLogin": "Connexion organisateur",
+    "eventManagement": "Gestion des événements",
+    "boxOffice": "Guichet (POS)",
+    "accessControl": "Contrôle d'accès",
+    "salesReports": "Ventes et rapports",
+    "openMenu": "Ouvrir le sous-menu"
   },
   "roles": {
     "buyer": "Acheteur",
@@ -55,10 +67,125 @@
     "backHome": "Retour à l'accueil",
     "forbidden": "Vous n'avez pas accès à cette page."
   },
-  "setup": {
-    "title": "La plateforme EvenTIC est en place",
-    "subtitle": "Base technique de la semaine 1 : API Laravel, i18n FR/EN et authentification. Les écrans arrivent étape par étape.",
-    "apiOk": "API connectée : {count} événements publiés",
-    "apiDown": "API injoignable. Lancez « php artisan serve » dans backend/."
+  "header": {
+    "tagline": "Lancez votre prochain événement avec EvenTIC — billetterie en ligne, guichet et contrôle d'accès sécurisé",
+    "platform": "Plateforme de billetterie",
+    "createEvent": "Créer un événement",
+    "menu": "Menu"
+  },
+  "home": {
+    "badge": "Plateforme de billetterie tout-en-un",
+    "heroTitle": "Créez, gérez et vendez vos billets",
+    "heroHighlight": "en toute simplicité",
+    "heroText": "Une plateforme sécurisée et bilingue (français / anglais) pour la billetterie en ligne, la vente au guichet et le contrôle d'accès par QR code.",
+    "explore": "Explorer les événements",
+    "createYourEvent": "Créer votre événement",
+    "searchPlaceholder": "Rechercher un événement (concerts, conférences, festivals…)",
+    "allLocations": "Toutes les villes",
+    "anyDate": "Toutes les dates",
+    "today": "Aujourd'hui",
+    "week": "Cette semaine",
+    "month": "Ce mois-ci",
+    "search": "Rechercher",
+    "features": {
+      "booking": {
+        "title": "Réservation rapide",
+        "text": "Vos billets en quelques secondes"
+      },
+      "payments": {
+        "title": "Paiements sécurisés",
+        "text": "Payez avec Wave, Airtel Money, NITA ou AMANA"
+      },
+      "qr": {
+        "title": "Accès par QR code",
+        "text": "Entrée rapide et sécurisée"
+      },
+      "boxOffice": {
+        "title": "En ligne et au guichet",
+        "text": "Billets vendus en ligne ou sur place"
+      },
+      "bilingual": {
+        "title": "Plateforme bilingue",
+        "text": "Entièrement en français et en anglais"
+      }
+    },
+    "upcoming": "Événements à venir",
+    "viewAll": "Voir tous les événements",
+    "noEvents": "Aucun événement à venir pour le moment. Revenez bientôt !",
+    "from": "À partir de",
+    "buy": "Acheter",
+    "soldOut": "Complet",
+    "whyTitle": "Pourquoi choisir EvenTIC ?",
+    "whyText": "Une solution de billetterie complète et fiable, pour le public comme pour les organisateurs.",
+    "why": [
+      "Réservation simple et intuitive",
+      "Plusieurs moyens de paiement mobile",
+      "Billets QR code sécurisés et à usage unique",
+      "Ventes et fréquentation en temps réel",
+      "Sur ordinateur, tablette et mobile (PWA)"
+    ],
+    "orgTitle": "Pour les organisateurs",
+    "orgText": "Créez et gérez vos événements, vendez vos billets, gérez les ventes au guichet et suivez la fréquentation en temps réel.",
+    "orgCta": "Devenir organisateur",
+    "toolsTitle": "Des outils puissants pour chaque événement",
+    "toolsText": "Tout ce qu'il faut pour réussir vos événements, de la vente des billets au contrôle des entrées.",
+    "tools": {
+      "events": {
+        "title": "Gestion des événements",
+        "text": "Créez vos événements, catégories de billets, prix et quotas."
+      },
+      "pos": {
+        "title": "Guichet (POS)",
+        "text": "Vendez sur place et imprimez les billets sur imprimante thermique."
+      },
+      "reports": {
+        "title": "Ventes et rapports",
+        "text": "Suivez les ventes, les commissions et les revenus en temps réel."
+      },
+      "access": {
+        "title": "Contrôle d'accès",
+        "text": "Validez les billets à l'entrée avec un QR code, même hors ligne."
+      }
+    },
+    "facts": {
+      "commission": {
+        "value": "3 %",
+        "label": "de commission par billet, création gratuite"
+      },
+      "providers": {
+        "value": "4",
+        "label": "moyens de paiement mobile"
+      },
+      "languages": {
+        "value": "FR / EN",
+        "label": "interface, e-mails et billets"
+      },
+      "validation": {
+        "value": "< 1 s",
+        "label": "pour valider un billet à l'entrée"
+      }
+    },
+    "testimonialsTitle": "Ce que disent nos clients",
+    "testimonialsText": "Organisateurs et participants nous font confiance.",
+    "partnersTitle": "Nos partenaires de paiement",
+    "newsTitle": "Restez informé",
+    "newsText": "Recevez les nouveaux événements et les actualités de la plateforme.",
+    "newsPlaceholder": "Votre adresse e-mail",
+    "newsButton": "S'abonner",
+    "newsDone": "Merci ! Votre inscription est enregistrée."
+  },
+  "footer": {
+    "about": "Une plateforme bilingue (français / anglais) de billetterie en ligne, de vente au guichet et de contrôle d'accès sécurisé.",
+    "quickLinks": "Liens rapides",
+    "solutions": "Solutions",
+    "support": "Assistance",
+    "availableIn": "Disponible en",
+    "eventManagement": "Gestion des événements",
+    "boxOffice": "Guichet (POS)",
+    "accessControl": "Contrôle d'accès",
+    "salesReports": "Ventes et rapports",
+    "pricing": "Tarifs et commission",
+    "rights": "Tous droits réservés.",
+    "signature": "Une billetterie moderne pour vos concerts, conférences, festivals et plus encore."
   }
 }

@@ -16,3 +16,25 @@ export function formatEventDate(iso: string, locale: string = "fr", withTime = t
     timeZone: "Africa/Niamey",
   }).format(new Date(iso));
 }
+
+function intlLocale(locale: string) {
+  return locale === "en" ? "en-GB" : "fr-FR";
+}
+
+/** Parts for a date badge: { day: "24", month: "janv." }, in Niamey time. */
+export function eventDateBadge(iso: string, locale: string = "fr"): { day: string; month: string } {
+  const d = new Date(iso);
+  const opts = { timeZone: "Africa/Niamey" } as const;
+  return {
+    day: new Intl.DateTimeFormat(intlLocale(locale), { ...opts, day: "2-digit" }).format(d),
+    month: new Intl.DateTimeFormat(intlLocale(locale), { ...opts, month: "short" }).format(d).replace(".", ""),
+  };
+}
+
+export function formatEventTime(iso: string, locale: string = "fr"): string {
+  return new Intl.DateTimeFormat(intlLocale(locale), {
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "Africa/Niamey",
+  }).format(new Date(iso));
+}

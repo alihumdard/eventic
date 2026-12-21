@@ -23,7 +23,19 @@
     "register": "Sign up",
     "logout": "Log out",
     "dashboard": "My account",
-    "language": "Language"
+    "language": "Language",
+    "solutions": "Solutions",
+    "pricing": "Pricing",
+    "allEvents": "All events",
+    "thisWeek": "This week",
+    "forOrganizers": "For organizers",
+    "startSelling": "Start selling tickets",
+    "organizerLogin": "Organizer log in",
+    "eventManagement": "Event management",
+    "boxOffice": "Box office (POS)",
+    "accessControl": "Access control",
+    "salesReports": "Sales & reports",
+    "openMenu": "Open submenu"
   },
   "roles": {
     "buyer": "Buyer",
@@ -55,10 +67,125 @@
     "backHome": "Back to home",
     "forbidden": "You do not have access to this page."
   },
-  "setup": {
-    "title": "The EvenTIC platform is set up",
-    "subtitle": "Week 1 foundation: Laravel API, FR/EN i18n and authentication. Screens come next, step by step.",
-    "apiOk": "API connected: {count} published events",
-    "apiDown": "API unreachable. Run “php artisan serve” in backend/."
+  "header": {
+    "tagline": "Launch your next event with EvenTIC — online ticketing, box office and secure access control",
+    "platform": "Event Ticketing Platform",
+    "createEvent": "Create Event",
+    "menu": "Menu"
+  },
+  "home": {
+    "badge": "All-in-one event ticketing platform",
+    "heroTitle": "Create, manage & sell event tickets",
+    "heroHighlight": "effortlessly",
+    "heroText": "A secure, bilingual (French / English) platform for online ticketing, box office sales and smart entry validation with QR codes.",
+    "explore": "Explore events",
+    "createYourEvent": "Create your event",
+    "searchPlaceholder": "Search events (e.g. concerts, conferences, festivals…)",
+    "allLocations": "All locations",
+    "anyDate": "Any date",
+    "today": "Today",
+    "week": "This week",
+    "month": "This month",
+    "search": "Search",
+    "features": {
+      "booking": {
+        "title": "Fast booking",
+        "text": "Get your tickets in seconds"
+      },
+      "payments": {
+        "title": "Secure payments",
+        "text": "Pay with Wave, Airtel Money, NITA or AMANA"
+      },
+      "qr": {
+        "title": "QR access",
+        "text": "Quick and secure entry with a QR code"
+      },
+      "boxOffice": {
+        "title": "Online & box office",
+        "text": "Sell tickets online or at the event box office"
+      },
+      "bilingual": {
+        "title": "Bilingual platform",
+        "text": "Fully available in French and English"
+      }
+    },
+    "upcoming": "Upcoming events",
+    "viewAll": "View all events",
+    "noEvents": "No upcoming events right now. Check back soon!",
+    "from": "From",
+    "buy": "Buy ticket",
+    "soldOut": "Sold out",
+    "whyTitle": "Why choose EvenTIC?",
+    "whyText": "A complete and reliable ticketing solution for audiences and event organizers alike.",
+    "why": [
+      "Easy and intuitive ticket booking",
+      "Multiple mobile payment options",
+      "Secure, single-use QR code tickets",
+      "Real-time sales and attendance reports",
+      "Works on desktop, tablet and mobile (PWA)"
+    ],
+    "orgTitle": "For event organizers",
+    "orgText": "Create and manage events, sell tickets online and at the box office, and track attendance in real time.",
+    "orgCta": "Get started as organizer",
+    "toolsTitle": "Powerful tools for every event",
+    "toolsText": "Everything you need to run successful events, from ticket sales to entry control.",
+    "tools": {
+      "events": {
+        "title": "Event management",
+        "text": "Create and manage events, ticket categories, prices and quotas."
+      },
+      "pos": {
+        "title": "Box office (POS)",
+        "text": "Sell tickets on-site and print them on a thermal printer."
+      },
+      "reports": {
+        "title": "Sales & reports",
+        "text": "Track sales, commissions and revenue in real time."
+      },
+      "access": {
+        "title": "Access control",
+        "text": "Validate tickets at the entrance with a QR code, even offline."
+      }
+    },
+    "facts": {
+      "commission": {
+        "value": "3%",
+        "label": "commission per ticket, free event creation"
+      },
+      "providers": {
+        "value": "4",
+        "label": "mobile money payment options"
+      },
+      "languages": {
+        "value": "FR / EN",
+        "label": "interface, emails and tickets"
+      },
+      "validation": {
+        "value": "< 1 s",
+        "label": "to validate a ticket at the gate"
+      }
+    },
+    "testimonialsTitle": "What our clients say",
+    "testimonialsText": "Trusted by event organizers and audiences alike.",
+    "partnersTitle": "Our payment partners",
+    "newsTitle": "Stay in the loop",
+    "newsText": "Get new events and platform news in your inbox.",
+    "newsPlaceholder": "Enter your email address",
+    "newsButton": "Subscribe",
+    "newsDone": "Thank you! You are subscribed."
+  },
+  "footer": {
+    "about": "A complete, bilingual (French / English) platform for online ticketing, on-site sales and secure access control.",
+    "quickLinks": "Quick links",
+    "solutions": "Solutions",
+    "support": "Support",
+    "availableIn": "Available in",
+    "eventManagement": "Event management",
+    "boxOffice": "Box office (POS)",
+    "accessControl": "Access control",
+    "salesReports": "Sales & reports",
+    "pricing": "Pricing & commission",
+    "rights": "All rights reserved.",
+    "signature": "A modern ticketing solution for concerts, conferences, festivals and more."
   }
 }

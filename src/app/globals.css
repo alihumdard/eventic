@@ -7,6 +7,7 @@
  */
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   --color-brand-50: #f5f3ff;
   --color-brand-100: #ede9fe;
@@ -49,6 +50,12 @@
     -webkit-text-size-adjust: 100%;
   }
 
+  /* Safety net: nothing may widen the page sideways. clip (not hidden) keeps position: sticky working. */
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   body {
     @apply bg-ink-50 text-ink-800 antialiased;
   }
@@ -61,6 +68,11 @@
 @layer components {
   .container-page {
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Header rows are wider than page content: logo, 6 menu items and 3 buttons share one line. */
+  .container-header {
+    @apply mx-auto w-full max-w-[1520px] px-4 sm:px-6 lg:px-8;
   }
 
   .bg-brand-gradient {
