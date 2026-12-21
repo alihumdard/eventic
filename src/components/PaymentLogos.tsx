@@ -1,30 +1,36 @@
+import Image, { type StaticImageData } from "next/image";
 import { cn } from "@/lib/cn";
+import wave from "../../public/images/payments/wave.png";
+import airtel from "../../public/images/payments/airtel.png";
+import nita from "../../public/images/payments/nita.png";
+import amana from "../../public/images/payments/amana.png";
 
-// The four mobile money providers of section 9, drawn as wordmarks until the official logo files are supplied.
-const PROVIDERS = [
-  { key: "wave", label: "Wave", className: "text-sky-500", mark: "≋" },
-  { key: "airtel", label: "airtel", sub: "money", className: "text-red-600", mark: "◖" },
-  { key: "nita", label: "NITA", className: "text-emerald-700", mark: "◉" },
-  { key: "amana", label: "AMANA", className: "text-blue-800", mark: "▲" },
-] as const;
+// The four mobile money providers of section 9.
+// TODO(client): replace with the official logo files from each provider (the NITA file reads "NTA").
+const PROVIDERS: { key: string; label: string; logo: StaticImageData }[] = [
+  { key: "wave", label: "Wave", logo: wave },
+  { key: "airtel", label: "Airtel Money", logo: airtel },
+  { key: "nita", label: "NITA", logo: nita },
+  { key: "amana", label: "AMANA", logo: amana },
+];
 
 export function PaymentLogos({ size = "md", className }: { size?: "sm" | "md"; className?: string }) {
   return (
-    <ul className={cn("grid gap-3", size === "md" ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-4", className)}>
+    <ul className={cn("grid gap-3", size === "md" ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-4 gap-2", className)}>
       {PROVIDERS.map((p) => (
         <li
           key={p.key}
           className={cn(
-            "flex items-center justify-center gap-1.5 rounded-xl border border-ink-100 bg-white font-display font-extrabold shadow-sm",
-            size === "md" ? "h-14 text-xl" : "h-11 text-xs",
-            p.className,
+            "flex items-center justify-center rounded-xl bg-white shadow-sm",
+            size === "md" ? "h-14 border border-ink-100 px-6" : "h-11 rounded-lg px-1.5",
           )}
         >
-          <span aria-hidden className={size === "md" ? "text-lg" : "text-[10px]"}>{p.mark}</span>
-          <span className="flex flex-col items-center leading-none">
-            {p.label}
-            {"sub" in p && <span className="text-[0.55em] font-semibold italic">{p.sub}</span>}
-          </span>
+          <Image
+            src={p.logo}
+            alt={p.label}
+            sizes={size === "md" ? "120px" : "64px"}
+            className={cn("w-auto object-contain", size === "md" ? "h-8" : "h-6")}
+          />
         </li>
       ))}
     </ul>
