@@ -170,7 +170,8 @@
       "remove": "Retirer des favoris"
     },
     "previous": "Précédent",
-    "next": "Suivant"
+    "next": "Suivant",
+    "weekend": "Ce week-end"
   },
   "footer": {
     "about": "Une plateforme bilingue (français / anglais) de billetterie en ligne, de vente au guichet et de contrôle d'accès sécurisé.",
@@ -187,5 +188,41 @@
     "signature": "Une billetterie moderne pour vos concerts, conférences, festivals et plus encore.",
     "language": "Langue",
     "acceptedPayments": "Paiements acceptés"
+  },
+  "events": {
+    "metaTitle": "Événements",
+    "title": "Explorer les",
+    "titleHighlight": "événements",
+    "subtitle": "Découvrez et réservez vos billets pour les concerts, conférences, spectacles, matchs et festivals près de chez vous.",
+    "breadcrumbHome": "Accueil",
+    "all": "Tous",
+    "allEvents": "Tous les événements",
+    "found": "{count, plural, =0 {Aucun événement trouvé} one {# événement trouvé} other {# événements trouvés}}",
+    "filters": "Filtrer les événements",
+    "showFilters": "Filtres",
+    "clearAll": "Tout effacer",
+    "location": "Lieu",
+    "date": "Date",
+    "weekend": "Ce week-end",
+    "price": "Prix maximum",
+    "priceAny": "Tous les prix",
+    "upTo": "Jusqu'à {price}",
+    "type": "Type d'événement",
+    "apply": "Appliquer les filtres",
+    "close": "Fermer",
+    "sortBy": "Trier par",
+    "sortDate": "Date (la plus proche)",
+    "sortPriceAsc": "Prix croissant",
+    "sortPriceDesc": "Prix décroissant",
+    "emptyTitle": "Aucun événement trouvé",
+    "empty": "Aucun événement ne correspond à votre recherche. Essayez d'autres filtres.",
+    "reset": "Réinitialiser les filtres",
+    "previous": "Page précédente",
+    "next": "Page suivante",
+    "page": "Page {page}",
+    "ctaTitle": "Vous organisez un événement ?",
+    "ctaText": "Vendez vos billets en ligne, gérez les ventes au guichet et suivez la fréquentation en temps réel.",
+    "ctaButton": "Créer votre événement",
+    "search": "Rechercher"
   }
 }

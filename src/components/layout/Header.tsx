@@ -245,13 +245,13 @@ function MobileItem({
   }, [visible]);
   const Icon = item.icon;
   const base = cn(
-    "group flex w-full items-center gap-3 rounded-xl px-2.5 py-[clamp(8px,calc((100dvh_-_400px)/14),24px)] text-[15px] font-semibold transition-colors",
+    "group flex w-full items-center gap-3 rounded-xl px-2.5 py-[clamp(4px,calc((100dvh_-_600px)/30),9px)] text-[15px] font-semibold transition-colors",
     active ? "bg-brand-50 text-brand-700" : "text-ink-800 hover:bg-ink-50",
   );
   const icon = (
     <span
       className={cn(
-        "grid size-8 shrink-0 place-items-center rounded-lg transition-colors",
+        "grid size-7 shrink-0 place-items-center rounded-lg transition-colors",
         active
           ? "bg-brand-600 text-white"
           : "bg-brand-50 text-brand-600 group-hover:bg-brand-100",
@@ -536,11 +536,11 @@ export function Header() {
 
           {/* Links (scrolls only if a sub-menu makes it too long) */}
           <nav
-            className="flex min-h-0 flex-1 flex-col justify-evenly gap-3 overflow-y-auto px-3 py-2"
+            className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto overscroll-contain px-3 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             aria-label="Mobile"
           >
             {/* Links on top, language + contact at the bottom: the screen is filled without an empty block. */}
-            <div className="flex flex-col gap-1">
+            <div className="flex flex-col gap-0.5">
               {nav.map((item, i) => (
                 <MobileItem
                   key={item.label}
@@ -553,13 +553,13 @@ export function Header() {
               ))}
             </div>
 
-            <div>
-              <div className="mx-1 border-t border-ink-100 pt-3">
+            <div className="mt-auto">
+              <div className="mx-1 border-t border-ink-100 pt-2.5">
                 <LanguageSwitcher variant="segmented" />
               </div>
 
               {/* Phone, email and social links as one row of round icons */}
-              <div className="mx-1 mt-3 flex flex-wrap items-center gap-2">
+              <div className="mx-1 mt-2.5 flex flex-wrap items-center gap-2">
                 <a
                   href={`tel:${site.phone.replace(/\s/g, "")}`}
                   aria-label={site.phone}

@@ -170,7 +170,8 @@
       "remove": "Remove from favourites"
     },
     "previous": "Previous",
-    "next": "Next"
+    "next": "Next",
+    "weekend": "This weekend"
   },
   "footer": {
     "about": "A complete, bilingual (French / English) platform for online ticketing, on-site sales and secure access control.",
@@ -187,5 +188,41 @@
     "signature": "A modern ticketing solution for concerts, conferences, festivals and more.",
     "language": "Language",
     "acceptedPayments": "Accepted payments"
+  },
+  "events": {
+    "metaTitle": "Events",
+    "title": "Explore",
+    "titleHighlight": "Events",
+    "subtitle": "Discover and book tickets for concerts, conferences, shows, matches and festivals near you.",
+    "breadcrumbHome": "Home",
+    "all": "All",
+    "allEvents": "All Events",
+    "found": "{count, plural, =0 {No events} one {# event} other {# events}} found",
+    "filters": "Filter Events",
+    "showFilters": "Filters",
+    "clearAll": "Clear all",
+    "location": "Location",
+    "date": "Date",
+    "weekend": "This weekend",
+    "price": "Maximum price",
+    "priceAny": "Any price",
+    "upTo": "Up to {price}",
+    "type": "Event type",
+    "apply": "Apply filters",
+    "close": "Close",
+    "sortBy": "Sort by",
+    "sortDate": "Date (nearest)",
+    "sortPriceAsc": "Price: low to high",
+    "sortPriceDesc": "Price: high to low",
+    "emptyTitle": "No events found",
+    "empty": "No event matches your search. Try other filters.",
+    "reset": "Reset filters",
+    "previous": "Previous page",
+    "next": "Next page",
+    "page": "Page {page}",
+    "ctaTitle": "Planning an Event?",
+    "ctaText": "Sell tickets online, manage on-site sales and track attendance in real time.",
+    "ctaButton": "Create Your Event",
+    "search": "Search"
   }
 }

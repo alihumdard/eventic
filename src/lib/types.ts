@@ -49,6 +49,12 @@ export interface Paginated<T> {
   meta: { current_page: number; last_page: number; total: number; per_page: number };
 }
 
+/** GET /events: a page of events plus the filter sidebar counts. */
+export interface EventList {
+  data: EventSummary[];
+  meta: Paginated<EventSummary>["meta"] & { facets: { cities: string[]; categories: Record<string, number>; max_price: number } };
+}
+
 export interface HomeData {
   featured: EventSummary[];
   upcoming: EventSummary[];

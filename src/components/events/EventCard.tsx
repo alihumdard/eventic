@@ -88,8 +88,12 @@ export async function EventCard({ event }: { event: EventSummary }) {
         </div>
 
         <div className="mt-auto flex items-center justify-between gap-2 pt-4">
-          <p className="text-sm font-semibold text-ink-900">
-            {t("from")} <span className="font-display text-lg font-extrabold text-brand-600">{formatFcfa(event.price_from, locale)}</span>
+          {/* Label above the price, so "3 000 FCFA" never breaks over two lines in narrow cards. */}
+          <p className="min-w-0 leading-tight">
+            <span className="block text-xs font-medium text-ink-500">{t("from")}</span>
+            <span className="whitespace-nowrap font-display text-lg font-extrabold text-brand-600">
+              {formatFcfa(event.price_from, locale)}
+            </span>
           </p>
           {soldOut ? (
             <span className="rounded-lg bg-ink-100 px-3 py-2 text-xs font-semibold text-ink-500">{t("soldOut")}</span>

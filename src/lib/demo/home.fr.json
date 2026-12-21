@@ -345,19 +345,193 @@
      "sold_out": false
     }
    ]
+  },
+  {
+   "id": 5,
+   "slug": "festival-des-arts-du-sahel",
+   "title": "Festival des Arts du Sahel",
+   "title_fr": "Festival des Arts du Sahel",
+   "title_en": "Sahel Arts Festival",
+   "description": "Rejoignez-nous pour Festival des Arts du Sahel. Billets disponibles en ligne et au guichet.",
+   "category": "festival",
+   "venue_name": "Parc des expositions de Niamey",
+   "venue_address": null,
+   "city": "Niamey",
+   "starts_at": "2027-01-23T19:00:00+01:00",
+   "ends_at": "2027-01-23T23:30:00+01:00",
+   "poster_url": null,
+   "status": "published",
+   "is_featured": false,
+   "is_on_sale": true,
+   "max_tickets_per_order": 10,
+   "price_from": 2000,
+   "currency": "XOF",
+   "organizer": {
+    "name": "Niamey Live Productions",
+    "slug": "niamey-live"
+   },
+   "ticket_categories": [
+    {
+     "id": 9,
+     "name": "Pass jour",
+     "description": null,
+     "price": 2000,
+     "remaining": 1500,
+     "sold_out": false
+    },
+    {
+     "id": 10,
+     "name": "Pass 3 jours",
+     "description": null,
+     "price": 5000,
+     "remaining": 500,
+     "sold_out": false
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "slug": "theatre-les-contes-du-fleuve",
+   "title": "Théâtre : Les Contes du Fleuve",
+   "title_fr": "Théâtre : Les Contes du Fleuve",
+   "title_en": "Theatre: Tales of the River",
+   "description": "Rejoignez-nous pour Théâtre : Les Contes du Fleuve. Billets disponibles en ligne et au guichet.",
+   "category": "theatre",
+   "venue_name": "Centre Culturel Oumarou Ganda",
+   "venue_address": null,
+   "city": "Niamey",
+   "starts_at": "2027-01-28T19:00:00+01:00",
+   "ends_at": "2027-01-28T23:30:00+01:00",
+   "poster_url": null,
+   "status": "published",
+   "is_featured": false,
+   "is_on_sale": true,
+   "max_tickets_per_order": 10,
+   "price_from": 1500,
+   "currency": "XOF",
+   "organizer": {
+    "name": "Niamey Live Productions",
+    "slug": "niamey-live"
+   },
+   "ticket_categories": [
+    {
+     "id": 11,
+     "name": "Normal",
+     "description": null,
+     "price": 1500,
+     "remaining": 300,
+     "sold_out": false
+    },
+    {
+     "id": 12,
+     "name": "Premium",
+     "description": null,
+     "price": 4000,
+     "remaining": 60,
+     "sold_out": false
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "slug": "concert-acoustique-au-bord-du-fleuve",
+   "title": "Concert acoustique au bord du fleuve",
+   "title_fr": "Concert acoustique au bord du fleuve",
+   "title_en": "Acoustic concert by the river",
+   "description": "Rejoignez-nous pour Concert acoustique au bord du fleuve. Billets disponibles en ligne et au guichet.",
+   "category": "concert",
+   "venue_name": "Jardin du Musée National Boubou Hama",
+   "venue_address": null,
+   "city": "Niamey",
+   "starts_at": "2027-01-31T19:00:00+01:00",
+   "ends_at": "2027-01-31T23:30:00+01:00",
+   "poster_url": null,
+   "status": "published",
+   "is_featured": false,
+   "is_on_sale": true,
+   "max_tickets_per_order": 10,
+   "price_from": 2500,
+   "currency": "XOF",
+   "organizer": {
+    "name": "Niamey Live Productions",
+    "slug": "niamey-live"
+   },
+   "ticket_categories": [
+    {
+     "id": 13,
+     "name": "Normal",
+     "description": null,
+     "price": 2500,
+     "remaining": 250,
+     "sold_out": false
+    },
+    {
+     "id": 14,
+     "name": "VIP",
+     "description": null,
+     "price": 8000,
+     "remaining": 40,
+     "sold_out": false
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "slug": "salon-de-lentrepreneuriat-jeunes",
+   "title": "Salon de l'Entrepreneuriat Jeunes",
+   "title_fr": "Salon de l'Entrepreneuriat Jeunes",
+   "title_en": "Young Entrepreneurs Fair",
+   "description": "Rejoignez-nous pour Salon de l'Entrepreneuriat Jeunes. Billets disponibles en ligne et au guichet.",
+   "category": "conference",
+   "venue_name": "Palais des Congrès de Niamey",
+   "venue_address": null,
+   "city": "Niamey",
+   "starts_at": "2027-02-04T19:00:00+01:00",
+   "ends_at": "2027-02-04T23:30:00+01:00",
+   "poster_url": null,
+   "status": "published",
+   "is_featured": false,
+   "is_on_sale": true,
+   "max_tickets_per_order": 10,
+   "price_from": 1000,
+   "currency": "XOF",
+   "organizer": {
+    "name": "Niamey Live Productions",
+    "slug": "niamey-live"
+   },
+   "ticket_categories": [
+    {
+     "id": 15,
+     "name": "Visiteur",
+     "description": null,
+     "price": 1000,
+     "remaining": 800,
+     "sold_out": false
+    },
+    {
+     "id": 16,
+     "name": "Atelier",
+     "description": null,
+     "price": 5000,
+     "remaining": 120,
+     "sold_out": false
+    }
+   ]
   }
  ],
  "categories": {
-  "concert": 1,
-  "conference": 1,
   "comedy": 1,
-  "sport": 1
+  "concert": 2,
+  "conference": 2,
+  "festival": 2,
+  "sport": 2,
+  "theatre": 1
  },
  "cities": [
   "Niamey"
  ],
  "stats": {
-  "events": 4,
+  "events": 10,
   "tickets_sold": 0,
   "organizers": 1
  },

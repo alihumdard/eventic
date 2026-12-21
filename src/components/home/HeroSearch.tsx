@@ -6,17 +6,28 @@ import { CalendarDays, ChevronDown, MapPin, Search } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/Button";
 
-/** Home search bar: sends q, city and date to the events listing (screen 02). */
-export function HeroSearch({ cities }: { cities: string[] }) {
+/**
+ * Search bar (home and events listing): sends q, city and date to the events listing (screen 02).
+ * On the listing, `initial` pre-fills it and `keep` carries the other filters (category, price, sort).
+ */
+export function HeroSearch({
+  cities,
+  initial = {},
+  keep = {},
+}: {
+  cities: string[];
+  initial?: { q?: string; city?: string; date?: string };
+  keep?: Record<string, string>;
+}) {
   const t = useTranslations("home");
   const router = useRouter();
-  const [q, setQ] = useState("");
-  const [city, setCity] = useState("");
-  const [date, setDate] = useState("");
+  const [q, setQ] = useState(initial.q ?? "");
+  const [city, setCity] = useState(initial.city ?? "");
+  const [date, setDate] = useState(initial.date ?? "");
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
-    const params = new URLSearchParams();
+    const params = new URLSearchParams(keep);
     if (q.trim()) params.set("q", q.trim());
     if (city) params.set("city", city);
     if (date) params.set("date", date);
@@ -66,6 +77,7 @@ export function HeroSearch({ cities }: { cities: string[] }) {
           <option value="">{t("anyDate")}</option>
           <option value="today">{t("today")}</option>
           <option value="week">{t("week")}</option>
+          <option value="weekend">{t("weekend")}</option>
           <option value="month">{t("month")}</option>
         </select>
         <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-ink-500" aria-hidden />
