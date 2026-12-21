@@ -337,5 +337,89 @@
     },
     "bannerTitle": "Ready to host your next event?",
     "bannerText": "Create, manage and sell tickets with EvenTIC today."
+  },
+  "contact": {
+    "metaTitle": "Contact us",
+    "metaDescription": "Have a question, need support or want to partner with EvenTIC? Write to us.",
+    "breadcrumb": "Contact us",
+    "titleA": "Contact",
+    "titleB": "us",
+    "heroText": "Have a question, need support, or want to partner with EvenTIC? We're here to help you.",
+    "ctaMessage": "Send a message",
+    "ctaSupport": "Get support",
+    "touchTitle": "Get in touch",
+    "touchText": "Reach out to our team for inquiries, support or collaboration opportunities. We'll get back to you as soon as possible.",
+    "phone": "Phone",
+    "phoneNote": "Mon – Fri, 9:00 AM – 6:00 PM (GMT+1)",
+    "email": "Email",
+    "emailNote": "We reply as soon as possible.",
+    "office": "Office location",
+    "officeValue": "Niamey, Niger",
+    "officeNote": "Available for meetings by appointment.",
+    "formTitle": "Send us a message",
+    "name": "Full name",
+    "namePh": "Enter your name",
+    "emailLabel": "Email address",
+    "emailPh": "Enter your email",
+    "subject": "Subject",
+    "subjectPh": "Select a subject",
+    "message": "Message",
+    "messagePh": "Write your message here…",
+    "send": "Send message",
+    "sending": "Sending…",
+    "sentTitle": "Message sent",
+    "sendAnother": "Send another message",
+    "required": "required",
+    "subjects": {
+      "general": "General question",
+      "support": "Technical support",
+      "organizer": "Organizing an event",
+      "partnership": "Partnership",
+      "payment": "Payment or ticket",
+      "other": "Other"
+    },
+    "waysTitle": "Other ways to reach us",
+    "ways": {
+      "support": {
+        "title": "Technical support",
+        "text": "Get help with your account, tickets, box office or access control.",
+        "cta": "Contact support"
+      },
+      "partnership": {
+        "title": "Partnership & collaboration",
+        "text": "Interested in working with EvenTIC? Let's create something great together.",
+        "cta": "Become a partner"
+      },
+      "organizer": {
+        "title": "For event organizers",
+        "text": "Need guidance to set up or manage your event? Our team is here for you.",
+        "cta": "Talk to an expert"
+      }
+    },
+    "findTitle": "Find us",
+    "openMaps": "Open in Maps",
+    "faqTitle": "Frequently asked questions",
+    "faqText": "Quick answers to common questions about events, tickets and payments.",
+    "faqs": [
+      {
+        "question": "How will I receive my ticket?",
+        "answer": "After payment, your ticket with its QR code is sent by email and stays available in \"My tickets\"."
+      },
+      {
+        "question": "Which payment methods are accepted?",
+        "answer": "Wave, Airtel Money, NITA and AMANA. All prices are in FCFA."
+      },
+      {
+        "question": "Can I buy my ticket on site?",
+        "answer": "Yes, at the box office on the day of the event, while tickets remain."
+      },
+      {
+        "question": "What if I lose my ticket?",
+        "answer": "Log in to your account and open it again from \"My tickets\". Each QR code can be used only once."
+      }
+    ],
+    "bannerTitle": "Ready to launch your next event?",
+    "bannerText": "Create, manage and sell tickets with EvenTIC today.",
+    "bannerCta": "Create your event"
   }
 }

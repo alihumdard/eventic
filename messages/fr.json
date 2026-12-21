@@ -337,5 +337,89 @@
     },
     "bannerTitle": "Prêt à organiser votre prochain événement ?",
     "bannerText": "Créez, gérez et vendez vos billets avec EvenTIC dès aujourd'hui."
+  },
+  "contact": {
+    "metaTitle": "Contact",
+    "metaDescription": "Une question, besoin d'aide ou envie de collaborer avec EvenTIC ? Écrivez-nous.",
+    "breadcrumb": "Contact",
+    "titleA": "Contactez-",
+    "titleB": "nous",
+    "heroText": "Une question, besoin d'aide ou envie de collaborer avec EvenTIC ? Nous sommes là pour vous aider.",
+    "ctaMessage": "Envoyer un message",
+    "ctaSupport": "Assistance",
+    "touchTitle": "Restons en contact",
+    "touchText": "Contactez notre équipe pour toute demande, assistance ou collaboration. Nous vous répondrons dès que possible.",
+    "phone": "Téléphone",
+    "phoneNote": "Du lundi au vendredi, 9 h – 18 h (GMT+1)",
+    "email": "E-mail",
+    "emailNote": "Nous répondons dès que possible.",
+    "office": "Bureau",
+    "officeValue": "Niamey, Niger",
+    "officeNote": "Rendez-vous possibles sur demande.",
+    "formTitle": "Envoyez-nous un message",
+    "name": "Nom complet",
+    "namePh": "Votre nom",
+    "emailLabel": "Adresse e-mail",
+    "emailPh": "Votre e-mail",
+    "subject": "Sujet",
+    "subjectPh": "Choisissez un sujet",
+    "message": "Message",
+    "messagePh": "Écrivez votre message ici…",
+    "send": "Envoyer le message",
+    "sending": "Envoi…",
+    "sentTitle": "Message envoyé",
+    "sendAnother": "Envoyer un autre message",
+    "required": "obligatoire",
+    "subjects": {
+      "general": "Question générale",
+      "support": "Assistance technique",
+      "organizer": "Organiser un événement",
+      "partnership": "Partenariat",
+      "payment": "Paiement ou billet",
+      "other": "Autre"
+    },
+    "waysTitle": "Autres moyens de nous joindre",
+    "ways": {
+      "support": {
+        "title": "Assistance technique",
+        "text": "Aide pour votre compte, vos billets, le guichet ou le contrôle d'accès.",
+        "cta": "Contacter l'assistance"
+      },
+      "partnership": {
+        "title": "Partenariat et collaboration",
+        "text": "Vous souhaitez travailler avec EvenTIC ? Construisons quelque chose ensemble.",
+        "cta": "Devenir partenaire"
+      },
+      "organizer": {
+        "title": "Pour les organisateurs",
+        "text": "Besoin d'aide pour créer ou gérer votre événement ? Notre équipe vous accompagne.",
+        "cta": "Parler à un conseiller"
+      }
+    },
+    "findTitle": "Nous trouver",
+    "openMaps": "Ouvrir dans Maps",
+    "faqTitle": "Questions fréquentes",
+    "faqText": "Réponses rapides aux questions sur les événements, les billets et les paiements.",
+    "faqs": [
+      {
+        "question": "Comment vais-je recevoir mon billet ?",
+        "answer": "Après le paiement, votre billet avec QR code est envoyé par e-mail et reste disponible dans « Mes billets »."
+      },
+      {
+        "question": "Quels moyens de paiement sont acceptés ?",
+        "answer": "Wave, Airtel Money, NITA et AMANA. Tous les prix sont en FCFA."
+      },
+      {
+        "question": "Puis-je acheter mon billet sur place ?",
+        "answer": "Oui, au guichet le jour de l'événement, dans la limite des places disponibles."
+      },
+      {
+        "question": "Que faire si je perds mon billet ?",
+        "answer": "Connectez-vous à votre compte et affichez-le à nouveau depuis « Mes billets ». Chaque QR code n'est valable qu'une seule fois."
+      }
+    ],
+    "bannerTitle": "Prêt à lancer votre prochain événement ?",
+    "bannerText": "Créez, gérez et vendez vos billets avec EvenTIC dès aujourd'hui.",
+    "bannerCta": "Créer votre événement"
   }
 }
