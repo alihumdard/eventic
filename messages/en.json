@@ -148,7 +148,7 @@
         "text": "Validate tickets at the entrance with a QR code, even offline."
       }
     },
-    "testimonialsTitle": "What our clients say",
+    "testimonialsTitle": "What Our Clients Say",
     "testimonialsText": "Trusted by event organizers and audiences alike.",
     "partnersTitle": "Our payment partners",
     "newsTitle": "Stay in the loop",
@@ -166,7 +166,9 @@
     "favorite": {
       "add": "Add to favourites",
       "remove": "Remove from favourites"
-    }
+    },
+    "previous": "Previous",
+    "next": "Next"
   },
   "footer": {
     "about": "A complete, bilingual (French / English) platform for online ticketing, on-site sales and secure access control.",

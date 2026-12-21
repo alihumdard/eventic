@@ -10,7 +10,6 @@ import {
   Mail,
   Printer,
   QrCode,
-  Quote,
   ShieldCheck,
   UserRound,
   UserRoundCheck,
@@ -23,6 +22,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { EventCard } from "@/components/events/EventCard";
 import { HeroSearch } from "@/components/home/HeroSearch";
 import { NewsletterForm } from "@/components/home/NewsletterForm";
+import { TestimonialsCarousel } from "@/components/home/TestimonialsCarousel";
 import { PaymentLogos } from "@/components/PaymentLogos";
 import heroImage from "../../../../public/images/hero.png";
 import whyImage from "../../../../public/images/why-happy-buyer.jpg";
@@ -169,8 +169,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* ---- Why choose + organizers CTA (picture sits on the section's bottom edge) -- */}
       <section className="bg-white pt-8 lg:pt-6">
-        <div className="container-page grid items-center gap-8 lg:grid-cols-[1.05fr_0.85fr_1.2fr] lg:gap-6">
-          <div className="lg:pb-6">
+        <div className="container-page grid items-center gap-8 lg:grid-cols-[1.05fr_0.85fr_1.2fr] lg:items-end lg:gap-6">
+          <div className="lg:pb-2">
             <h2 className="flex items-center gap-4 font-display text-2xl font-extrabold text-ink-900 sm:text-[28px] xl:whitespace-nowrap">
               <span className="h-1 w-10 shrink-0 rounded-full bg-brand-600" aria-hidden />
               {t("whyTitle")}
@@ -196,7 +196,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             className="mx-auto w-full max-w-sm self-end lg:max-w-none"
           />
 
-          <div className="relative isolate mb-8 overflow-hidden rounded-3xl bg-brand-900 px-7 py-7 text-white shadow-[0_16px_40px_rgb(46_16_101/0.3)] lg:mb-6">
+          <div className="relative isolate mb-8 overflow-hidden rounded-3xl bg-brand-900 px-7 py-8 text-white shadow-[0_16px_40px_rgb(46_16_101/0.3)] lg:mb-2">
             <Image
               src={organizerCrowd}
               alt=""
@@ -266,22 +266,16 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </ul>
       </section>
 
-      {/* ---- Testimonials: only real, approved ones from the admin panel (section 13) -- */}
+      {/* ---- Testimonials: only approved ones from the admin panel (section 13) ---- */}
       {home.testimonials.length > 0 && (
-        <section className="container-page py-16">
-          <SectionTitle title={t("testimonialsTitle")} text={t("testimonialsText")} />
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {home.testimonials.slice(0, 3).map((item) => (
-              <figure key={item.author_name + item.quote} className="rounded-card border border-ink-100 bg-white p-6 shadow-card">
-                <Quote className="size-8 text-brand-200" aria-hidden />
-                <blockquote className="mt-3 text-sm leading-relaxed text-ink-700">“{item.quote}”</blockquote>
-                <figcaption className="mt-4">
-                  <p className="font-display text-sm font-bold text-ink-900">{item.author_name}</p>
-                  {item.author_role && <p className="text-xs text-ink-500">{item.author_role}</p>}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+        <section className="container-page pb-12 pt-16">
+          <TestimonialsCarousel
+            items={home.testimonials}
+            title={t("testimonialsTitle")}
+            text={t("testimonialsText")}
+            prevLabel={t("previous")}
+            nextLabel={t("next")}
+          />
         </section>
       )}
 

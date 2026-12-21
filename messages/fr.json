@@ -166,7 +166,9 @@
     "favorite": {
       "add": "Ajouter aux favoris",
       "remove": "Retirer des favoris"
-    }
+    },
+    "previous": "Précédent",
+    "next": "Suivant"
   },
   "footer": {
     "about": "Une plateforme bilingue (français / anglais) de billetterie en ligne, de vente au guichet et de contrôle d'accès sécurisé.",

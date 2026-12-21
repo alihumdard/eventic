@@ -56,6 +56,6 @@ export interface HomeData {
   cities: string[];
   /** Real platform figures (no invented numbers). */
   stats: { events: number; tickets_sold: number; organizers: number };
-  testimonials: { author_name: string; author_role: string | null; quote: string }[];
+  testimonials: { author_name: string; author_role: string | null; quote: string; rating: number; photo_url: string | null }[];
   partners: { name: string; logo_path: string; url: string | null }[];
 }
