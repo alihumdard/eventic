@@ -126,9 +126,9 @@ export default async function EventsPage({ params, searchParams }: Props) {
             </div>
 
             {events.length > 0 ? (
-              <ul className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+              <ul className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
                 {events.map((event) => (
-                  <li key={event.id}>
+                  <li key={event.id} className="min-w-0">
                     <EventCard event={event} />
                   </li>
                 ))}

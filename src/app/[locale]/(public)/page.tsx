@@ -176,7 +176,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </ButtonLink>
         </div>
         {events.length > 0 ? (
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 [&>*]:min-w-0">
             {events.map((e) => (
               <EventCard key={e.id} event={e} />
             ))}
