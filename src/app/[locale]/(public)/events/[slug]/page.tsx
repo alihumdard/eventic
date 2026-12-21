@@ -9,13 +9,16 @@ import {
   Building2,
   CalendarDays,
   CalendarPlus,
-  ChevronDown,
   ChevronRight,
   Clock,
   Crown,
   ExternalLink,
   Handshake,
   Lightbulb,
+  Info,
+  UsersRound,
+  MapPinned,
+  CircleHelp,
   MapPin,
   Mic,
   Music,
@@ -34,6 +37,7 @@ import { buttonClasses } from "@/components/ui/Button";
 import { PaymentLogos } from "@/components/PaymentLogos";
 import { BookingCard } from "@/components/event/BookingCard";
 import { ShareButtons } from "@/components/event/ShareButtons";
+import { FaqList } from "@/components/event/FaqList";
 import { getEvent } from "@/lib/events";
 import { categoryStyle } from "@/lib/event-media";
 import { formatEventDate, formatEventTime } from "@/lib/format";
@@ -87,10 +91,10 @@ export default async function EventPage({ params }: Props) {
   const onSale = event.is_on_sale && categories.some((c) => !c.sold_out);
 
   const tabs = [
-    { id: "overview", label: t("tabOverview") },
-    ...(details.speakers.length ? [{ id: "lineup", label: t("tabLineup") }] : []),
-    { id: "venue", label: t("tabVenue") },
-    ...(details.faqs.length ? [{ id: "faq", label: t("tabFaq") }] : []),
+    { id: "overview", label: t("tabOverview"), icon: Info },
+    ...(details.speakers.length ? [{ id: "lineup", label: t("tabLineup"), icon: UsersRound }] : []),
+    { id: "venue", label: t("tabVenue"), icon: MapPinned },
+    ...(details.faqs.length ? [{ id: "faq", label: t("tabFaq"), icon: CircleHelp }] : []),
   ];
 
   const heading = "font-display text-2xl font-extrabold text-ink-900 sm:text-[28px]";
@@ -100,23 +104,26 @@ export default async function EventPage({ params }: Props) {
       {/* ---- Hero ----------------------------------------------------------- */}
       <section className="relative isolate overflow-hidden bg-brand-950">
         {hero ? (
-          <Image
-            src={hero}
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="-z-10 object-cover object-[70%_center]"
-            {...(typeof hero === "string" ? {} : { placeholder: "blur" as const })}
-          />
+          // Desktop: the picture fills the right part, so its subject is not hidden behind the text.
+          <div className="absolute inset-y-0 right-0 -z-10 w-full lg:w-[66%]">
+            <Image
+              src={hero}
+              alt=""
+              fill
+              priority
+              sizes="(min-width: 1024px) 66vw, 100vw"
+              className="object-cover object-center"
+              {...(typeof hero === "string" ? {} : { placeholder: "blur" as const })}
+            />
+          </div>
         ) : (
           <div className={`absolute inset-0 -z-10 bg-gradient-to-br ${style.bg}`} aria-hidden />
         )}
         <div
-          className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-950/95 via-brand-950/75 to-brand-950/10 max-lg:via-brand-950/80 max-lg:to-brand-950/55"
+          className="absolute inset-0 -z-10 bg-gradient-to-b from-brand-950/85 via-brand-950/75 to-brand-950/90 lg:bg-gradient-to-r lg:from-brand-950 lg:from-35% lg:via-brand-950/70 lg:via-55% lg:to-brand-950/10"
           aria-hidden
         />
-        <div className="container-page pb-28 pt-8 sm:pb-32 sm:pt-10 lg:pb-36">
+        <div className="container-page flex flex-col justify-center pb-28 pt-8 sm:pb-32 sm:pt-10 lg:min-h-[520px] lg:pb-32">
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-sm text-brand-200">
             <Link href="/" className="hover:text-white">{t("breadcrumbHome")}</Link>
             <ChevronRight className="size-4 text-brand-400" aria-hidden />
@@ -125,18 +132,18 @@ export default async function EventPage({ params }: Props) {
             <span className="line-clamp-1 text-white" aria-current="page">{event.title}</span>
           </nav>
 
-          <span className="mt-6 inline-flex items-center gap-1.5 rounded-lg bg-white px-2.5 py-1 text-xs font-bold text-brand-700">
+          <span className="mt-6 inline-flex self-start items-center gap-1.5 rounded-lg bg-white px-2.5 py-1 text-xs font-bold text-brand-700">
             <CategoryIcon className="size-3.5" aria-hidden />
             {category}
           </span>
-          <h1 className="mt-3 max-w-3xl font-display text-[34px] font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-[56px]">
+          <h1 className="mt-3 max-w-2xl font-display text-[32px] font-extrabold leading-[1.15] tracking-tight text-white sm:text-5xl lg:text-[52px]">
             {event.title}
           </h1>
           {event.description && (
             <p className="mt-4 line-clamp-3 max-w-xl text-base leading-relaxed text-brand-100 sm:text-lg">{event.description}</p>
           )}
 
-          <ul className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-[15px] font-semibold text-white">
+          <ul className="mt-7 flex max-w-2xl flex-wrap items-start gap-x-6 gap-y-3 text-[15px] font-semibold text-white">
             <li className="flex items-center gap-2">
               <CalendarDays className="size-5 text-brand-200" aria-hidden />
               {formatEventDate(event.starts_at, locale, false)}
@@ -145,8 +152,8 @@ export default async function EventPage({ params }: Props) {
               <Clock className="size-5 text-brand-200" aria-hidden />
               {formatEventTime(event.starts_at, locale)}
             </li>
-            <li className="flex items-center gap-2">
-              <MapPin className="size-5 text-brand-200" aria-hidden />
+            <li className="flex items-start gap-2">
+              <MapPin className="mt-px size-5 shrink-0 text-brand-200" aria-hidden />
               {event.venue_name}, {event.city}
             </li>
           </ul>
@@ -215,17 +222,18 @@ export default async function EventPage({ params }: Props) {
             {/* Section tabs (jump links) */}
             <nav aria-label={t("tabOverview")} className="-mx-1 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <ul className="flex w-max min-w-full gap-1 rounded-2xl bg-ink-50 p-1.5 ring-1 ring-ink-100">
-                {tabs.map((tab, i) => (
-                  <li key={tab.id}>
+                {tabs.map(({ id, label, icon: TabIcon }, i) => (
+                  <li key={id}>
                     <a
-                      href={`#${tab.id}`}
+                      href={`#${id}`}
                       className={
                         i === 0
-                          ? "block rounded-xl bg-brand-gradient px-5 py-2.5 text-sm font-semibold text-white shadow-sm"
-                          : "block rounded-xl px-5 py-2.5 text-sm font-semibold text-ink-700 transition hover:bg-white hover:text-brand-700"
+                          ? "flex items-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-brand-600 to-fuchsia-600 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_6px_16px_rgb(124_58_237/0.3)]"
+                          : "flex items-center gap-2 whitespace-nowrap rounded-xl px-4 py-2.5 text-sm font-semibold text-ink-800 transition hover:bg-white hover:text-brand-700"
                       }
                     >
-                      {tab.label}
+                      <TabIcon className={i === 0 ? "size-4" : "size-4 text-brand-600"} aria-hidden />
+                      {label}
                     </a>
                   </li>
                 ))}
@@ -268,9 +276,11 @@ export default async function EventPage({ params }: Props) {
                     return (
                       <li
                         key={h}
-                        className="flex flex-col items-center gap-2.5 rounded-2xl bg-brand-50/60 px-3 py-5 text-center ring-1 ring-brand-100/70"
+                        className="flex flex-col items-center gap-3 rounded-2xl border border-ink-200 bg-white px-3 py-5 text-center transition-colors hover:border-brand-300 hover:bg-brand-50/40"
                       >
-                        <Icon className="size-8 text-brand-600" strokeWidth={1.6} aria-hidden />
+                        <span className="grid size-14 place-items-center rounded-full bg-brand-100 text-brand-600">
+                          <Icon className="size-7" strokeWidth={1.7} aria-hidden />
+                        </span>
                         <span className="text-sm font-semibold leading-snug text-ink-800">
                           {t.has(`highlights.${h}`) ? t(`highlights.${h}`) : h}
                         </span>
@@ -340,16 +350,8 @@ export default async function EventPage({ params }: Props) {
             {details.faqs.length > 0 && (
               <section id="faq" className="scroll-mt-28 pt-10">
                 <h2 className={heading}>{t("faqTitle")}</h2>
-                <div className="mt-5 divide-y divide-ink-100 rounded-2xl ring-1 ring-ink-100">
-                  {details.faqs.map((f) => (
-                    <details key={f.question} className="group px-4 sm:px-5">
-                      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-ink-900 [&::-webkit-details-marker]:hidden">
-                        {f.question}
-                        <ChevronDown className="size-5 shrink-0 text-brand-600 transition-transform group-open:rotate-180" aria-hidden />
-                      </summary>
-                      <p className="pb-4 text-[15px] leading-relaxed text-ink-600">{f.answer}</p>
-                    </details>
-                  ))}
+                <div className="mt-5">
+                  <FaqList items={details.faqs} />
                 </div>
               </section>
             )}

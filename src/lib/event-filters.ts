@@ -1,6 +1,6 @@
 // Events listing (screen 02) filters: read from and written to the URL. Pure, safe for client components.
 
-export const EVENT_CATEGORIES = ["concert", "conference", "comedy", "sport", "festival", "theatre"] as const;
+export const EVENT_CATEGORIES = ["concert", "conference", "comedy", "sport", "theatre", "festival", "other"] as const;
 export const DATE_FILTERS = ["today", "week", "weekend", "month"] as const;
 export const SORTS = ["date", "price_asc", "price_desc"] as const;
 export const PER_PAGE = 9;

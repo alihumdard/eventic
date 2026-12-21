@@ -223,7 +223,17 @@
     "ctaTitle": "Vous organisez un événement ?",
     "ctaText": "Vendez vos billets en ligne, gérez les ventes au guichet et suivez la fréquentation en temps réel.",
     "ctaButton": "Créer votre événement",
-    "search": "Rechercher"
+    "search": "Rechercher",
+    "tiles": {
+      "all": "Tous",
+      "concert": "Concerts",
+      "conference": "Conférences",
+      "comedy": "Humour",
+      "sport": "Sports",
+      "theatre": "Culturel",
+      "festival": "Festivals",
+      "other": "Plus"
+    }
   },
   "event": {
     "metaFallback": "Événement",

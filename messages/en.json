@@ -223,7 +223,17 @@
     "ctaTitle": "Planning an Event?",
     "ctaText": "Sell tickets online, manage on-site sales and track attendance in real time.",
     "ctaButton": "Create Your Event",
-    "search": "Search"
+    "search": "Search",
+    "tiles": {
+      "all": "All Events",
+      "concert": "Concerts",
+      "conference": "Conferences",
+      "comedy": "Comedy",
+      "sport": "Sports",
+      "theatre": "Cultural",
+      "festival": "Festivals",
+      "other": "More"
+    }
   },
   "event": {
     "metaFallback": "Event",
