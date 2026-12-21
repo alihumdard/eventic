@@ -25,7 +25,7 @@ import { HeroSearch } from "@/components/home/HeroSearch";
 import { NewsletterForm } from "@/components/home/NewsletterForm";
 import { PaymentLogos } from "@/components/PaymentLogos";
 import heroImage from "../../../../public/images/hero.png";
-import whyImage from "../../../../public/images/why-happy-buyer.png";
+import whyImage from "../../../../public/images/why-happy-buyer.jpg";
 import toolsImage from "../../../../public/images/tools-dashboard.png";
 import organizerCrowd from "../../../../public/images/organizer-crowd.jpg";
 
@@ -167,47 +167,52 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         )}
       </section>
 
-      {/* ---- Why choose + organizers CTA -------------------------------- */}
-      <section className="bg-white py-12">
-        <div className="container-page grid items-center gap-8 lg:grid-cols-[1fr_0.85fr_1.25fr] lg:gap-6">
-          <div>
-            <SectionTitle title={t("whyTitle")} />
-            <p className="mt-2 max-w-sm text-sm leading-relaxed text-ink-600">{t("whyText")}</p>
-            <ul className="mt-5 space-y-2.5">
-              {(t.raw("why") as string[]).map((line) => (
-                <li key={line} className="flex items-center gap-3 text-sm font-medium text-ink-800">
-                  <CheckCircle2 className="size-5 shrink-0 fill-brand-600 text-white" aria-hidden />
-                  {line}
-                </li>
-              ))}
-            </ul>
+      {/* ---- Why choose + organizers CTA (picture sits on the section's bottom edge) -- */}
+      <section className="bg-white pt-8 lg:pt-6">
+        <div className="container-page grid items-center gap-8 lg:grid-cols-[1.05fr_0.85fr_1.2fr] lg:gap-6">
+          <div className="lg:pb-6">
+            <h2 className="flex items-center gap-4 font-display text-2xl font-extrabold text-ink-900 sm:text-[28px] xl:whitespace-nowrap">
+              <span className="h-1 w-10 shrink-0 rounded-full bg-brand-600" aria-hidden />
+              {t("whyTitle")}
+            </h2>
+            <div className="pl-14">
+              <p className="mt-1 max-w-sm text-sm leading-snug text-ink-700">{t("whyText")}</p>
+              <ul className="mt-4 space-y-1.5">
+                {(t.raw("why") as string[]).map((line) => (
+                  <li key={line} className="flex items-center gap-3 text-sm text-ink-800">
+                    <CheckCircle2 className="size-5 shrink-0 fill-brand-600 text-white" aria-hidden />
+                    {line}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           <Image
             src={whyImage}
             alt=""
             placeholder="blur"
-            sizes="(min-width: 1024px) 25vw, 80vw"
-            className="mx-auto w-full max-w-sm lg:max-w-none"
+            sizes="(min-width: 1024px) 26vw, 80vw"
+            className="mx-auto w-full max-w-sm self-end lg:max-w-none"
           />
 
-          <div className="relative isolate overflow-hidden rounded-3xl bg-brand-900 p-8 text-white shadow-[0_20px_50px_rgb(46_16_101/0.35)] sm:p-10">
+          <div className="relative isolate mb-8 overflow-hidden rounded-3xl bg-brand-900 px-7 py-7 text-white shadow-[0_16px_40px_rgb(46_16_101/0.3)] lg:mb-6">
             <Image
               src={organizerCrowd}
               alt=""
               placeholder="blur"
               fill
-              sizes="(min-width: 1024px) 40vw, 95vw"
+              sizes="(min-width: 1024px) 38vw, 95vw"
               className="-z-10 object-cover object-right"
             />
-            <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-800/95 via-brand-700/70 to-brand-600/10" aria-hidden />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-800/95 via-brand-700/75 to-brand-600/20" aria-hidden />
             <div className="flex items-center gap-4">
               <CalendarDays className="size-9 shrink-0" strokeWidth={1.6} aria-hidden />
               <h3 className="font-display text-2xl font-extrabold">{t("orgTitle")}</h3>
             </div>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-brand-50 sm:pl-[52px]">{t("orgText")}</p>
             <div className="sm:pl-[52px]">
-              <ButtonLink href="/auth/register?type=organizer" variant="white" className="mt-6 h-12 px-6 text-brand-700">
+              <p className="mt-2 max-w-xs text-sm leading-snug text-brand-50">{t("orgText")}</p>
+              <ButtonLink href="/auth/register?type=organizer" variant="white" className="mt-5 h-11 px-6 text-brand-700">
                 {t("orgCta")}
                 <ArrowRight className="size-4" aria-hidden />
               </ButtonLink>
