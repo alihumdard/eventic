@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { api } from "@/lib/api";
 import type { HomeData } from "@/lib/types";
+import { demoHome, usesDemoData } from "@/lib/demo";
 import { ButtonLink } from "@/components/ui/Button";
 import { EventCard } from "@/components/events/EventCard";
 import { HeroSearch } from "@/components/home/HeroSearch";
@@ -35,18 +36,19 @@ async function getHome(locale: string): Promise<HomeData> {
   try {
     return await api<HomeData>("/home", { locale, revalidate: 60 });
   } catch {
-    return EMPTY; // The page still renders when the API is down.
+    // No backend configured yet (design preview): show the sample snapshot. Otherwise the page still renders, empty.
+    return usesDemoData ? demoHome(locale) : EMPTY;
   }
 }
 
 function SectionTitle({ title, text, light = false }: { title: string; text?: string; light?: boolean }) {
   return (
     <div>
-      <h2 className={`flex items-center gap-4 font-display text-2xl font-extrabold sm:text-3xl ${light ? "text-white" : "text-ink-900"}`}>
-        <span className="h-1 w-10 shrink-0 rounded-full bg-brand-600" aria-hidden />
+      <h2 className={`flex items-center gap-3 font-display text-2xl font-extrabold sm:gap-4 sm:text-3xl ${light ? "text-white" : "text-ink-900"}`}>
+        <span className="h-1 w-6 shrink-0 rounded-full bg-brand-600 sm:w-10" aria-hidden />
         {title}
       </h2>
-      {text && <p className={`mt-2 pl-14 text-sm ${light ? "text-brand-100" : "text-ink-500"}`}>{text}</p>}
+      {text && <p className={`mt-2 pl-9 text-sm sm:pl-14 ${light ? "text-brand-100" : "text-ink-500"}`}>{text}</p>}
     </div>
   );
 }
@@ -85,30 +87,33 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   return (
     <>
       {/* ---- Hero ------------------------------------------------------ */}
-      <section className="relative isolate overflow-hidden bg-brand-950">
-        <Image
-          src={heroImage}
-          alt=""
-          priority
-          placeholder="blur"
-          fill
-          sizes="100vw"
-          className="-z-10 object-cover object-[70%_center] lg:object-right"
-        />
+      {/* Desktop: the hero fits the first screen and the picture stops above the search bar, so the phone is never cut. */}
+      <section className="relative isolate overflow-hidden bg-brand-950 lg:flex lg:h-[calc(100svh-108px-40px)] lg:max-h-[620px] lg:min-h-[470px] lg:items-center">
+        <div className="absolute inset-x-0 top-0 bottom-0 -z-10 lg:bottom-12">
+          <Image
+            src={heroImage}
+            alt=""
+            priority
+            placeholder="blur"
+            fill
+            sizes="100vw"
+            className="object-cover object-[70%_center] lg:object-right"
+          />
+        </div>
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-950 via-brand-950/85 to-brand-950/10 lg:via-brand-950/60" aria-hidden />
-        <div className="container-page pb-28 pt-14 sm:pt-20 lg:pb-32">
-          <div className="max-w-xl">
+        <div className="container-page pb-28 pt-14 sm:pt-20 lg:pb-16 lg:pt-6">
+          <div className="max-w-xl lg:max-w-2xl">
             <p className="inline-flex items-center gap-2 rounded-md bg-brand-600/40 px-3 py-1.5 text-xs font-semibold text-brand-100 ring-1 ring-brand-400/40 backdrop-blur">
               <CalendarDays className="size-3.5" aria-hidden />
               {t("badge")}
             </p>
-            <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl">
+            <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[46px] xl:text-[52px]">
               {t("heroTitle")}{" "}
               <span className="bg-gradient-to-r from-fuchsia-400 via-brand-400 to-violet-300 bg-clip-text text-transparent">
                 {t("heroHighlight")}
               </span>
             </h1>
-            <p className="mt-5 max-w-lg text-base leading-relaxed text-brand-100">{t("heroText")}</p>
+            <p className="mt-5 max-w-lg text-base lg:mt-4 leading-relaxed text-brand-100">{t("heroText")}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href="/events" size="lg" className="bg-gradient-to-r from-brand-500 to-fuchsia-600 hover:from-brand-600 hover:to-fuchsia-700">
                 {t("explore")}
@@ -169,13 +174,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* ---- Why choose + organizers CTA (picture sits on the section's bottom edge) -- */}
       <section className="bg-white pt-8 lg:pt-6">
-        <div className="container-page grid items-center gap-8 lg:grid-cols-[1.05fr_0.85fr_1.2fr] lg:items-end lg:gap-6">
-          <div className="lg:pb-2">
-            <h2 className="flex items-center gap-4 font-display text-2xl font-extrabold text-ink-900 sm:text-[28px] xl:whitespace-nowrap">
-              <span className="h-1 w-10 shrink-0 rounded-full bg-brand-600" aria-hidden />
+        <div className="container-page grid items-center gap-8 md:grid-cols-2 md:items-end lg:grid-cols-[1.05fr_0.85fr_1.2fr] lg:gap-6">
+          <div className="md:pb-6 lg:pb-2">
+            <h2 className="flex items-center gap-3 font-display text-2xl font-extrabold text-ink-900 sm:gap-4 sm:text-[28px] xl:whitespace-nowrap">
+              <span className="h-1 w-6 shrink-0 rounded-full bg-brand-600 sm:w-10" aria-hidden />
               {t("whyTitle")}
             </h2>
-            <div className="pl-14">
+            <div className="pl-9 sm:pl-14">
               <p className="mt-1 max-w-sm text-sm leading-snug text-ink-700">{t("whyText")}</p>
               <ul className="mt-4 space-y-1.5">
                 {(t.raw("why") as string[]).map((line) => (
@@ -193,10 +198,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             alt=""
             placeholder="blur"
             sizes="(min-width: 1024px) 26vw, 80vw"
-            className="mx-auto w-full max-w-sm self-end lg:max-w-none"
+            className="mx-auto w-full max-w-xs self-end sm:max-w-sm lg:max-w-none"
           />
 
-          <div className="relative isolate mb-8 overflow-hidden rounded-3xl bg-brand-900 px-7 py-8 text-white shadow-[0_16px_40px_rgb(46_16_101/0.3)] lg:mb-2">
+          <div className="relative isolate mb-8 overflow-hidden rounded-3xl bg-brand-900 px-6 py-7 sm:px-7 sm:py-8 md:col-span-2 lg:col-span-1 text-white shadow-[0_16px_40px_rgb(46_16_101/0.3)] lg:mb-2">
             <Image
               src={organizerCrowd}
               alt=""

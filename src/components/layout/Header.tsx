@@ -307,13 +307,13 @@ export function Header() {
             <ButtonLink
               href={accountHref}
               variant="outline"
-              className="hidden h-10 px-5 sm:inline-flex"
+              className="h-10 px-5 max-sm:hidden"
             >
               {accountLabel}
             </ButtonLink>
             <ButtonLink
               href={createHref}
-              className="hidden h-10 px-6 md:inline-flex"
+              className="h-10 px-6 max-md:hidden"
             >
               {th("createEvent")}
             </ButtonLink>

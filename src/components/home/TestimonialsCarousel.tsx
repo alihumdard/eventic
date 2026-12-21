@@ -63,7 +63,7 @@ export function TestimonialsCarousel({
 
   const arrowClass = (enabled: boolean) =>
     cn(
-      "grid size-12 place-items-center rounded-full transition-all duration-300",
+      "grid size-10 place-items-center rounded-full sm:size-12 transition-all duration-300",
       enabled
         ? "bg-brand-700 text-white shadow-[0_8px_20px_rgb(91_33_182/0.35)] hover:scale-105 hover:bg-brand-800"
         : "cursor-default border border-brand-200 bg-white text-brand-300",
@@ -73,14 +73,14 @@ export function TestimonialsCarousel({
     <div>
       <div className="flex items-end justify-between gap-6">
         <div>
-          <h2 className="flex items-center gap-4 font-display text-2xl font-extrabold text-ink-900 sm:text-3xl">
-            <span className="h-1 w-10 shrink-0 rounded-full bg-brand-600" aria-hidden />
+          <h2 className="flex items-center gap-3 font-display text-2xl font-extrabold text-ink-900 sm:gap-4 sm:text-3xl">
+            <span className="h-1 w-6 shrink-0 rounded-full bg-brand-600 sm:w-10" aria-hidden />
             {title}
           </h2>
-          <p className="mt-2 pl-14 text-sm text-ink-500">{text}</p>
+          <p className="mt-2 pl-9 text-sm text-ink-500 sm:pl-14">{text}</p>
         </div>
         {maxIndex > 0 && (
-          <div className="flex shrink-0 gap-3">
+          <div className="flex shrink-0 gap-2 sm:gap-3">
             <button type="button" onClick={() => go(-1)} disabled={current === 0} aria-label={prevLabel} className={arrowClass(current > 0)}>
               <ArrowLeft className="size-5" />
             </button>

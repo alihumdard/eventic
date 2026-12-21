@@ -43,8 +43,8 @@ export async function Footer() {
 
   return (
     <footer className="bg-brand-950 text-brand-100">
-      <div className="container-page grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.3fr]">
-        <div className="max-w-xs">
+      <div className="container-page grid grid-cols-2 gap-x-6 gap-y-10 py-12 md:grid-cols-3 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.3fr] lg:py-14">
+        <div className="col-span-2 max-w-sm md:col-span-3 lg:col-span-1 lg:max-w-xs">
           <Logo light />
           <p className="mt-4 text-sm leading-relaxed text-brand-200">{t("about")}</p>
           <SocialLinks className="mt-5 gap-4 text-white" iconClassName="size-5" />
@@ -65,7 +65,7 @@ export async function Footer() {
           </div>
         ))}
 
-        <div>
+        <div className="md:col-span-3 lg:col-span-1">
           <h3 className="font-display text-sm font-bold text-white">{t("availableIn")}</h3>
           <div className="mt-4 max-w-56">
             <LanguageSwitcher variant="full" />

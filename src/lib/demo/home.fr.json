@@ -1,0 +1,395 @@
+{
+ "featured": [
+  {
+   "id": 1,
+   "slug": "concert-live-nuit-de-lafrobeat",
+   "title": "Concert Live : Nuit de l'Afrobeat",
+   "title_fr": "Concert Live : Nuit de l'Afrobeat",
+   "title_en": "Live Concert: Afrobeat Night",
+   "description": "Rejoignez-nous pour Concert Live : Nuit de l'Afrobeat. Billets disponibles en ligne et au guichet.",
+   "category": "concert",
+   "venue_name": "Centre Culturel Franco-Nigérien",
+   "venue_address": null,
+   "city": "Niamey",
+   "starts_at": "2027-01-02T19:00:00+01:00",
+   "ends_at": "2027-01-02T23:30:00+01:00",
+   "poster_url": null,
+   "status": "published",
+   "is_featured": true,
+   "is_on_sale": true,
+   "max_tickets_per_order": 10,
+   "price_from": 3000,
+   "currency": "XOF",
+   "organizer": {
+    "name": "Niamey Live Productions",
+    "slug": "niamey-live"
+   },
+   "ticket_categories": [
+    {
+     "id": 1,
+     "name": "Normal",
+     "description": null,
+     "price": 3000,
+     "remaining": 500,
+     "sold_out": false
+    },
+    {
+     "id": 2,
+     "name": "VIP",
+     "description": null,
+     "price": 10000,
+     "remaining": 100,
+     "sold_out": false
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "slug": "forum-tech-niger-2027",
+   "title": "Forum Tech Niger 2027",
+   "title_fr": "Forum Tech Niger 2027",
+   "title_en": "Niger Tech Forum 2027",
+   "description": "Rejoignez-nous pour Forum Tech Niger 2027. Billets disponibles en ligne et au guichet.",
+   "category": "conference",
+   "venue_name": "Centre International de Conférences Mahatma Gandhi",
+   "venue_address": null,
+   "city": "Niamey",
+   "starts_at": "2027-01-06T19:00:00+01:00",
+   "ends_at": "2027-01-06T23:30:00+01:00",
+   "poster_url": null,
+   "status": "published",
+   "is_featured": true,
+   "is_on_sale": true,
+   "max_tickets_per_order": 10,
+   "price_from": 2000,
+   "currency": "XOF",
+   "organizer": {
+    "name": "Niamey Live Productions",
+    "slug": "niamey-live"
+   },
+   "ticket_categories": [
+    {
+     "id": 3,
+     "name": "Standard",
+     "description": null,
+     "price": 2000,
+     "remaining": 400,
+     "sold_out": false
+    },
+    {
+     "id": 4,
+     "name": "Premium",
+     "description": null,
+     "price": 7500,
+     "remaining": 80,
+     "sold_out": false
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "slug": "soiree-stand-up-rire-a-niamey",
+   "title": "Soirée Stand-up : Rire à Niamey",
+   "title_fr": "Soirée Stand-up : Rire à Niamey",
+   "title_en": "Stand-up Night: Laugh in Niamey",
+   "description": "Rejoignez-nous pour Soirée Stand-up : Rire à Niamey. Billets disponibles en ligne et au guichet.",
+   "category": "comedy",
+   "venue_name": "Palais du 29 Juillet",
+   "venue_address": null,
+   "city": "Niamey",
+   "starts_at": "2027-01-10T19:00:00+01:00",
+   "ends_at": "2027-01-10T23:30:00+01:00",
+   "poster_url": null,
+   "status": "published",
+   "is_featured": true,
+   "is_on_sale": true,
+   "max_tickets_per_order": 10,
+   "price_from": 2500,
+   "currency": "XOF",
+   "organizer": {
+    "name": "Niamey Live Productions",
+    "slug": "niamey-live"
+   },
+   "ticket_categories": [
+    {
+     "id": 5,
+     "name": "Normal",
+     "description": null,
+     "price": 2500,
+     "remaining": 600,
+     "sold_out": false
+    },
+    {
+     "id": 6,
+     "name": "VIP",
+     "description": null,
+     "price": 7500,
+     "remaining": 120,
+     "sold_out": false
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "slug": "match-de-gala-niamey-vs-zinder",
+   "title": "Match de gala : Niamey vs Zinder",
+   "title_fr": "Match de gala : Niamey vs Zinder",
+   "title_en": "Gala match: Niamey vs Zinder",
+   "description": "Rejoignez-nous pour Match de gala : Niamey vs Zinder. Billets disponibles en ligne et au guichet.",
+   "category": "sport",
+   "venue_name": "Stade Général Seyni Kountché",
+   "venue_address": null,
+   "city": "Niamey",
+   "starts_at": "2027-01-17T19:00:00+01:00",
+   "ends_at": "2027-01-17T23:30:00+01:00",
+   "poster_url": null,
+   "status": "published",
+   "is_featured": true,
+   "is_on_sale": true,
+   "max_tickets_per_order": 10,
+   "price_from": 1000,
+   "currency": "XOF",
+   "organizer": {
+    "name": "Niamey Live Productions",
+    "slug": "niamey-live"
+   },
+   "ticket_categories": [
+    {
+     "id": 7,
+     "name": "Tribune",
+     "description": null,
+     "price": 1000,
+     "remaining": 3000,
+     "sold_out": false
+    },
+    {
+     "id": 8,
+     "name": "Tribune d'honneur",
+     "description": null,
+     "price": 5000,
+     "remaining": 300,
+     "sold_out": false
+    }
+   ]
+  }
+ ],
+ "upcoming": [
+  {
+   "id": 1,
+   "slug": "concert-live-nuit-de-lafrobeat",
+   "title": "Concert Live : Nuit de l'Afrobeat",
+   "title_fr": "Concert Live : Nuit de l'Afrobeat",
+   "title_en": "Live Concert: Afrobeat Night",
+   "description": "Rejoignez-nous pour Concert Live : Nuit de l'Afrobeat. Billets disponibles en ligne et au guichet.",
+   "category": "concert",
+   "venue_name": "Centre Culturel Franco-Nigérien",
+   "venue_address": null,
+   "city": "Niamey",
+   "starts_at": "2027-01-02T19:00:00+01:00",
+   "ends_at": "2027-01-02T23:30:00+01:00",
+   "poster_url": null,
+   "status": "published",
+   "is_featured": true,
+   "is_on_sale": true,
+   "max_tickets_per_order": 10,
+   "price_from": 3000,
+   "currency": "XOF",
+   "organizer": {
+    "name": "Niamey Live Productions",
+    "slug": "niamey-live"
+   },
+   "ticket_categories": [
+    {
+     "id": 1,
+     "name": "Normal",
+     "description": null,
+     "price": 3000,
+     "remaining": 500,
+     "sold_out": false
+    },
+    {
+     "id": 2,
+     "name": "VIP",
+     "description": null,
+     "price": 10000,
+     "remaining": 100,
+     "sold_out": false
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "slug": "forum-tech-niger-2027",
+   "title": "Forum Tech Niger 2027",
+   "title_fr": "Forum Tech Niger 2027",
+   "title_en": "Niger Tech Forum 2027",
+   "description": "Rejoignez-nous pour Forum Tech Niger 2027. Billets disponibles en ligne et au guichet.",
+   "category": "conference",
+   "venue_name": "Centre International de Conférences Mahatma Gandhi",
+   "venue_address": null,
+   "city": "Niamey",
+   "starts_at": "2027-01-06T19:00:00+01:00",
+   "ends_at": "2027-01-06T23:30:00+01:00",
+   "poster_url": null,
+   "status": "published",
+   "is_featured": true,
+   "is_on_sale": true,
+   "max_tickets_per_order": 10,
+   "price_from": 2000,
+   "currency": "XOF",
+   "organizer": {
+    "name": "Niamey Live Productions",
+    "slug": "niamey-live"
+   },
+   "ticket_categories": [
+    {
+     "id": 3,
+     "name": "Standard",
+     "description": null,
+     "price": 2000,
+     "remaining": 400,
+     "sold_out": false
+    },
+    {
+     "id": 4,
+     "name": "Premium",
+     "description": null,
+     "price": 7500,
+     "remaining": 80,
+     "sold_out": false
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "slug": "soiree-stand-up-rire-a-niamey",
+   "title": "Soirée Stand-up : Rire à Niamey",
+   "title_fr": "Soirée Stand-up : Rire à Niamey",
+   "title_en": "Stand-up Night: Laugh in Niamey",
+   "description": "Rejoignez-nous pour Soirée Stand-up : Rire à Niamey. Billets disponibles en ligne et au guichet.",
+   "category": "comedy",
+   "venue_name": "Palais du 29 Juillet",
+   "venue_address": null,
+   "city": "Niamey",
+   "starts_at": "2027-01-10T19:00:00+01:00",
+   "ends_at": "2027-01-10T23:30:00+01:00",
+   "poster_url": null,
+   "status": "published",
+   "is_featured": true,
+   "is_on_sale": true,
+   "max_tickets_per_order": 10,
+   "price_from": 2500,
+   "currency": "XOF",
+   "organizer": {
+    "name": "Niamey Live Productions",
+    "slug": "niamey-live"
+   },
+   "ticket_categories": [
+    {
+     "id": 5,
+     "name": "Normal",
+     "description": null,
+     "price": 2500,
+     "remaining": 600,
+     "sold_out": false
+    },
+    {
+     "id": 6,
+     "name": "VIP",
+     "description": null,
+     "price": 7500,
+     "remaining": 120,
+     "sold_out": false
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "slug": "match-de-gala-niamey-vs-zinder",
+   "title": "Match de gala : Niamey vs Zinder",
+   "title_fr": "Match de gala : Niamey vs Zinder",
+   "title_en": "Gala match: Niamey vs Zinder",
+   "description": "Rejoignez-nous pour Match de gala : Niamey vs Zinder. Billets disponibles en ligne et au guichet.",
+   "category": "sport",
+   "venue_name": "Stade Général Seyni Kountché",
+   "venue_address": null,
+   "city": "Niamey",
+   "starts_at": "2027-01-17T19:00:00+01:00",
+   "ends_at": "2027-01-17T23:30:00+01:00",
+   "poster_url": null,
+   "status": "published",
+   "is_featured": true,
+   "is_on_sale": true,
+   "max_tickets_per_order": 10,
+   "price_from": 1000,
+   "currency": "XOF",
+   "organizer": {
+    "name": "Niamey Live Productions",
+    "slug": "niamey-live"
+   },
+   "ticket_categories": [
+    {
+     "id": 7,
+     "name": "Tribune",
+     "description": null,
+     "price": 1000,
+     "remaining": 3000,
+     "sold_out": false
+    },
+    {
+     "id": 8,
+     "name": "Tribune d'honneur",
+     "description": null,
+     "price": 5000,
+     "remaining": 300,
+     "sold_out": false
+    }
+   ]
+  }
+ ],
+ "categories": {
+  "concert": 1,
+  "conference": 1,
+  "comedy": 1,
+  "sport": 1
+ },
+ "cities": [
+  "Niamey"
+ ],
+ "stats": {
+  "events": 4,
+  "tickets_sold": 0,
+  "organizers": 1
+ },
+ "testimonials": [
+  {
+   "author_name": "Exemple : Organisateur",
+   "author_role": "Organisateur d’événements",
+   "quote": "EvenTIC a simplifié toute la gestion de notre événement, de la vente en ligne au contrôle d’accès.",
+   "rating": 5,
+   "photo_url": null
+  },
+  {
+   "author_name": "Exemple : Coordinatrice",
+   "author_role": "Coordinatrice de conférences",
+   "quote": "Une plateforme professionnelle et simple, avec un bon support et des paiements fiables.",
+   "rating": 5,
+   "photo_url": null
+  },
+  {
+   "author_name": "Exemple : Participant",
+   "author_role": "Participant",
+   "quote": "Réserver a été très facile et l’entrée par QR code rapide et sans souci.",
+   "rating": 5,
+   "photo_url": null
+  },
+  {
+   "author_name": "Exemple : Guichet",
+   "author_role": "Agent de billetterie",
+   "quote": "La vente sur place et l’impression des billets se font en quelques secondes.",
+   "rating": 5,
+   "photo_url": null
+  }
+ ],
+ "partners": []
+}

@@ -30,9 +30,9 @@ export function HeroSearch({ cities }: { cities: string[] }) {
     <form
       onSubmit={submit}
       role="search"
-      className="grid gap-3 rounded-2xl border border-ink-100 bg-white p-3 shadow-[0_12px_40px_rgb(30_10_69/0.12)] md:grid-cols-[1fr_200px_180px_auto]"
+      className="grid gap-3 rounded-2xl border border-ink-100 bg-white p-3 shadow-[0_12px_40px_rgb(30_10_69/0.12)] sm:grid-cols-2 md:grid-cols-[1fr_1fr_auto] lg:grid-cols-[1fr_200px_180px_auto]"
     >
-      <label className="relative">
+      <label className="relative sm:col-span-2 md:col-span-3 lg:col-span-1">
         <span className="sr-only">{t("search")}</span>
         <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-brand-600" aria-hidden />
         <input
@@ -71,7 +71,7 @@ export function HeroSearch({ cities }: { cities: string[] }) {
         <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-ink-500" aria-hidden />
       </label>
 
-      <Button type="submit" size="lg" className="h-12 px-10">
+      <Button type="submit" size="lg" className="h-12 px-10 sm:col-span-2 md:col-span-1">
         {t("search")}
       </Button>
     </form>
