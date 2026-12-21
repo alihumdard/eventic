@@ -6,17 +6,15 @@ import {
   CalendarDays,
   CheckCircle2,
   Globe,
-  Languages,
   Layers,
   Mail,
-  Percent,
   Printer,
   QrCode,
   Quote,
-  ScanLine,
   ShieldCheck,
-  Smartphone,
+  UserRound,
   UserRoundCheck,
+  Users,
   Zap,
 } from "lucide-react";
 import { api } from "@/lib/api";
@@ -31,7 +29,7 @@ import whyImage from "../../../../public/images/why-happy-buyer.png";
 import toolsImage from "../../../../public/images/tools-dashboard.png";
 import organizerCrowd from "../../../../public/images/organizer-crowd.jpg";
 
-const EMPTY: HomeData = { featured: [], upcoming: [], categories: {}, cities: [], testimonials: [], partners: [] };
+const EMPTY: HomeData = { featured: [], upcoming: [], categories: {}, cities: [], stats: { events: 0, tickets_sold: 0, organizers: 0 }, testimonials: [], partners: [] };
 
 async function getHome(locale: string): Promise<HomeData> {
   try {
@@ -76,12 +74,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     { icon: UserRoundCheck, key: "access" },
   ] as const;
 
-  const facts = [
-    { icon: Percent, key: "commission" },
-    { icon: Smartphone, key: "providers" },
-    { icon: Languages, key: "languages" },
-    { icon: ScanLine, key: "validation" },
-  ] as const;
+  const number = new Intl.NumberFormat(locale === "en" ? "en-GB" : "fr-FR");
+  const stats = [
+    { icon: CalendarDays, value: number.format(home.stats?.events ?? 0), label: t("stats.events") },
+    { icon: Users, value: number.format(home.stats?.tickets_sold ?? 0), label: t("stats.tickets") },
+    { icon: UserRound, value: number.format(home.stats?.organizers ?? 0), label: t("stats.organizers") },
+    { icon: ShieldCheck, value: t("stats.signedValue"), label: t("stats.signed") },
+  ];
 
   return (
     <>
@@ -245,15 +244,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      {/* ---- Facts band (platform facts from the spec, not invented figures) -- */}
-      <section className="bg-brand-gradient">
-        <ul className="container-page grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-white/15">
-          {facts.map(({ icon: Icon, key }) => (
-            <li key={key} className="flex items-center gap-4 text-white lg:justify-center lg:px-4">
-              <Icon className="size-10 shrink-0 text-brand-200" strokeWidth={1.5} aria-hidden />
-              <div>
-                <p className="font-display text-2xl font-extrabold">{t(`facts.${key}.value`)}</p>
-                <p className="text-sm text-brand-100">{t(`facts.${key}.label`)}</p>
+      {/* ---- Stats band: real figures from the API (section 13: no invented numbers) -- */}
+      <section className="relative isolate overflow-hidden bg-brand-950">
+        <Image src={organizerCrowd} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-25 mix-blend-luminosity" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-950/90 via-brand-900/80 to-brand-950/90" aria-hidden />
+        <ul className="container-page grid grid-cols-2 gap-y-6 py-5 lg:grid-cols-4 lg:divide-x lg:divide-white/15">
+          {stats.map(({ icon: Icon, value, label }) => (
+            <li key={label} className="flex items-center justify-center gap-4 px-4 text-white">
+              <Icon className="size-8 shrink-0" strokeWidth={1.5} aria-hidden />
+              <div className="leading-tight">
+                <p className="font-display text-xl font-extrabold">{value}</p>
+                <p className="text-xs text-brand-100">{label}</p>
               </div>
             </li>
           ))}

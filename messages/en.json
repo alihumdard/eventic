@@ -147,24 +147,6 @@
         "text": "Validate tickets at the entrance with a QR code, even offline."
       }
     },
-    "facts": {
-      "commission": {
-        "value": "3%",
-        "label": "commission per ticket, free event creation"
-      },
-      "providers": {
-        "value": "4",
-        "label": "mobile money payment options"
-      },
-      "languages": {
-        "value": "FR / EN",
-        "label": "interface, emails and tickets"
-      },
-      "validation": {
-        "value": "< 1 s",
-        "label": "to validate a ticket at the gate"
-      }
-    },
     "testimonialsTitle": "What our clients say",
     "testimonialsText": "Trusted by event organizers and audiences alike.",
     "partnersTitle": "Our payment partners",
@@ -172,7 +154,14 @@
     "newsText": "Get new events and platform news in your inbox.",
     "newsPlaceholder": "Enter your email address",
     "newsButton": "Subscribe",
-    "newsDone": "Thank you! You are subscribed."
+    "newsDone": "Thank you! You are subscribed.",
+    "stats": {
+      "events": "Events hosted",
+      "tickets": "Tickets sold",
+      "organizers": "Verified organizers",
+      "signedValue": "100%",
+      "signed": "Signed and verified QR tickets"
+    }
   },
   "footer": {
     "about": "A complete, bilingual (French / English) platform for online ticketing, on-site sales and secure access control.",

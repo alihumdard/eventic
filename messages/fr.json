@@ -147,24 +147,6 @@
         "text": "Validez les billets à l'entrée avec un QR code, même hors ligne."
       }
     },
-    "facts": {
-      "commission": {
-        "value": "3 %",
-        "label": "de commission par billet, création gratuite"
-      },
-      "providers": {
-        "value": "4",
-        "label": "moyens de paiement mobile"
-      },
-      "languages": {
-        "value": "FR / EN",
-        "label": "interface, e-mails et billets"
-      },
-      "validation": {
-        "value": "< 1 s",
-        "label": "pour valider un billet à l'entrée"
-      }
-    },
     "testimonialsTitle": "Ce que disent nos clients",
     "testimonialsText": "Organisateurs et participants nous font confiance.",
     "partnersTitle": "Nos partenaires de paiement",
@@ -172,7 +154,14 @@
     "newsText": "Recevez les nouveaux événements et les actualités de la plateforme.",
     "newsPlaceholder": "Votre adresse e-mail",
     "newsButton": "S'abonner",
-    "newsDone": "Merci ! Votre inscription est enregistrée."
+    "newsDone": "Merci ! Votre inscription est enregistrée.",
+    "stats": {
+      "events": "Événements publiés",
+      "tickets": "Billets vendus",
+      "organizers": "Organisateurs vérifiés",
+      "signedValue": "100 %",
+      "signed": "Billets QR signés et vérifiés"
+    }
   },
   "footer": {
     "about": "Une plateforme bilingue (français / anglais) de billetterie en ligne, de vente au guichet et de contrôle d'accès sécurisé.",
