@@ -114,7 +114,7 @@ export function LanguageSwitcher({
           role="listbox"
           className={cn(
             "absolute z-50 mt-1 min-w-36 overflow-hidden rounded-lg border border-ink-100 bg-white py-1 text-sm text-ink-800 shadow-card",
-            variant === "full" ? "bottom-full mb-1 w-full" : "right-0",
+            variant === "full" ? "top-full w-full" : "right-0",
           )}
         >
           {routing.locales.map((l) => (
