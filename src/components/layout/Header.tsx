@@ -245,7 +245,7 @@ function MobileItem({
   }, [visible]);
   const Icon = item.icon;
   const base = cn(
-    "group flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-[15px] font-semibold transition-colors",
+    "group flex w-full items-center gap-3 rounded-xl px-2.5 py-[clamp(8px,1.3dvh,13px)] text-[15px] font-semibold transition-colors",
     active ? "bg-brand-50 text-brand-700" : "text-ink-800 hover:bg-ink-50",
   );
   const icon = (
@@ -511,7 +511,7 @@ export function Header() {
           aria-label={th("menu")}
           inert={!open}
           className={cn(
-            "absolute right-0 top-0 flex max-h-[100dvh] w-[min(88vw,380px)] flex-col overflow-hidden rounded-bl-3xl bg-white shadow-[-20px_10px_60px_rgb(30_10_69/0.3)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+            "absolute inset-y-0 right-0 flex h-[100dvh] w-[min(88vw,380px)] flex-col overflow-hidden bg-white shadow-[-20px_0_60px_rgb(30_10_69/0.3)] sm:rounded-l-3xl transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
             open ? "translate-x-0" : "translate-x-full",
           )}
         >
@@ -535,8 +535,12 @@ export function Header() {
           </div>
 
           {/* Links (scrolls only if a sub-menu makes it too long) */}
-          <nav className="min-h-0 flex-auto overflow-y-auto px-3 py-3" aria-label="Mobile">
-            <div className="flex flex-col gap-0.5">
+          <nav
+            className="flex min-h-0 flex-1 flex-col justify-between gap-4 overflow-y-auto px-3 py-3"
+            aria-label="Mobile"
+          >
+            {/* Links on top, language + contact at the bottom: the screen is filled without an empty block. */}
+            <div className="flex flex-col gap-[clamp(2px,0.8dvh,8px)]">
               {nav.map((item, i) => (
                 <MobileItem
                   key={item.label}
@@ -549,28 +553,30 @@ export function Header() {
               ))}
             </div>
 
-            <div className="mx-1 mt-3 border-t border-ink-100 pt-3">
-              <LanguageSwitcher variant="segmented" />
-            </div>
+            <div>
+              <div className="mx-1 border-t border-ink-100 pt-3">
+                <LanguageSwitcher variant="segmented" />
+              </div>
 
-            {/* Phone, email and social links as one row of round icons */}
-            <div className="mx-1 mt-3 flex flex-wrap items-center gap-2">
-              <a
-                href={`tel:${site.phone.replace(/\s/g, "")}`}
-                aria-label={site.phone}
-                className="grid size-9 place-items-center rounded-full bg-brand-50 text-brand-700 transition hover:bg-brand-100"
-              >
-                <Phone className="size-4" aria-hidden />
-              </a>
-              <a
-                href={`mailto:${site.email}`}
-                aria-label={site.email}
-                className="grid size-9 place-items-center rounded-full bg-brand-50 text-brand-700 transition hover:bg-brand-100"
-              >
-                <Mail className="size-4" aria-hidden />
-              </a>
-              <span className="mx-1 h-5 w-px bg-ink-200" aria-hidden />
-              <SocialLinks className="gap-3 text-brand-700" />
+              {/* Phone, email and social links as one row of round icons */}
+              <div className="mx-1 mt-3 flex flex-wrap items-center gap-2">
+                <a
+                  href={`tel:${site.phone.replace(/\s/g, "")}`}
+                  aria-label={site.phone}
+                  className="grid size-9 place-items-center rounded-full bg-brand-50 text-brand-700 transition hover:bg-brand-100"
+                >
+                  <Phone className="size-4" aria-hidden />
+                </a>
+                <a
+                  href={`mailto:${site.email}`}
+                  aria-label={site.email}
+                  className="grid size-9 place-items-center rounded-full bg-brand-50 text-brand-700 transition hover:bg-brand-100"
+                >
+                  <Mail className="size-4" aria-hidden />
+                </a>
+                <span className="mx-1 h-5 w-px bg-ink-200" aria-hidden />
+                <SocialLinks className="gap-3 text-brand-700" />
+              </div>
             </div>
           </nav>
 
@@ -583,7 +589,10 @@ export function Header() {
             >
               {accountLabel}
             </ButtonLink>
-            <ButtonLink href={createHref} className="h-11 w-full whitespace-nowrap px-2 text-[13px]">
+            <ButtonLink
+              href={createHref}
+              className="h-11 w-full whitespace-nowrap px-2 text-[13px]"
+            >
               {th("createEvent")}
             </ButtonLink>
           </div>
