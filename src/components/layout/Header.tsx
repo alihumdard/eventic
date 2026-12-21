@@ -165,8 +165,8 @@ export function Header() {
 
   useEffect(() => setOpen(false), [pathname]);
 
-  // "Event Ticketing Platform" fits next to the logo from 1360px in English. The French menu is too long for it.
-  const taglineFrom = locale === "en" ? "min-[1360px]:block" : "";
+  // "Event Ticketing Platform" fits next to the logo from 1440px in English. The French menu is too long for it.
+  const taglineFrom = locale === "en" ? "min-[1440px]:block" : "";
 
   const isActive = (item: NavItem) =>
     item.href === "/" ? pathname === "/" : item.match ? pathname.startsWith(item.match) : false;
@@ -207,7 +207,7 @@ export function Header() {
           </div>
 
           <nav className="mx-auto hidden min-[1360px]:block" aria-label="Main">
-            <ul className="flex items-center gap-6">
+            <ul className="flex items-center gap-[clamp(14px,1.5vw,28px)]">
               {nav.map((item) => (
                 <DesktopItem key={item.label} item={item} active={isActive(item)} />
               ))}
