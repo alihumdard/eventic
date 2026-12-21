@@ -11,7 +11,7 @@ import { CONTACT_SUBJECTS, type ContactSubject } from "@/lib/contact";
 type Field = "name" | "email" | "subject" | "message";
 
 const inputBase =
-  "w-full rounded-xl border bg-white pl-11 pr-4 text-sm text-ink-800 outline-none transition-colors placeholder:text-ink-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100";
+  "w-full rounded-xl border bg-ink-50 pl-11 pr-4 text-sm text-ink-800 outline-none transition-colors placeholder:text-ink-400 hover:bg-brand-50/50 focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-100";
 
 /** Contact form → POST /contact. Laravel validation errors are shown under each field. */
 export function ContactForm({ defaultSubject }: { defaultSubject?: ContactSubject }) {
@@ -92,7 +92,7 @@ export function ContactForm({ defaultSubject }: { defaultSubject?: ContactSubjec
         {errors[f]}
       </p>
     );
-  const border = (f: Field) => (errors[f] ? "border-red-400" : "border-ink-200");
+  const border = (f: Field) => (errors[f] ? "border-red-400 bg-red-50/40" : "border-transparent");
   const aria = (f: Field) => ({ "aria-invalid": errors[f] ? true : undefined, "aria-describedby": errors[f] ? `contact-${f}-error` : undefined });
 
   return (

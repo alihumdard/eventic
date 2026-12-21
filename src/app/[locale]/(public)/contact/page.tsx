@@ -108,12 +108,15 @@ export default async function ContactPage({ params, searchParams }: Props) {
 
       {/* ---- Details + form ------------------------------------------------ */}
       <section className="container-page grid grid-cols-1 gap-10 py-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:py-16">
-        <div>
+        <div className="flex flex-col">
           <SectionTitle title={t("touchTitle")} text={t("touchText")} />
-          <ul className="mt-8 space-y-6 sm:pl-14">
+          <ul className="mt-8 flex flex-1 flex-col gap-4 sm:pl-14">
             {details.map(({ icon: Icon, title, value, href, note }) => (
-              <li key={title} className="flex items-start gap-4">
-                <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-brand-100 text-brand-600">
+              <li
+                key={title}
+                className="group flex items-center gap-4 rounded-2xl lg:flex-1 bg-white p-4 shadow-[0_6px_20px_rgb(46_16_101/0.06)] ring-1 ring-ink-100 transition duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_14px_30px_rgb(91_33_182/0.12)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-5"
+              >
+                <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-brand-100 text-brand-600 transition-colors duration-300 group-hover:bg-brand-600 group-hover:text-white">
                   <Icon className="size-6" aria-hidden />
                 </span>
                 <div className="min-w-0">
@@ -132,14 +135,17 @@ export default async function ContactPage({ params, searchParams }: Props) {
           </ul>
         </div>
 
-        <div id="contact-form" className="scroll-mt-24 overflow-hidden rounded-3xl bg-gradient-to-br from-brand-700 via-brand-600 to-fuchsia-600 p-1.5 shadow-[0_20px_50px_rgb(91_33_182/0.22)]">
-          <div className="flex items-center justify-between gap-4 px-5 pb-4 pt-4 sm:px-6">
-            <h2 className="font-display text-2xl font-extrabold text-white sm:text-[26px]">{t("formTitle")}</h2>
-            <Send className="size-9 shrink-0 -rotate-12 text-white/80" strokeWidth={1.5} aria-hidden />
+        <div
+          id="contact-form"
+          className="scroll-mt-24 rounded-3xl bg-white p-5 shadow-[0_20px_50px_rgb(46_16_101/0.10)] ring-1 ring-ink-100 sm:p-8"
+        >
+          <div className="mb-6 flex items-center gap-4">
+            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand-600 to-fuchsia-600 text-white shadow-[0_8px_20px_rgb(124_58_237/0.3)]">
+              <Send className="size-5" aria-hidden />
+            </span>
+            <h2 className="font-display text-2xl font-extrabold text-ink-900 sm:text-[26px]">{t("formTitle")}</h2>
           </div>
-          <div className="rounded-[20px] bg-white p-5 sm:p-6">
-            <ContactForm key={preset ?? "none"} defaultSubject={preset} />
-          </div>
+          <ContactForm key={preset ?? "none"} defaultSubject={preset} />
         </div>
       </section>
 
