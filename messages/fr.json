@@ -72,7 +72,9 @@
     "tagline": "Lancez votre prochain événement avec EvenTIC — billetterie en ligne, guichet et contrôle d'accès sécurisé",
     "platform": "Plateforme de billetterie",
     "createEvent": "Créer un événement",
-    "menu": "Menu"
+    "menu": "Menu",
+    "close": "Fermer le menu",
+    "taglineShort": "Billets en ligne · Guichet · Accès QR"
   },
   "home": {
     "badge": "Plateforme de billetterie tout-en-un",

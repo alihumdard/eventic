@@ -72,7 +72,9 @@
     "tagline": "Launch your next event with EvenTIC — online ticketing, box office and secure access control",
     "platform": "Event Ticketing Platform",
     "createEvent": "Create Event",
-    "menu": "Menu"
+    "menu": "Menu",
+    "close": "Close menu",
+    "taglineShort": "Online tickets · Box office · QR entry"
   },
   "home": {
     "badge": "All-in-one event ticketing platform",
