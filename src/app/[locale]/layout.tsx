@@ -22,6 +22,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title: { default: t("title"), template: "%s · EvenTIC" },
     description: t("description"),
+    // The site has its own FR/EN versions: stop Chrome from auto-translating it ("EN" became "IN").
+    other: { google: "notranslate" },
   };
 }
 
@@ -40,7 +42,7 @@ export default async function LocaleLayout({
 
   return (
     // suppressHydrationWarning: browser extensions add attributes to <html>/<body> before React loads.
-    <html lang={locale} className={`${inter.variable} ${jakarta.variable}`} suppressHydrationWarning>
+    <html lang={locale} translate="no" className={`notranslate ${inter.variable} ${jakarta.variable}`} suppressHydrationWarning>
       <body className="min-h-screen font-sans" suppressHydrationWarning>
         <NextIntlClientProvider>
           <AuthProvider>{children}</AuthProvider>

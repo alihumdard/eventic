@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { ChevronDown, Mail, Menu, Phone, Ticket, X } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { homeForRole, useAuth } from "@/lib/auth";
@@ -72,10 +72,11 @@ function DesktopItem({ item, active }: { item: NavItem; active: boolean }) {
   }, []);
 
   const linkClass = cn(
-    "relative flex h-16 items-center gap-1 text-[15px] font-semibold transition-colors",
+    "relative flex h-[72px] items-center gap-1 text-[15px] font-semibold transition-colors",
     active ? "text-brand-700" : "text-ink-900 hover:text-brand-700",
   );
-  const underline = active && <span className="absolute inset-x-0 bottom-0 h-[3px] rounded-t-full bg-brand-600" />;
+  // Sits a little above the header's bottom edge, not glued to the section below.
+  const underline = active && <span className="absolute inset-x-0 bottom-3 h-[3px] rounded-full bg-brand-600" />;
 
   if (!item.children) {
     return (
@@ -157,11 +158,15 @@ export function Header() {
   const t = useTranslations("nav");
   const th = useTranslations("header");
   const pathname = usePathname();
+  const locale = useLocale();
   const nav = useNav();
   const { user } = useAuth();
   const [open, setOpen] = useState(false);
 
   useEffect(() => setOpen(false), [pathname]);
+
+  // "Event Ticketing Platform" fits next to the logo from 1360px in English. The French menu is too long for it.
+  const taglineFrom = locale === "en" ? "min-[1360px]:block" : "";
 
   const isActive = (item: NavItem) =>
     item.href === "/" ? pathname === "/" : item.match ? pathname.startsWith(item.match) : false;
@@ -173,7 +178,7 @@ export function Header() {
     <header className="sticky top-0 z-40">
       {/* ---- Top bar ---- */}
       <div className="bg-brand-900 text-[13px] text-white">
-        <div className="container-header flex h-9 items-center justify-between gap-6">
+        <div className="container-page flex h-9 items-center justify-between gap-6">
           <p className="flex min-w-0 items-center gap-2.5">
             <Ticket className="size-4 shrink-0 -rotate-12 text-brand-300" aria-hidden />
             <span className="truncate">{th("tagline")}</span>
@@ -194,11 +199,11 @@ export function Header() {
 
       {/* ---- Main bar ---- */}
       <div className="border-b border-ink-100 bg-white shadow-[0_1px_8px_rgb(30_10_69/0.04)]">
-        <div className="container-header flex h-16 items-center gap-6">
+        <div className="container-page flex h-[72px] items-center gap-6">
           <div className="flex shrink-0 items-center gap-4">
             <Logo />
-            <span className="hidden h-7 w-px bg-ink-200 min-[1500px]:block" aria-hidden />
-            <span className="hidden text-[13px] text-ink-600 min-[1500px]:block">{th("platform")}</span>
+            <span className={cn("hidden h-7 w-px bg-ink-200", taglineFrom)} aria-hidden />
+            <span className={cn("hidden whitespace-nowrap text-[13px] text-ink-600", taglineFrom)}>{th("platform")}</span>
           </div>
 
           <nav className="mx-auto hidden min-[1360px]:block" aria-label="Main">
@@ -233,7 +238,7 @@ export function Header() {
 
         {/* ---- Mobile menu ---- */}
         {open && (
-          <div className="max-h-[calc(100vh-6.25rem)] overflow-y-auto border-t border-ink-100 bg-white min-[1360px]:hidden">
+          <div className="max-h-[calc(100vh-6.75rem)] overflow-y-auto border-t border-ink-100 bg-white min-[1360px]:hidden">
             <nav className="container-page flex flex-col gap-0.5 py-3" aria-label="Mobile">
               {nav.map((item) => (
                 <MobileItem key={item.label} item={item} active={isActive(item)} />

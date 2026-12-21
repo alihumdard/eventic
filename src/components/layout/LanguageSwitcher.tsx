@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { ChevronDown } from "lucide-react";
-import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { cn } from "@/lib/cn";
 import { FlagFr, FlagGb } from "@/components/icons";
@@ -15,14 +14,15 @@ const LABELS: Record<Locale, { short: string; name: string; Flag: typeof FlagFr 
 
 const flagClass = "h-3.5 w-5 shrink-0 rounded-[3px] shadow-[0_0_0_1px_rgb(0_0_0/0.08)]";
 
-/** Switches /fr/... <-> /en/... on the same page, keeping the query string. */
+/**
+ * Switches the language. URLs carry no locale, so the choice lives in the NEXT_LOCALE cookie that the
+ * middleware reads; the page reloads at the same URL (query string kept) in the new language.
+ */
 export function LanguageSwitcher({ variant = "compact" }: { variant?: "compact" | "full" }) {
   const t = useTranslations("nav");
   const locale = useLocale() as Locale;
-  const pathname = usePathname();
-  const router = useRouter();
   const [open, setOpen] = useState(false);
-  const [pending, startTransition] = useTransition();
+  const [pending, setPending] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -33,8 +33,10 @@ export function LanguageSwitcher({ variant = "compact" }: { variant?: "compact" 
 
   function choose(next: Locale) {
     setOpen(false);
-    const query = window.location.search.slice(1);
-    startTransition(() => router.replace(query ? `${pathname}?${query}` : pathname, { locale: next }));
+    if (next === locale) return;
+    setPending(true);
+    document.cookie = `NEXT_LOCALE=${next}; path=/; max-age=31536000; samesite=lax`;
+    window.location.reload();
   }
 
   const current = LABELS[locale];

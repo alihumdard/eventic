@@ -19,8 +19,8 @@ export function Logo({ light = false, className }: { light?: boolean; className?
         />
         <path d="M15 11.5h11M15 16h8M15 20.5h11" stroke="white" strokeWidth="2.4" strokeLinecap="round" transform="rotate(-12 20 16)" />
       </svg>
-      <span className={cn("font-display text-2xl font-extrabold tracking-tight", light ? "text-white" : "text-brand-800")}>
-        Even<span className={light ? "text-brand-300" : "text-brand-600"}>TIC</span>
+      <span translate="no" className={cn("font-display text-2xl font-extrabold tracking-tight", light ? "text-white" : "text-brand-800")}>
+        EvenTIC
       </span>
     </Link>
   );
