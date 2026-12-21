@@ -155,13 +155,13 @@ export default async function AboutPage({ params }: Props) {
 
       {/* ---- Stats band: real figures from the API ---------------------- */}
       <section className="container-page">
-        <ul className="grid grid-cols-1 gap-5 rounded-3xl bg-gradient-to-r from-brand-700 via-brand-600 to-fuchsia-600 px-6 py-6 text-white shadow-[0_16px_40px_rgb(91_33_182/0.25)] sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-white/25 lg:px-4">
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-6 rounded-3xl bg-gradient-to-r from-brand-700 via-brand-600 to-fuchsia-600 px-4 py-6 text-white shadow-[0_16px_40px_rgb(91_33_182/0.25)] sm:px-6 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-white/25 lg:px-4">
           {stats.map(({ icon: Icon, value, label }) => (
-            <li key={label} className="flex items-center gap-4 lg:justify-center lg:px-4">
-              <Icon className="size-9 shrink-0" strokeWidth={1.5} aria-hidden />
+            <li key={label} className="flex items-start gap-2.5 sm:items-center sm:gap-4 lg:justify-center lg:px-4">
+              <Icon className="size-7 shrink-0 sm:size-9" strokeWidth={1.5} aria-hidden />
               <div className="min-w-0 leading-tight">
-                <p className="font-display text-2xl font-extrabold">{value}</p>
-                <p className="text-sm text-brand-100">{label}</p>
+                <p className="font-display text-xl font-extrabold sm:text-2xl">{value}</p>
+                <p className="mt-0.5 text-xs text-brand-100 sm:text-sm">{label}</p>
               </div>
             </li>
           ))}
