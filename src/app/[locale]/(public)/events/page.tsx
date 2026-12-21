@@ -13,7 +13,7 @@ import { HeroSearch } from "@/components/home/HeroSearch";
 import { getEvents } from "@/lib/events";
 import { parseFilters } from "@/lib/event-filters";
 import heroImage from "../../../../../public/images/events-hero.jpg";
-import organizerCrowd from "../../../../../public/images/organizer-crowd.jpg";
+import ctaImage from "../../../../../public/images/events-cta.jpg";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -152,8 +152,8 @@ export default async function EventsPage({ params, searchParams }: Props) {
 
         {/* ---- Organizer CTA ------------------------------------------------ */}
         <section className="relative isolate my-16 overflow-hidden rounded-3xl bg-brand-900 text-white shadow-[0_20px_50px_rgb(46_16_101/0.3)]">
-          <Image src={organizerCrowd} alt="" placeholder="blur" fill sizes="(min-width: 1440px) 1340px, 95vw" className="-z-10 object-cover object-right" />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-800 via-brand-700/90 to-brand-600/30" aria-hidden />
+          <Image src={ctaImage} alt="" placeholder="blur" fill sizes="(min-width: 1440px) 1340px, 95vw" className="-z-10 object-cover object-[right_center]" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-950/40 via-brand-900/10 to-transparent" aria-hidden />
           <div className="flex flex-col gap-6 px-6 py-8 sm:px-10 md:flex-row md:items-center md:justify-between">
             <div className="flex items-start gap-5">
               <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-white/10 ring-1 ring-white/20">

@@ -33,18 +33,8 @@ type NavItem = NavLink & {
   children?: NavLink[];
 };
 
-const CATEGORIES = [
-  "concert",
-  "conference",
-  "comedy",
-  "sport",
-  "festival",
-  "theatre",
-] as const;
-
 function useNav(): NavItem[] {
   const t = useTranslations("nav");
-  const tc = useTranslations("categories");
 
   // Pricing and Solutions point to sections of the Organizers page (section 13: screens 07 and 08 merged into 06).
   return [
@@ -54,36 +44,17 @@ function useNav(): NavItem[] {
       icon: CalendarDays,
       label: t("events"),
       match: "/events",
-      children: [
-        { href: "/events", label: t("allEvents") },
-        { href: "/events?date=week", label: t("thisWeek") },
-        ...CATEGORIES.map((c) => ({
-          href: `/events?category=${c}`,
-          label: tc(c),
-        })),
-      ],
     },
     {
       href: "/organizers",
       icon: Users,
       label: t("organizers"),
       match: "/organizers",
-      children: [
-        { href: "/organizers", label: t("forOrganizers") },
-        { href: "/auth/register?type=organizer", label: t("startSelling") },
-        { href: "/auth/login", label: t("organizerLogin") },
-      ],
     },
     {
       href: "/organizers#solutions",
       icon: Layers,
       label: t("solutions"),
-      children: [
-        { href: "/organizers#events", label: t("eventManagement") },
-        { href: "/organizers#box-office", label: t("boxOffice") },
-        { href: "/organizers#access-control", label: t("accessControl") },
-        { href: "/organizers#reports", label: t("salesReports") },
-      ],
     },
     { href: "/organizers#pricing", icon: Tag, label: t("pricing") },
     {
@@ -245,13 +216,13 @@ function MobileItem({
   }, [visible]);
   const Icon = item.icon;
   const base = cn(
-    "group flex w-full items-center gap-3 rounded-xl px-2.5 py-[clamp(4px,calc((100dvh_-_600px)/30),9px)] text-[15px] font-semibold transition-colors",
+    "group flex w-full items-center gap-3 rounded-xl px-2.5 py-[clamp(6px,calc((100dvh_-_560px)/20),11px)] text-[15px] font-semibold transition-colors",
     active ? "bg-brand-50 text-brand-700" : "text-ink-800 hover:bg-ink-50",
   );
   const icon = (
     <span
       className={cn(
-        "grid size-7 shrink-0 place-items-center rounded-lg transition-colors",
+        "grid size-8 shrink-0 place-items-center rounded-lg transition-colors",
         active
           ? "bg-brand-600 text-white"
           : "bg-brand-50 text-brand-600 group-hover:bg-brand-100",
@@ -540,7 +511,7 @@ export function Header() {
             aria-label="Mobile"
           >
             {/* Links on top, language + contact at the bottom: the screen is filled without an empty block. */}
-            <div className="flex flex-col gap-0.5">
+            <div className="flex max-h-[500px] flex-1 flex-col gap-1 [&>*]:my-auto">
               {nav.map((item, i) => (
                 <MobileItem
                   key={item.label}
