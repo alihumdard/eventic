@@ -105,11 +105,11 @@ export default async function EventsPage({ params, searchParams }: Props) {
 
           <section aria-labelledby="results-title" className="min-w-0">
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <h2 id="results-title" className="font-display text-2xl font-extrabold text-ink-900 sm:text-[28px]">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                <h2 id="results-title" className="whitespace-nowrap font-display text-2xl font-extrabold text-ink-900 sm:text-[28px]">
                   {t("allEvents")}
                 </h2>
-                <span className="rounded-full bg-brand-100 px-3 py-1 text-xs font-bold text-brand-700">
+                <span className="whitespace-nowrap rounded-full bg-brand-100 px-3 py-1 text-xs font-bold text-brand-700">
                   {t("found", { count: meta?.total ?? 0 })}
                 </span>
               </div>

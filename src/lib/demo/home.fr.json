@@ -1,569 +1,965 @@
 {
- "featured": [
-  {
-   "id": 1,
-   "slug": "concert-live-nuit-de-lafrobeat",
-   "title": "Concert Live : Nuit de l'Afrobeat",
-   "title_fr": "Concert Live : Nuit de l'Afrobeat",
-   "title_en": "Live Concert: Afrobeat Night",
-   "description": "Rejoignez-nous pour Concert Live : Nuit de l'Afrobeat. Billets disponibles en ligne et au guichet.",
-   "category": "concert",
-   "venue_name": "Centre Culturel Franco-Nigérien",
-   "venue_address": null,
-   "city": "Niamey",
-   "starts_at": "2027-01-02T19:00:00+01:00",
-   "ends_at": "2027-01-02T23:30:00+01:00",
-   "poster_url": null,
-   "status": "published",
-   "is_featured": true,
-   "is_on_sale": true,
-   "max_tickets_per_order": 10,
-   "price_from": 3000,
-   "currency": "XOF",
-   "organizer": {
-    "name": "Niamey Live Productions",
-    "slug": "niamey-live"
-   },
-   "ticket_categories": [
+  "featured": [
     {
-     "id": 1,
-     "name": "Normal",
-     "description": null,
-     "price": 3000,
-     "remaining": 500,
-     "sold_out": false
+      "id": 1,
+      "slug": "concert-live-nuit-de-lafrobeat",
+      "title": "Concert Live : Nuit de l'Afrobeat",
+      "title_fr": "Concert Live : Nuit de l'Afrobeat",
+      "title_en": "Live Concert: Afrobeat Night",
+      "description": "Rejoignez-nous pour Concert Live : Nuit de l'Afrobeat. Billets disponibles en ligne et au guichet.",
+      "category": "concert",
+      "venue_name": "Centre Culturel Franco-Nigérien",
+      "venue_address": null,
+      "city": "Niamey",
+      "starts_at": "2027-01-02T19:00:00+01:00",
+      "ends_at": "2027-01-02T23:30:00+01:00",
+      "poster_url": null,
+      "status": "published",
+      "is_featured": true,
+      "is_on_sale": true,
+      "max_tickets_per_order": 10,
+      "price_from": 3000,
+      "currency": "XOF",
+      "organizer": {
+        "name": "Niamey Live Productions",
+        "slug": "niamey-live"
+      },
+      "details": {
+        "highlights": [
+          "live_music",
+          "artists",
+          "stage_sound",
+          "food",
+          "vip"
+        ],
+        "video_url": null,
+        "gallery": [
+          "/images/demo/concert-crowd.jpg"
+        ],
+        "speakers": [
+          {
+            "name": "DJ Kemo",
+            "role": "Hip-Hop / Rap · exemple",
+            "photo_url": "/images/demo/artist-1.jpg"
+          },
+          {
+            "name": "Aïcha B.",
+            "role": "Afrobeat / Urbain · exemple",
+            "photo_url": "/images/demo/artist-2.jpg"
+          },
+          {
+            "name": "MC Rayan",
+            "role": "Rap / Trap · exemple",
+            "photo_url": "/images/demo/artist-3.jpg"
+          }
+        ],
+        "faqs": [
+          {
+            "question": "Comment vais-je recevoir mon billet ?",
+            "answer": "Après le paiement, votre billet avec QR code est envoyé par e-mail et reste disponible dans « Mes billets »."
+          },
+          {
+            "question": "Quels moyens de paiement sont acceptés ?",
+            "answer": "Wave, Airtel Money, NITA et AMANA. Tous les prix sont en FCFA."
+          },
+          {
+            "question": "Puis-je acheter mon billet sur place ?",
+            "answer": "Oui, au guichet le jour de l'événement, dans la limite des places disponibles."
+          },
+          {
+            "question": "Que faire si je perds mon billet ?",
+            "answer": "Connectez-vous à votre compte et affichez-le à nouveau depuis « Mes billets ». Chaque QR code n'est valable qu'une seule fois."
+          }
+        ]
+      },
+      "ticket_categories": [
+        {
+          "id": 1,
+          "name": "Normal",
+          "description": null,
+          "price": 3000,
+          "remaining": 500,
+          "sold_out": false
+        },
+        {
+          "id": 2,
+          "name": "VIP",
+          "description": null,
+          "price": 10000,
+          "remaining": 100,
+          "sold_out": false
+        }
+      ]
     },
     {
-     "id": 2,
-     "name": "VIP",
-     "description": null,
-     "price": 10000,
-     "remaining": 100,
-     "sold_out": false
-    }
-   ]
-  },
-  {
-   "id": 2,
-   "slug": "forum-tech-niger-2027",
-   "title": "Forum Tech Niger 2027",
-   "title_fr": "Forum Tech Niger 2027",
-   "title_en": "Niger Tech Forum 2027",
-   "description": "Rejoignez-nous pour Forum Tech Niger 2027. Billets disponibles en ligne et au guichet.",
-   "category": "conference",
-   "venue_name": "Centre International de Conférences Mahatma Gandhi",
-   "venue_address": null,
-   "city": "Niamey",
-   "starts_at": "2027-01-06T19:00:00+01:00",
-   "ends_at": "2027-01-06T23:30:00+01:00",
-   "poster_url": null,
-   "status": "published",
-   "is_featured": true,
-   "is_on_sale": true,
-   "max_tickets_per_order": 10,
-   "price_from": 2000,
-   "currency": "XOF",
-   "organizer": {
-    "name": "Niamey Live Productions",
-    "slug": "niamey-live"
-   },
-   "ticket_categories": [
-    {
-     "id": 3,
-     "name": "Standard",
-     "description": null,
-     "price": 2000,
-     "remaining": 400,
-     "sold_out": false
+      "id": 2,
+      "slug": "forum-tech-niger-2027",
+      "title": "Forum Tech Niger 2027",
+      "title_fr": "Forum Tech Niger 2027",
+      "title_en": "Niger Tech Forum 2027",
+      "description": "Rejoignez-nous pour Forum Tech Niger 2027. Billets disponibles en ligne et au guichet.",
+      "category": "conference",
+      "venue_name": "Centre International de Conférences Mahatma Gandhi",
+      "venue_address": null,
+      "city": "Niamey",
+      "starts_at": "2027-01-06T19:00:00+01:00",
+      "ends_at": "2027-01-06T23:30:00+01:00",
+      "poster_url": null,
+      "status": "published",
+      "is_featured": true,
+      "is_on_sale": true,
+      "max_tickets_per_order": 10,
+      "price_from": 2000,
+      "currency": "XOF",
+      "organizer": {
+        "name": "Niamey Live Productions",
+        "slug": "niamey-live"
+      },
+      "details": {
+        "highlights": [
+          "speakers",
+          "networking",
+          "workshops",
+          "seating",
+          "parking"
+        ],
+        "video_url": null,
+        "gallery": [],
+        "speakers": [],
+        "faqs": [
+          {
+            "question": "Comment vais-je recevoir mon billet ?",
+            "answer": "Après le paiement, votre billet avec QR code est envoyé par e-mail et reste disponible dans « Mes billets »."
+          },
+          {
+            "question": "Quels moyens de paiement sont acceptés ?",
+            "answer": "Wave, Airtel Money, NITA et AMANA. Tous les prix sont en FCFA."
+          },
+          {
+            "question": "Puis-je acheter mon billet sur place ?",
+            "answer": "Oui, au guichet le jour de l'événement, dans la limite des places disponibles."
+          },
+          {
+            "question": "Que faire si je perds mon billet ?",
+            "answer": "Connectez-vous à votre compte et affichez-le à nouveau depuis « Mes billets ». Chaque QR code n'est valable qu'une seule fois."
+          }
+        ]
+      },
+      "ticket_categories": [
+        {
+          "id": 3,
+          "name": "Standard",
+          "description": null,
+          "price": 2000,
+          "remaining": 400,
+          "sold_out": false
+        },
+        {
+          "id": 4,
+          "name": "Premium",
+          "description": null,
+          "price": 7500,
+          "remaining": 80,
+          "sold_out": false
+        }
+      ]
     },
     {
-     "id": 4,
-     "name": "Premium",
-     "description": null,
-     "price": 7500,
-     "remaining": 80,
-     "sold_out": false
-    }
-   ]
-  },
-  {
-   "id": 3,
-   "slug": "soiree-stand-up-rire-a-niamey",
-   "title": "Soirée Stand-up : Rire à Niamey",
-   "title_fr": "Soirée Stand-up : Rire à Niamey",
-   "title_en": "Stand-up Night: Laugh in Niamey",
-   "description": "Rejoignez-nous pour Soirée Stand-up : Rire à Niamey. Billets disponibles en ligne et au guichet.",
-   "category": "comedy",
-   "venue_name": "Palais du 29 Juillet",
-   "venue_address": null,
-   "city": "Niamey",
-   "starts_at": "2027-01-10T19:00:00+01:00",
-   "ends_at": "2027-01-10T23:30:00+01:00",
-   "poster_url": null,
-   "status": "published",
-   "is_featured": true,
-   "is_on_sale": true,
-   "max_tickets_per_order": 10,
-   "price_from": 2500,
-   "currency": "XOF",
-   "organizer": {
-    "name": "Niamey Live Productions",
-    "slug": "niamey-live"
-   },
-   "ticket_categories": [
-    {
-     "id": 5,
-     "name": "Normal",
-     "description": null,
-     "price": 2500,
-     "remaining": 600,
-     "sold_out": false
+      "id": 3,
+      "slug": "soiree-stand-up-rire-a-niamey",
+      "title": "Soirée Stand-up : Rire à Niamey",
+      "title_fr": "Soirée Stand-up : Rire à Niamey",
+      "title_en": "Stand-up Night: Laugh in Niamey",
+      "description": "Rejoignez-nous pour Soirée Stand-up : Rire à Niamey. Billets disponibles en ligne et au guichet.",
+      "category": "comedy",
+      "venue_name": "Palais du 29 Juillet",
+      "venue_address": null,
+      "city": "Niamey",
+      "starts_at": "2027-01-10T19:00:00+01:00",
+      "ends_at": "2027-01-10T23:30:00+01:00",
+      "poster_url": null,
+      "status": "published",
+      "is_featured": true,
+      "is_on_sale": true,
+      "max_tickets_per_order": 10,
+      "price_from": 2500,
+      "currency": "XOF",
+      "organizer": {
+        "name": "Niamey Live Productions",
+        "slug": "niamey-live"
+      },
+      "details": {
+        "highlights": [
+          "artists",
+          "stage_sound",
+          "seating",
+          "food",
+          "vip"
+        ],
+        "video_url": null,
+        "gallery": [],
+        "speakers": [],
+        "faqs": [
+          {
+            "question": "Comment vais-je recevoir mon billet ?",
+            "answer": "Après le paiement, votre billet avec QR code est envoyé par e-mail et reste disponible dans « Mes billets »."
+          },
+          {
+            "question": "Quels moyens de paiement sont acceptés ?",
+            "answer": "Wave, Airtel Money, NITA et AMANA. Tous les prix sont en FCFA."
+          },
+          {
+            "question": "Puis-je acheter mon billet sur place ?",
+            "answer": "Oui, au guichet le jour de l'événement, dans la limite des places disponibles."
+          },
+          {
+            "question": "Que faire si je perds mon billet ?",
+            "answer": "Connectez-vous à votre compte et affichez-le à nouveau depuis « Mes billets ». Chaque QR code n'est valable qu'une seule fois."
+          }
+        ]
+      },
+      "ticket_categories": [
+        {
+          "id": 5,
+          "name": "Normal",
+          "description": null,
+          "price": 2500,
+          "remaining": 600,
+          "sold_out": false
+        },
+        {
+          "id": 6,
+          "name": "VIP",
+          "description": null,
+          "price": 7500,
+          "remaining": 120,
+          "sold_out": false
+        }
+      ]
     },
     {
-     "id": 6,
-     "name": "VIP",
-     "description": null,
-     "price": 7500,
-     "remaining": 120,
-     "sold_out": false
+      "id": 4,
+      "slug": "match-de-gala-niamey-vs-zinder",
+      "title": "Match de gala : Niamey vs Zinder",
+      "title_fr": "Match de gala : Niamey vs Zinder",
+      "title_en": "Gala match: Niamey vs Zinder",
+      "description": "Rejoignez-nous pour Match de gala : Niamey vs Zinder. Billets disponibles en ligne et au guichet.",
+      "category": "sport",
+      "venue_name": "Stade Général Seyni Kountché",
+      "venue_address": null,
+      "city": "Niamey",
+      "starts_at": "2027-01-17T19:00:00+01:00",
+      "ends_at": "2027-01-17T23:30:00+01:00",
+      "poster_url": null,
+      "status": "published",
+      "is_featured": true,
+      "is_on_sale": true,
+      "max_tickets_per_order": 10,
+      "price_from": 1000,
+      "currency": "XOF",
+      "organizer": {
+        "name": "Niamey Live Productions",
+        "slug": "niamey-live"
+      },
+      "details": {
+        "highlights": [
+          "family",
+          "food",
+          "security",
+          "parking",
+          "vip"
+        ],
+        "video_url": null,
+        "gallery": [],
+        "speakers": [],
+        "faqs": [
+          {
+            "question": "Comment vais-je recevoir mon billet ?",
+            "answer": "Après le paiement, votre billet avec QR code est envoyé par e-mail et reste disponible dans « Mes billets »."
+          },
+          {
+            "question": "Quels moyens de paiement sont acceptés ?",
+            "answer": "Wave, Airtel Money, NITA et AMANA. Tous les prix sont en FCFA."
+          },
+          {
+            "question": "Puis-je acheter mon billet sur place ?",
+            "answer": "Oui, au guichet le jour de l'événement, dans la limite des places disponibles."
+          },
+          {
+            "question": "Que faire si je perds mon billet ?",
+            "answer": "Connectez-vous à votre compte et affichez-le à nouveau depuis « Mes billets ». Chaque QR code n'est valable qu'une seule fois."
+          }
+        ]
+      },
+      "ticket_categories": [
+        {
+          "id": 7,
+          "name": "Tribune",
+          "description": null,
+          "price": 1000,
+          "remaining": 3000,
+          "sold_out": false
+        },
+        {
+          "id": 8,
+          "name": "Tribune d'honneur",
+          "description": null,
+          "price": 5000,
+          "remaining": 300,
+          "sold_out": false
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": 4,
-   "slug": "match-de-gala-niamey-vs-zinder",
-   "title": "Match de gala : Niamey vs Zinder",
-   "title_fr": "Match de gala : Niamey vs Zinder",
-   "title_en": "Gala match: Niamey vs Zinder",
-   "description": "Rejoignez-nous pour Match de gala : Niamey vs Zinder. Billets disponibles en ligne et au guichet.",
-   "category": "sport",
-   "venue_name": "Stade Général Seyni Kountché",
-   "venue_address": null,
-   "city": "Niamey",
-   "starts_at": "2027-01-17T19:00:00+01:00",
-   "ends_at": "2027-01-17T23:30:00+01:00",
-   "poster_url": null,
-   "status": "published",
-   "is_featured": true,
-   "is_on_sale": true,
-   "max_tickets_per_order": 10,
-   "price_from": 1000,
-   "currency": "XOF",
-   "organizer": {
-    "name": "Niamey Live Productions",
-    "slug": "niamey-live"
-   },
-   "ticket_categories": [
+  ],
+  "upcoming": [
     {
-     "id": 7,
-     "name": "Tribune",
-     "description": null,
-     "price": 1000,
-     "remaining": 3000,
-     "sold_out": false
+      "id": 1,
+      "slug": "concert-live-nuit-de-lafrobeat",
+      "title": "Concert Live : Nuit de l'Afrobeat",
+      "title_fr": "Concert Live : Nuit de l'Afrobeat",
+      "title_en": "Live Concert: Afrobeat Night",
+      "description": "Rejoignez-nous pour Concert Live : Nuit de l'Afrobeat. Billets disponibles en ligne et au guichet.",
+      "category": "concert",
+      "venue_name": "Centre Culturel Franco-Nigérien",
+      "venue_address": null,
+      "city": "Niamey",
+      "starts_at": "2027-01-02T19:00:00+01:00",
+      "ends_at": "2027-01-02T23:30:00+01:00",
+      "poster_url": null,
+      "status": "published",
+      "is_featured": true,
+      "is_on_sale": true,
+      "max_tickets_per_order": 10,
+      "price_from": 3000,
+      "currency": "XOF",
+      "organizer": {
+        "name": "Niamey Live Productions",
+        "slug": "niamey-live"
+      },
+      "details": {
+        "highlights": [
+          "live_music",
+          "artists",
+          "stage_sound",
+          "food",
+          "vip"
+        ],
+        "video_url": null,
+        "gallery": [
+          "/images/demo/concert-crowd.jpg"
+        ],
+        "speakers": [
+          {
+            "name": "DJ Kemo",
+            "role": "Hip-Hop / Rap · exemple",
+            "photo_url": "/images/demo/artist-1.jpg"
+          },
+          {
+            "name": "Aïcha B.",
+            "role": "Afrobeat / Urbain · exemple",
+            "photo_url": "/images/demo/artist-2.jpg"
+          },
+          {
+            "name": "MC Rayan",
+            "role": "Rap / Trap · exemple",
+            "photo_url": "/images/demo/artist-3.jpg"
+          }
+        ],
+        "faqs": [
+          {
+            "question": "Comment vais-je recevoir mon billet ?",
+            "answer": "Après le paiement, votre billet avec QR code est envoyé par e-mail et reste disponible dans « Mes billets »."
+          },
+          {
+            "question": "Quels moyens de paiement sont acceptés ?",
+            "answer": "Wave, Airtel Money, NITA et AMANA. Tous les prix sont en FCFA."
+          },
+          {
+            "question": "Puis-je acheter mon billet sur place ?",
+            "answer": "Oui, au guichet le jour de l'événement, dans la limite des places disponibles."
+          },
+          {
+            "question": "Que faire si je perds mon billet ?",
+            "answer": "Connectez-vous à votre compte et affichez-le à nouveau depuis « Mes billets ». Chaque QR code n'est valable qu'une seule fois."
+          }
+        ]
+      },
+      "ticket_categories": [
+        {
+          "id": 1,
+          "name": "Normal",
+          "description": null,
+          "price": 3000,
+          "remaining": 500,
+          "sold_out": false
+        },
+        {
+          "id": 2,
+          "name": "VIP",
+          "description": null,
+          "price": 10000,
+          "remaining": 100,
+          "sold_out": false
+        }
+      ]
     },
     {
-     "id": 8,
-     "name": "Tribune d'honneur",
-     "description": null,
-     "price": 5000,
-     "remaining": 300,
-     "sold_out": false
-    }
-   ]
-  }
- ],
- "upcoming": [
-  {
-   "id": 1,
-   "slug": "concert-live-nuit-de-lafrobeat",
-   "title": "Concert Live : Nuit de l'Afrobeat",
-   "title_fr": "Concert Live : Nuit de l'Afrobeat",
-   "title_en": "Live Concert: Afrobeat Night",
-   "description": "Rejoignez-nous pour Concert Live : Nuit de l'Afrobeat. Billets disponibles en ligne et au guichet.",
-   "category": "concert",
-   "venue_name": "Centre Culturel Franco-Nigérien",
-   "venue_address": null,
-   "city": "Niamey",
-   "starts_at": "2027-01-02T19:00:00+01:00",
-   "ends_at": "2027-01-02T23:30:00+01:00",
-   "poster_url": null,
-   "status": "published",
-   "is_featured": true,
-   "is_on_sale": true,
-   "max_tickets_per_order": 10,
-   "price_from": 3000,
-   "currency": "XOF",
-   "organizer": {
-    "name": "Niamey Live Productions",
-    "slug": "niamey-live"
-   },
-   "ticket_categories": [
-    {
-     "id": 1,
-     "name": "Normal",
-     "description": null,
-     "price": 3000,
-     "remaining": 500,
-     "sold_out": false
+      "id": 2,
+      "slug": "forum-tech-niger-2027",
+      "title": "Forum Tech Niger 2027",
+      "title_fr": "Forum Tech Niger 2027",
+      "title_en": "Niger Tech Forum 2027",
+      "description": "Rejoignez-nous pour Forum Tech Niger 2027. Billets disponibles en ligne et au guichet.",
+      "category": "conference",
+      "venue_name": "Centre International de Conférences Mahatma Gandhi",
+      "venue_address": null,
+      "city": "Niamey",
+      "starts_at": "2027-01-06T19:00:00+01:00",
+      "ends_at": "2027-01-06T23:30:00+01:00",
+      "poster_url": null,
+      "status": "published",
+      "is_featured": true,
+      "is_on_sale": true,
+      "max_tickets_per_order": 10,
+      "price_from": 2000,
+      "currency": "XOF",
+      "organizer": {
+        "name": "Niamey Live Productions",
+        "slug": "niamey-live"
+      },
+      "details": {
+        "highlights": [
+          "speakers",
+          "networking",
+          "workshops",
+          "seating",
+          "parking"
+        ],
+        "video_url": null,
+        "gallery": [],
+        "speakers": [],
+        "faqs": [
+          {
+            "question": "Comment vais-je recevoir mon billet ?",
+            "answer": "Après le paiement, votre billet avec QR code est envoyé par e-mail et reste disponible dans « Mes billets »."
+          },
+          {
+            "question": "Quels moyens de paiement sont acceptés ?",
+            "answer": "Wave, Airtel Money, NITA et AMANA. Tous les prix sont en FCFA."
+          },
+          {
+            "question": "Puis-je acheter mon billet sur place ?",
+            "answer": "Oui, au guichet le jour de l'événement, dans la limite des places disponibles."
+          },
+          {
+            "question": "Que faire si je perds mon billet ?",
+            "answer": "Connectez-vous à votre compte et affichez-le à nouveau depuis « Mes billets ». Chaque QR code n'est valable qu'une seule fois."
+          }
+        ]
+      },
+      "ticket_categories": [
+        {
+          "id": 3,
+          "name": "Standard",
+          "description": null,
+          "price": 2000,
+          "remaining": 400,
+          "sold_out": false
+        },
+        {
+          "id": 4,
+          "name": "Premium",
+          "description": null,
+          "price": 7500,
+          "remaining": 80,
+          "sold_out": false
+        }
+      ]
     },
     {
-     "id": 2,
-     "name": "VIP",
-     "description": null,
-     "price": 10000,
-     "remaining": 100,
-     "sold_out": false
-    }
-   ]
-  },
-  {
-   "id": 2,
-   "slug": "forum-tech-niger-2027",
-   "title": "Forum Tech Niger 2027",
-   "title_fr": "Forum Tech Niger 2027",
-   "title_en": "Niger Tech Forum 2027",
-   "description": "Rejoignez-nous pour Forum Tech Niger 2027. Billets disponibles en ligne et au guichet.",
-   "category": "conference",
-   "venue_name": "Centre International de Conférences Mahatma Gandhi",
-   "venue_address": null,
-   "city": "Niamey",
-   "starts_at": "2027-01-06T19:00:00+01:00",
-   "ends_at": "2027-01-06T23:30:00+01:00",
-   "poster_url": null,
-   "status": "published",
-   "is_featured": true,
-   "is_on_sale": true,
-   "max_tickets_per_order": 10,
-   "price_from": 2000,
-   "currency": "XOF",
-   "organizer": {
-    "name": "Niamey Live Productions",
-    "slug": "niamey-live"
-   },
-   "ticket_categories": [
-    {
-     "id": 3,
-     "name": "Standard",
-     "description": null,
-     "price": 2000,
-     "remaining": 400,
-     "sold_out": false
+      "id": 3,
+      "slug": "soiree-stand-up-rire-a-niamey",
+      "title": "Soirée Stand-up : Rire à Niamey",
+      "title_fr": "Soirée Stand-up : Rire à Niamey",
+      "title_en": "Stand-up Night: Laugh in Niamey",
+      "description": "Rejoignez-nous pour Soirée Stand-up : Rire à Niamey. Billets disponibles en ligne et au guichet.",
+      "category": "comedy",
+      "venue_name": "Palais du 29 Juillet",
+      "venue_address": null,
+      "city": "Niamey",
+      "starts_at": "2027-01-10T19:00:00+01:00",
+      "ends_at": "2027-01-10T23:30:00+01:00",
+      "poster_url": null,
+      "status": "published",
+      "is_featured": true,
+      "is_on_sale": true,
+      "max_tickets_per_order": 10,
+      "price_from": 2500,
+      "currency": "XOF",
+      "organizer": {
+        "name": "Niamey Live Productions",
+        "slug": "niamey-live"
+      },
+      "details": {
+        "highlights": [
+          "artists",
+          "stage_sound",
+          "seating",
+          "food",
+          "vip"
+        ],
+        "video_url": null,
+        "gallery": [],
+        "speakers": [],
+        "faqs": [
+          {
+            "question": "Comment vais-je recevoir mon billet ?",
+            "answer": "Après le paiement, votre billet avec QR code est envoyé par e-mail et reste disponible dans « Mes billets »."
+          },
+          {
+            "question": "Quels moyens de paiement sont acceptés ?",
+            "answer": "Wave, Airtel Money, NITA et AMANA. Tous les prix sont en FCFA."
+          },
+          {
+            "question": "Puis-je acheter mon billet sur place ?",
+            "answer": "Oui, au guichet le jour de l'événement, dans la limite des places disponibles."
+          },
+          {
+            "question": "Que faire si je perds mon billet ?",
+            "answer": "Connectez-vous à votre compte et affichez-le à nouveau depuis « Mes billets ». Chaque QR code n'est valable qu'une seule fois."
+          }
+        ]
+      },
+      "ticket_categories": [
+        {
+          "id": 5,
+          "name": "Normal",
+          "description": null,
+          "price": 2500,
+          "remaining": 600,
+          "sold_out": false
+        },
+        {
+          "id": 6,
+          "name": "VIP",
+          "description": null,
+          "price": 7500,
+          "remaining": 120,
+          "sold_out": false
+        }
+      ]
     },
     {
-     "id": 4,
-     "name": "Premium",
-     "description": null,
-     "price": 7500,
-     "remaining": 80,
-     "sold_out": false
-    }
-   ]
-  },
-  {
-   "id": 3,
-   "slug": "soiree-stand-up-rire-a-niamey",
-   "title": "Soirée Stand-up : Rire à Niamey",
-   "title_fr": "Soirée Stand-up : Rire à Niamey",
-   "title_en": "Stand-up Night: Laugh in Niamey",
-   "description": "Rejoignez-nous pour Soirée Stand-up : Rire à Niamey. Billets disponibles en ligne et au guichet.",
-   "category": "comedy",
-   "venue_name": "Palais du 29 Juillet",
-   "venue_address": null,
-   "city": "Niamey",
-   "starts_at": "2027-01-10T19:00:00+01:00",
-   "ends_at": "2027-01-10T23:30:00+01:00",
-   "poster_url": null,
-   "status": "published",
-   "is_featured": true,
-   "is_on_sale": true,
-   "max_tickets_per_order": 10,
-   "price_from": 2500,
-   "currency": "XOF",
-   "organizer": {
-    "name": "Niamey Live Productions",
-    "slug": "niamey-live"
-   },
-   "ticket_categories": [
-    {
-     "id": 5,
-     "name": "Normal",
-     "description": null,
-     "price": 2500,
-     "remaining": 600,
-     "sold_out": false
+      "id": 4,
+      "slug": "match-de-gala-niamey-vs-zinder",
+      "title": "Match de gala : Niamey vs Zinder",
+      "title_fr": "Match de gala : Niamey vs Zinder",
+      "title_en": "Gala match: Niamey vs Zinder",
+      "description": "Rejoignez-nous pour Match de gala : Niamey vs Zinder. Billets disponibles en ligne et au guichet.",
+      "category": "sport",
+      "venue_name": "Stade Général Seyni Kountché",
+      "venue_address": null,
+      "city": "Niamey",
+      "starts_at": "2027-01-17T19:00:00+01:00",
+      "ends_at": "2027-01-17T23:30:00+01:00",
+      "poster_url": null,
+      "status": "published",
+      "is_featured": true,
+      "is_on_sale": true,
+      "max_tickets_per_order": 10,
+      "price_from": 1000,
+      "currency": "XOF",
+      "organizer": {
+        "name": "Niamey Live Productions",
+        "slug": "niamey-live"
+      },
+      "details": {
+        "highlights": [
+          "family",
+          "food",
+          "security",
+          "parking",
+          "vip"
+        ],
+        "video_url": null,
+        "gallery": [],
+        "speakers": [],
+        "faqs": [
+          {
+            "question": "Comment vais-je recevoir mon billet ?",
+            "answer": "Après le paiement, votre billet avec QR code est envoyé par e-mail et reste disponible dans « Mes billets »."
+          },
+          {
+            "question": "Quels moyens de paiement sont acceptés ?",
+            "answer": "Wave, Airtel Money, NITA et AMANA. Tous les prix sont en FCFA."
+          },
+          {
+            "question": "Puis-je acheter mon billet sur place ?",
+            "answer": "Oui, au guichet le jour de l'événement, dans la limite des places disponibles."
+          },
+          {
+            "question": "Que faire si je perds mon billet ?",
+            "answer": "Connectez-vous à votre compte et affichez-le à nouveau depuis « Mes billets ». Chaque QR code n'est valable qu'une seule fois."
+          }
+        ]
+      },
+      "ticket_categories": [
+        {
+          "id": 7,
+          "name": "Tribune",
+          "description": null,
+          "price": 1000,
+          "remaining": 3000,
+          "sold_out": false
+        },
+        {
+          "id": 8,
+          "name": "Tribune d'honneur",
+          "description": null,
+          "price": 5000,
+          "remaining": 300,
+          "sold_out": false
+        }
+      ]
     },
     {
-     "id": 6,
-     "name": "VIP",
-     "description": null,
-     "price": 7500,
-     "remaining": 120,
-     "sold_out": false
-    }
-   ]
-  },
-  {
-   "id": 4,
-   "slug": "match-de-gala-niamey-vs-zinder",
-   "title": "Match de gala : Niamey vs Zinder",
-   "title_fr": "Match de gala : Niamey vs Zinder",
-   "title_en": "Gala match: Niamey vs Zinder",
-   "description": "Rejoignez-nous pour Match de gala : Niamey vs Zinder. Billets disponibles en ligne et au guichet.",
-   "category": "sport",
-   "venue_name": "Stade Général Seyni Kountché",
-   "venue_address": null,
-   "city": "Niamey",
-   "starts_at": "2027-01-17T19:00:00+01:00",
-   "ends_at": "2027-01-17T23:30:00+01:00",
-   "poster_url": null,
-   "status": "published",
-   "is_featured": true,
-   "is_on_sale": true,
-   "max_tickets_per_order": 10,
-   "price_from": 1000,
-   "currency": "XOF",
-   "organizer": {
-    "name": "Niamey Live Productions",
-    "slug": "niamey-live"
-   },
-   "ticket_categories": [
-    {
-     "id": 7,
-     "name": "Tribune",
-     "description": null,
-     "price": 1000,
-     "remaining": 3000,
-     "sold_out": false
+      "id": 5,
+      "slug": "festival-des-arts-du-sahel",
+      "title": "Festival des Arts du Sahel",
+      "title_fr": "Festival des Arts du Sahel",
+      "title_en": "Sahel Arts Festival",
+      "description": "Rejoignez-nous pour Festival des Arts du Sahel. Billets disponibles en ligne et au guichet.",
+      "category": "festival",
+      "venue_name": "Parc des expositions de Niamey",
+      "venue_address": null,
+      "city": "Niamey",
+      "starts_at": "2027-01-23T19:00:00+01:00",
+      "ends_at": "2027-01-23T23:30:00+01:00",
+      "poster_url": null,
+      "status": "published",
+      "is_featured": false,
+      "is_on_sale": true,
+      "max_tickets_per_order": 10,
+      "price_from": 2000,
+      "currency": "XOF",
+      "organizer": {
+        "name": "Niamey Live Productions",
+        "slug": "niamey-live"
+      },
+      "details": {
+        "highlights": [
+          "live_music",
+          "artists",
+          "food",
+          "family",
+          "security"
+        ],
+        "video_url": null,
+        "gallery": [],
+        "speakers": [],
+        "faqs": [
+          {
+            "question": "Comment vais-je recevoir mon billet ?",
+            "answer": "Après le paiement, votre billet avec QR code est envoyé par e-mail et reste disponible dans « Mes billets »."
+          },
+          {
+            "question": "Quels moyens de paiement sont acceptés ?",
+            "answer": "Wave, Airtel Money, NITA et AMANA. Tous les prix sont en FCFA."
+          },
+          {
+            "question": "Puis-je acheter mon billet sur place ?",
+            "answer": "Oui, au guichet le jour de l'événement, dans la limite des places disponibles."
+          },
+          {
+            "question": "Que faire si je perds mon billet ?",
+            "answer": "Connectez-vous à votre compte et affichez-le à nouveau depuis « Mes billets ». Chaque QR code n'est valable qu'une seule fois."
+          }
+        ]
+      },
+      "ticket_categories": [
+        {
+          "id": 9,
+          "name": "Pass jour",
+          "description": null,
+          "price": 2000,
+          "remaining": 1500,
+          "sold_out": false
+        },
+        {
+          "id": 10,
+          "name": "Pass 3 jours",
+          "description": null,
+          "price": 5000,
+          "remaining": 500,
+          "sold_out": false
+        }
+      ]
     },
     {
-     "id": 8,
-     "name": "Tribune d'honneur",
-     "description": null,
-     "price": 5000,
-     "remaining": 300,
-     "sold_out": false
-    }
-   ]
-  },
-  {
-   "id": 5,
-   "slug": "festival-des-arts-du-sahel",
-   "title": "Festival des Arts du Sahel",
-   "title_fr": "Festival des Arts du Sahel",
-   "title_en": "Sahel Arts Festival",
-   "description": "Rejoignez-nous pour Festival des Arts du Sahel. Billets disponibles en ligne et au guichet.",
-   "category": "festival",
-   "venue_name": "Parc des expositions de Niamey",
-   "venue_address": null,
-   "city": "Niamey",
-   "starts_at": "2027-01-23T19:00:00+01:00",
-   "ends_at": "2027-01-23T23:30:00+01:00",
-   "poster_url": null,
-   "status": "published",
-   "is_featured": false,
-   "is_on_sale": true,
-   "max_tickets_per_order": 10,
-   "price_from": 2000,
-   "currency": "XOF",
-   "organizer": {
-    "name": "Niamey Live Productions",
-    "slug": "niamey-live"
-   },
-   "ticket_categories": [
-    {
-     "id": 9,
-     "name": "Pass jour",
-     "description": null,
-     "price": 2000,
-     "remaining": 1500,
-     "sold_out": false
+      "id": 6,
+      "slug": "theatre-les-contes-du-fleuve",
+      "title": "Théâtre : Les Contes du Fleuve",
+      "title_fr": "Théâtre : Les Contes du Fleuve",
+      "title_en": "Theatre: Tales of the River",
+      "description": "Rejoignez-nous pour Théâtre : Les Contes du Fleuve. Billets disponibles en ligne et au guichet.",
+      "category": "theatre",
+      "venue_name": "Centre Culturel Oumarou Ganda",
+      "venue_address": null,
+      "city": "Niamey",
+      "starts_at": "2027-01-28T19:00:00+01:00",
+      "ends_at": "2027-01-28T23:30:00+01:00",
+      "poster_url": null,
+      "status": "published",
+      "is_featured": false,
+      "is_on_sale": true,
+      "max_tickets_per_order": 10,
+      "price_from": 1500,
+      "currency": "XOF",
+      "organizer": {
+        "name": "Niamey Live Productions",
+        "slug": "niamey-live"
+      },
+      "details": {
+        "highlights": [
+          "artists",
+          "seating",
+          "stage_sound",
+          "family",
+          "parking"
+        ],
+        "video_url": null,
+        "gallery": [],
+        "speakers": [],
+        "faqs": [
+          {
+            "question": "Comment vais-je recevoir mon billet ?",
+            "answer": "Après le paiement, votre billet avec QR code est envoyé par e-mail et reste disponible dans « Mes billets »."
+          },
+          {
+            "question": "Quels moyens de paiement sont acceptés ?",
+            "answer": "Wave, Airtel Money, NITA et AMANA. Tous les prix sont en FCFA."
+          },
+          {
+            "question": "Puis-je acheter mon billet sur place ?",
+            "answer": "Oui, au guichet le jour de l'événement, dans la limite des places disponibles."
+          },
+          {
+            "question": "Que faire si je perds mon billet ?",
+            "answer": "Connectez-vous à votre compte et affichez-le à nouveau depuis « Mes billets ». Chaque QR code n'est valable qu'une seule fois."
+          }
+        ]
+      },
+      "ticket_categories": [
+        {
+          "id": 11,
+          "name": "Normal",
+          "description": null,
+          "price": 1500,
+          "remaining": 300,
+          "sold_out": false
+        },
+        {
+          "id": 12,
+          "name": "Premium",
+          "description": null,
+          "price": 4000,
+          "remaining": 60,
+          "sold_out": false
+        }
+      ]
     },
     {
-     "id": 10,
-     "name": "Pass 3 jours",
-     "description": null,
-     "price": 5000,
-     "remaining": 500,
-     "sold_out": false
-    }
-   ]
-  },
-  {
-   "id": 6,
-   "slug": "theatre-les-contes-du-fleuve",
-   "title": "Théâtre : Les Contes du Fleuve",
-   "title_fr": "Théâtre : Les Contes du Fleuve",
-   "title_en": "Theatre: Tales of the River",
-   "description": "Rejoignez-nous pour Théâtre : Les Contes du Fleuve. Billets disponibles en ligne et au guichet.",
-   "category": "theatre",
-   "venue_name": "Centre Culturel Oumarou Ganda",
-   "venue_address": null,
-   "city": "Niamey",
-   "starts_at": "2027-01-28T19:00:00+01:00",
-   "ends_at": "2027-01-28T23:30:00+01:00",
-   "poster_url": null,
-   "status": "published",
-   "is_featured": false,
-   "is_on_sale": true,
-   "max_tickets_per_order": 10,
-   "price_from": 1500,
-   "currency": "XOF",
-   "organizer": {
-    "name": "Niamey Live Productions",
-    "slug": "niamey-live"
-   },
-   "ticket_categories": [
-    {
-     "id": 11,
-     "name": "Normal",
-     "description": null,
-     "price": 1500,
-     "remaining": 300,
-     "sold_out": false
+      "id": 7,
+      "slug": "concert-acoustique-au-bord-du-fleuve",
+      "title": "Concert acoustique au bord du fleuve",
+      "title_fr": "Concert acoustique au bord du fleuve",
+      "title_en": "Acoustic concert by the river",
+      "description": "Rejoignez-nous pour Concert acoustique au bord du fleuve. Billets disponibles en ligne et au guichet.",
+      "category": "concert",
+      "venue_name": "Jardin du Musée National Boubou Hama",
+      "venue_address": null,
+      "city": "Niamey",
+      "starts_at": "2027-01-31T19:00:00+01:00",
+      "ends_at": "2027-01-31T23:30:00+01:00",
+      "poster_url": null,
+      "status": "published",
+      "is_featured": false,
+      "is_on_sale": true,
+      "max_tickets_per_order": 10,
+      "price_from": 2500,
+      "currency": "XOF",
+      "organizer": {
+        "name": "Niamey Live Productions",
+        "slug": "niamey-live"
+      },
+      "details": {
+        "highlights": [
+          "live_music",
+          "artists",
+          "stage_sound",
+          "food",
+          "vip"
+        ],
+        "video_url": null,
+        "gallery": [],
+        "speakers": [],
+        "faqs": [
+          {
+            "question": "Comment vais-je recevoir mon billet ?",
+            "answer": "Après le paiement, votre billet avec QR code est envoyé par e-mail et reste disponible dans « Mes billets »."
+          },
+          {
+            "question": "Quels moyens de paiement sont acceptés ?",
+            "answer": "Wave, Airtel Money, NITA et AMANA. Tous les prix sont en FCFA."
+          },
+          {
+            "question": "Puis-je acheter mon billet sur place ?",
+            "answer": "Oui, au guichet le jour de l'événement, dans la limite des places disponibles."
+          },
+          {
+            "question": "Que faire si je perds mon billet ?",
+            "answer": "Connectez-vous à votre compte et affichez-le à nouveau depuis « Mes billets ». Chaque QR code n'est valable qu'une seule fois."
+          }
+        ]
+      },
+      "ticket_categories": [
+        {
+          "id": 13,
+          "name": "Normal",
+          "description": null,
+          "price": 2500,
+          "remaining": 250,
+          "sold_out": false
+        },
+        {
+          "id": 14,
+          "name": "VIP",
+          "description": null,
+          "price": 8000,
+          "remaining": 40,
+          "sold_out": false
+        }
+      ]
     },
     {
-     "id": 12,
-     "name": "Premium",
-     "description": null,
-     "price": 4000,
-     "remaining": 60,
-     "sold_out": false
+      "id": 8,
+      "slug": "salon-de-lentrepreneuriat-jeunes",
+      "title": "Salon de l'Entrepreneuriat Jeunes",
+      "title_fr": "Salon de l'Entrepreneuriat Jeunes",
+      "title_en": "Young Entrepreneurs Fair",
+      "description": "Rejoignez-nous pour Salon de l'Entrepreneuriat Jeunes. Billets disponibles en ligne et au guichet.",
+      "category": "conference",
+      "venue_name": "Palais des Congrès de Niamey",
+      "venue_address": null,
+      "city": "Niamey",
+      "starts_at": "2027-02-04T19:00:00+01:00",
+      "ends_at": "2027-02-04T23:30:00+01:00",
+      "poster_url": null,
+      "status": "published",
+      "is_featured": false,
+      "is_on_sale": true,
+      "max_tickets_per_order": 10,
+      "price_from": 1000,
+      "currency": "XOF",
+      "organizer": {
+        "name": "Niamey Live Productions",
+        "slug": "niamey-live"
+      },
+      "details": {
+        "highlights": [
+          "speakers",
+          "networking",
+          "workshops",
+          "seating",
+          "parking"
+        ],
+        "video_url": null,
+        "gallery": [],
+        "speakers": [],
+        "faqs": [
+          {
+            "question": "Comment vais-je recevoir mon billet ?",
+            "answer": "Après le paiement, votre billet avec QR code est envoyé par e-mail et reste disponible dans « Mes billets »."
+          },
+          {
+            "question": "Quels moyens de paiement sont acceptés ?",
+            "answer": "Wave, Airtel Money, NITA et AMANA. Tous les prix sont en FCFA."
+          },
+          {
+            "question": "Puis-je acheter mon billet sur place ?",
+            "answer": "Oui, au guichet le jour de l'événement, dans la limite des places disponibles."
+          },
+          {
+            "question": "Que faire si je perds mon billet ?",
+            "answer": "Connectez-vous à votre compte et affichez-le à nouveau depuis « Mes billets ». Chaque QR code n'est valable qu'une seule fois."
+          }
+        ]
+      },
+      "ticket_categories": [
+        {
+          "id": 15,
+          "name": "Visiteur",
+          "description": null,
+          "price": 1000,
+          "remaining": 800,
+          "sold_out": false
+        },
+        {
+          "id": 16,
+          "name": "Atelier",
+          "description": null,
+          "price": 5000,
+          "remaining": 120,
+          "sold_out": false
+        }
+      ]
     }
-   ]
+  ],
+  "categories": {
+    "concert": 2,
+    "conference": 2,
+    "comedy": 1,
+    "sport": 2,
+    "festival": 2,
+    "theatre": 1
   },
-  {
-   "id": 7,
-   "slug": "concert-acoustique-au-bord-du-fleuve",
-   "title": "Concert acoustique au bord du fleuve",
-   "title_fr": "Concert acoustique au bord du fleuve",
-   "title_en": "Acoustic concert by the river",
-   "description": "Rejoignez-nous pour Concert acoustique au bord du fleuve. Billets disponibles en ligne et au guichet.",
-   "category": "concert",
-   "venue_name": "Jardin du Musée National Boubou Hama",
-   "venue_address": null,
-   "city": "Niamey",
-   "starts_at": "2027-01-31T19:00:00+01:00",
-   "ends_at": "2027-01-31T23:30:00+01:00",
-   "poster_url": null,
-   "status": "published",
-   "is_featured": false,
-   "is_on_sale": true,
-   "max_tickets_per_order": 10,
-   "price_from": 2500,
-   "currency": "XOF",
-   "organizer": {
-    "name": "Niamey Live Productions",
-    "slug": "niamey-live"
-   },
-   "ticket_categories": [
+  "cities": [
+    "Niamey"
+  ],
+  "stats": {
+    "events": 10,
+    "tickets_sold": 0,
+    "organizers": 1
+  },
+  "testimonials": [
     {
-     "id": 13,
-     "name": "Normal",
-     "description": null,
-     "price": 2500,
-     "remaining": 250,
-     "sold_out": false
+      "author_name": "Exemple : Organisateur",
+      "author_role": "Organisateur d’événements",
+      "quote": "EvenTIC a simplifié toute la gestion de notre événement, de la vente en ligne au contrôle d’accès.",
+      "rating": 5,
+      "photo_url": null
     },
     {
-     "id": 14,
-     "name": "VIP",
-     "description": null,
-     "price": 8000,
-     "remaining": 40,
-     "sold_out": false
-    }
-   ]
-  },
-  {
-   "id": 8,
-   "slug": "salon-de-lentrepreneuriat-jeunes",
-   "title": "Salon de l'Entrepreneuriat Jeunes",
-   "title_fr": "Salon de l'Entrepreneuriat Jeunes",
-   "title_en": "Young Entrepreneurs Fair",
-   "description": "Rejoignez-nous pour Salon de l'Entrepreneuriat Jeunes. Billets disponibles en ligne et au guichet.",
-   "category": "conference",
-   "venue_name": "Palais des Congrès de Niamey",
-   "venue_address": null,
-   "city": "Niamey",
-   "starts_at": "2027-02-04T19:00:00+01:00",
-   "ends_at": "2027-02-04T23:30:00+01:00",
-   "poster_url": null,
-   "status": "published",
-   "is_featured": false,
-   "is_on_sale": true,
-   "max_tickets_per_order": 10,
-   "price_from": 1000,
-   "currency": "XOF",
-   "organizer": {
-    "name": "Niamey Live Productions",
-    "slug": "niamey-live"
-   },
-   "ticket_categories": [
-    {
-     "id": 15,
-     "name": "Visiteur",
-     "description": null,
-     "price": 1000,
-     "remaining": 800,
-     "sold_out": false
+      "author_name": "Exemple : Coordinatrice",
+      "author_role": "Coordinatrice de conférences",
+      "quote": "Une plateforme professionnelle et simple, avec un bon support et des paiements fiables.",
+      "rating": 5,
+      "photo_url": null
     },
     {
-     "id": 16,
-     "name": "Atelier",
-     "description": null,
-     "price": 5000,
-     "remaining": 120,
-     "sold_out": false
+      "author_name": "Exemple : Participant",
+      "author_role": "Participant",
+      "quote": "Réserver a été très facile et l’entrée par QR code rapide et sans souci.",
+      "rating": 5,
+      "photo_url": null
+    },
+    {
+      "author_name": "Exemple : Guichet",
+      "author_role": "Agent de billetterie",
+      "quote": "La vente sur place et l’impression des billets se font en quelques secondes.",
+      "rating": 5,
+      "photo_url": null
     }
-   ]
-  }
- ],
- "categories": {
-  "comedy": 1,
-  "concert": 2,
-  "conference": 2,
-  "festival": 2,
-  "sport": 2,
-  "theatre": 1
- },
- "cities": [
-  "Niamey"
- ],
- "stats": {
-  "events": 10,
-  "tickets_sold": 0,
-  "organizers": 1
- },
- "testimonials": [
-  {
-   "author_name": "Exemple : Organisateur",
-   "author_role": "Organisateur d’événements",
-   "quote": "EvenTIC a simplifié toute la gestion de notre événement, de la vente en ligne au contrôle d’accès.",
-   "rating": 5,
-   "photo_url": null
-  },
-  {
-   "author_name": "Exemple : Coordinatrice",
-   "author_role": "Coordinatrice de conférences",
-   "quote": "Une plateforme professionnelle et simple, avec un bon support et des paiements fiables.",
-   "rating": 5,
-   "photo_url": null
-  },
-  {
-   "author_name": "Exemple : Participant",
-   "author_role": "Participant",
-   "quote": "Réserver a été très facile et l’entrée par QR code rapide et sans souci.",
-   "rating": 5,
-   "photo_url": null
-  },
-  {
-   "author_name": "Exemple : Guichet",
-   "author_role": "Agent de billetterie",
-   "quote": "La vente sur place et l’impression des billets se font en quelques secondes.",
-   "rating": 5,
-   "photo_url": null
-  }
- ],
- "partners": []
+  ],
+  "partners": []
 }

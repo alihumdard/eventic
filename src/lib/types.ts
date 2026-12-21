@@ -42,6 +42,16 @@ export interface EventSummary {
   currency: string;
   organizer?: { name: string; slug: string };
   ticket_categories?: TicketCategory[];
+  /** Optional page sections filled in by the organizer (empty ones are hidden). */
+  details?: EventDetails;
+}
+
+export interface EventDetails {
+  highlights: string[];
+  video_url: string | null;
+  gallery: string[];
+  speakers: { name: string; role: string | null; photo_url: string | null }[];
+  faqs: { question: string; answer: string }[];
 }
 
 export interface Paginated<T> {

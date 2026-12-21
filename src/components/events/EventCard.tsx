@@ -1,35 +1,19 @@
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ArrowRight, Clock, Drama, MapPin, Music, Presentation, Sparkles, Ticket, Trophy } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
-import concertImg from "../../../public/images/categories/concert.jpg";
-import conferenceImg from "../../../public/images/categories/conference.jpg";
-import theatreImg from "../../../public/images/categories/theatre.jpg";
-import sportImg from "../../../public/images/categories/sport.jpg";
+import { ArrowRight, Clock, MapPin } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { buttonClasses } from "@/components/ui/Button";
 import { eventDateBadge, formatEventTime, formatFcfa } from "@/lib/format";
 import type { EventSummary } from "@/lib/types";
 import { FavoriteButton } from "./FavoriteButton";
-
-// Used when an event has no poster yet: a stock picture per category (festival reuses the music one),
-// or a gradient with the category icon.
-const CATEGORY_STYLE: Record<string, { icon: LucideIcon; bg: string; image?: StaticImageData }> = {
-  concert: { icon: Music, bg: "from-fuchsia-700 via-purple-800 to-indigo-950", image: concertImg },
-  festival: { icon: Sparkles, bg: "from-orange-500 via-pink-600 to-purple-900", image: concertImg },
-  conference: { icon: Presentation, bg: "from-sky-600 via-indigo-700 to-brand-950", image: conferenceImg },
-  comedy: { icon: Drama, bg: "from-rose-600 via-red-800 to-stone-950", image: theatreImg },
-  theatre: { icon: Drama, bg: "from-rose-600 via-red-800 to-stone-950", image: theatreImg },
-  sport: { icon: Trophy, bg: "from-emerald-600 via-teal-700 to-slate-900", image: sportImg },
-};
-const FALLBACK = { icon: Ticket, bg: "from-brand-500 via-brand-700 to-brand-950" };
+import { categoryStyle } from "@/lib/event-media";
 
 export async function EventCard({ event }: { event: EventSummary }) {
   const locale = await getLocale();
   const t = await getTranslations("home");
   const tc = await getTranslations("categories");
 
-  const style = CATEGORY_STYLE[event.category] ?? FALLBACK;
+  const style = categoryStyle(event.category);
   const Icon = style.icon;
   const badge = eventDateBadge(event.starts_at, locale);
   const category = tc.has(event.category) ? tc(event.category) : event.category;

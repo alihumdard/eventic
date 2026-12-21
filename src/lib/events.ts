@@ -1,8 +1,8 @@
 // Events listing (screen 02): loading the list from the API (demo snapshot when no backend is set).
-import { api } from "@/lib/api";
-import { demoEvents, usesDemoData } from "@/lib/demo";
+import { api, ApiError } from "@/lib/api";
+import { demoEvent, demoEvents, usesDemoData } from "@/lib/demo";
 import { filtersToQuery, PER_PAGE, type EventFilters } from "@/lib/event-filters";
-import type { EventList } from "@/lib/types";
+import type { EventList, EventSummary } from "@/lib/types";
 
 export async function getEvents(locale: string, f: EventFilters): Promise<EventList | null> {
   const query = filtersToQuery({ ...f, page: undefined });
@@ -13,5 +13,16 @@ export async function getEvents(locale: string, f: EventFilters): Promise<EventL
     });
   } catch {
     return usesDemoData ? demoEvents(locale, f, PER_PAGE) : null;
+  }
+}
+
+/** Event details (screen 03). null when the event does not exist or is not public. */
+export async function getEvent(locale: string, slug: string): Promise<EventSummary | null> {
+  try {
+    const res = await api<{ data: EventSummary }>(`/events/${encodeURIComponent(slug)}`, { locale, revalidate: 60 });
+    return res.data;
+  } catch (e) {
+    if (e instanceof ApiError && e.status === 404) return null;
+    return usesDemoData ? demoEvent(locale, slug) : null;
   }
 }

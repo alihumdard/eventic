@@ -65,3 +65,8 @@ export function demoEvents(locale: string, f: EventFilters, perPage: number): Ev
     },
   };
 }
+
+export function demoEvent(locale: string, slug: string): EventSummary | null {
+  const all = (locale === "en" ? eventsEn : eventsFr) as EventSummary[];
+  return all.find((e) => e.slug === slug) ?? null;
+}
