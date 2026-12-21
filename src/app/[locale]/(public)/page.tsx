@@ -29,6 +29,7 @@ import { PaymentLogos } from "@/components/PaymentLogos";
 import heroImage from "../../../../public/images/hero.png";
 import whyImage from "../../../../public/images/why-happy-buyer.png";
 import toolsImage from "../../../../public/images/tools-dashboard.png";
+import organizerCrowd from "../../../../public/images/organizer-crowd.jpg";
 
 const EMPTY: HomeData = { featured: [], upcoming: [], categories: {}, cities: [], testimonials: [], partners: [] };
 
@@ -168,14 +169,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       {/* ---- Why choose + organizers CTA -------------------------------- */}
-      <section className="bg-white py-16">
-        <div className="container-page grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr_1fr]">
+      <section className="bg-white py-12">
+        <div className="container-page grid items-center gap-8 lg:grid-cols-[1fr_0.85fr_1.25fr] lg:gap-6">
           <div>
             <SectionTitle title={t("whyTitle")} />
-            <p className="mt-3 text-sm leading-relaxed text-ink-500">{t("whyText")}</p>
-            <ul className="mt-6 space-y-3">
+            <p className="mt-2 max-w-sm text-sm leading-relaxed text-ink-600">{t("whyText")}</p>
+            <ul className="mt-5 space-y-2.5">
               {(t.raw("why") as string[]).map((line) => (
-                <li key={line} className="flex items-center gap-3 text-sm font-medium text-ink-700">
+                <li key={line} className="flex items-center gap-3 text-sm font-medium text-ink-800">
                   <CheckCircle2 className="size-5 shrink-0 fill-brand-600 text-white" aria-hidden />
                   {line}
                 </li>
@@ -187,20 +188,27 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             src={whyImage}
             alt=""
             placeholder="blur"
-            sizes="(min-width: 1024px) 30vw, 90vw"
-            className="mx-auto w-full max-w-md"
+            sizes="(min-width: 1024px) 25vw, 80vw"
+            className="mx-auto w-full max-w-sm lg:max-w-none"
           />
 
-          <div className="relative overflow-hidden rounded-3xl bg-brand-gradient p-8 text-white shadow-xl">
-            <div className="absolute -right-16 -top-16 size-56 rounded-full bg-white/10" aria-hidden />
-            <div className="absolute -bottom-20 right-10 size-40 rounded-full bg-fuchsia-400/20" aria-hidden />
-            <div className="relative">
-              <span className="grid size-12 place-items-center rounded-xl bg-white/15 ring-1 ring-white/25">
-                <CalendarDays className="size-6" aria-hidden />
-              </span>
-              <h3 className="mt-5 font-display text-2xl font-extrabold">{t("orgTitle")}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-brand-100">{t("orgText")}</p>
-              <ButtonLink href="/auth/register?type=organizer" variant="white" className="mt-6">
+          <div className="relative isolate overflow-hidden rounded-3xl bg-brand-900 p-8 text-white shadow-[0_20px_50px_rgb(46_16_101/0.35)] sm:p-10">
+            <Image
+              src={organizerCrowd}
+              alt=""
+              placeholder="blur"
+              fill
+              sizes="(min-width: 1024px) 40vw, 95vw"
+              className="-z-10 object-cover object-right"
+            />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-800/95 via-brand-700/70 to-brand-600/10" aria-hidden />
+            <div className="flex items-center gap-4">
+              <CalendarDays className="size-9 shrink-0" strokeWidth={1.6} aria-hidden />
+              <h3 className="font-display text-2xl font-extrabold">{t("orgTitle")}</h3>
+            </div>
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-brand-50 sm:pl-[52px]">{t("orgText")}</p>
+            <div className="sm:pl-[52px]">
+              <ButtonLink href="/auth/register?type=organizer" variant="white" className="mt-6 h-12 px-6 text-brand-700">
                 {t("orgCta")}
                 <ArrowRight className="size-4" aria-hidden />
               </ButtonLink>
