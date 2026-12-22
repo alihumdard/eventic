@@ -88,7 +88,16 @@ export async function AuthShell({ tab, heroTitle, heroText, features, title, tex
 
         {/* Form side */}
         <div className="relative flex items-center bg-gradient-to-br from-white via-white to-brand-50 lg:pl-12">
-          <div className="mx-auto w-full max-w-[560px] px-4 py-8 sm:px-6 lg:mr-10 lg:ml-auto lg:px-0 lg:py-8 xl:mr-12 min-[1440px]:mr-[calc((100vw_-_1440px)/2_+_3rem)]">
+          <div
+            className={cn(
+              "mx-auto w-full px-4 py-8 sm:px-6",
+              FormIcon
+                ? /* One short form (forgot / reset): a narrower card centred in the column. */
+                  "max-w-[480px] lg:px-0 lg:py-10"
+                : "max-w-[560px] lg:mr-10 lg:ml-auto lg:px-0 lg:py-8 xl:mr-12 min-[1440px]:mr-[calc((100vw_-_1440px)/2_+_3rem)]",
+            )}
+          >
+            <div className={cn(FormIcon && "rounded-3xl bg-white p-6 shadow-[0_20px_50px_rgb(46_16_101/0.10)] ring-1 ring-brand-100 sm:p-9")}>
             {tab && (
               <nav className="grid grid-cols-2 gap-1.5 rounded-2xl bg-brand-50 p-1.5" aria-label={`${t("tabLogin")} / ${t("tabRegister")}`}>
                 {tabs.map(({ key, href, label, icon: Icon }) => {
@@ -122,6 +131,7 @@ export async function AuthShell({ tab, heroTitle, heroText, features, title, tex
               <p className="mt-1.5 text-sm text-ink-600">{text}</p>
             </div>
             <div className="mt-4">{children}</div>
+            </div>
           </div>
         </div>
       </section>

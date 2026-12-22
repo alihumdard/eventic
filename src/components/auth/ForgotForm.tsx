@@ -51,16 +51,12 @@ export function ForgotForm({ defaultEmail = "" }: { defaultEmail?: string }) {
   }
 
   const loginLine = (
-    <div className="flex items-center gap-3 text-sm text-ink-600">
-      <span className="h-px flex-1 bg-ink-100" aria-hidden />
-      <span className="text-center">
+    <p className="border-t border-ink-100 pt-4 text-center text-sm text-ink-600">
         {t("remember")}{" "}
-        <Link href="/auth/login" className="font-semibold text-brand-700 underline underline-offset-4 hover:text-brand-800">
+        <Link href="/auth/login" className="whitespace-nowrap font-semibold text-brand-700 underline underline-offset-4 hover:text-brand-800">
           {t("login")}
         </Link>
-      </span>
-      <span className="h-px flex-1 bg-ink-100" aria-hidden />
-    </div>
+      </p>
   );
 
   if (sent) {
