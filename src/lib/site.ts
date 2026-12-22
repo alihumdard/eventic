@@ -5,6 +5,8 @@
 export const site = {
   /** Platform commission per ticket, in percent (section 4 and 13: free creation, 3% per ticket). Mirrors EVENTIC_COMMISSION_RATE. */
   commissionRate: 3,
+  /** Minutes tickets are held during checkout. Mirrors EVENTIC_RESERVATION_MINUTES. */
+  reservationMinutes: 10,
   phone: "+227 90 12 34 56",
   email: "support@eventic.com",
   social: {

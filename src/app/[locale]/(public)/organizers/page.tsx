@@ -117,7 +117,7 @@ export default async function OrganizersPage({ params }: Props) {
               {t("ctaCreate")}
               <ArrowRight className="size-4" aria-hidden />
             </ButtonLink>
-            <ButtonLink href="/#how-it-works" variant="outlineLight" size="lg">
+            <ButtonLink href="/how-it-works" variant="outlineLight" size="lg">
               <PlayCircle className="size-4" aria-hidden />
               {t("ctaHow")}
             </ButtonLink>

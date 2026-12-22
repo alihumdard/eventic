@@ -35,7 +35,8 @@
     "boxOffice": "Box office (POS)",
     "accessControl": "Access control",
     "salesReports": "Sales & reports",
-    "openMenu": "Open submenu"
+    "openMenu": "Open submenu",
+    "howItWorks": "How it works"
   },
   "roles": {
     "buyer": "Buyer",
@@ -193,7 +194,8 @@
           "text": "Validate tickets with QR codes for a fast and secure entry."
         }
       },
-      "step": "Step {n}"
+      "step": "Step {n}",
+      "more": "See the details"
     }
   },
   "footer": {
@@ -598,6 +600,73 @@
     "testimonialsText": "Trusted by event creators, venues and organizations.",
     "bannerTitle": "Ready to organize your next event?",
     "bannerText": "Join EvenTIC today and take control of your events.",
+    "bannerCta": "Create your event"
+  },
+  "howItWorks": {
+    "metaTitle": "How it works",
+    "metaDescription": "From creating the event to letting the audience in: how EvenTIC works for organizers, attendees, the box office and access control.",
+    "breadcrumb": "How it works",
+    "titleA": "How it",
+    "titleB": "works",
+    "heroText": "From creating the event to letting the audience in: here is who does what and how a ticket moves through EvenTIC.",
+    "ctaEvents": "Browse events",
+    "ctaCreate": "Create your event",
+    "rolesTitle": "Who does what",
+    "roles": {
+      "organizer": {
+        "title": "Organizer",
+        "text": "Creates the event and tracks sales"
+      },
+      "buyer": {
+        "title": "Attendee",
+        "text": "Buys and receives a QR ticket"
+      },
+      "boxOffice": {
+        "title": "Box office",
+        "text": "Sells tickets on site"
+      },
+      "gate": {
+        "title": "Gate",
+        "text": "Scans tickets at the entrance"
+      },
+      "admin": {
+        "title": "Administration",
+        "text": "Approves and pays out revenue"
+      }
+    },
+    "journeyTitle": "Your ticket in 4 steps",
+    "journeyText": "The attendee journey, from search to entrance.",
+    "journey": {
+      "find": {
+        "title": "Find an event",
+        "text": "Search by city, date or category and open the event page."
+      },
+      "choose": {
+        "title": "Choose your tickets",
+        "text": "Pick the category and quantity. Your seats are held for {minutes} minutes while you pay."
+      },
+      "pay": {
+        "title": "Pay with mobile money",
+        "text": "Wave, Airtel Money, NITA or AMANA. All prices are in FCFA."
+      },
+      "enter": {
+        "title": "Get your QR and walk in",
+        "text": "The ticket arrives by email and stays in \"My tickets\". Each QR code can be used only once."
+      }
+    },
+    "detailTitle": "For organizers, in detail",
+    "detail": [
+      "Free event creation and publishing, no subscription.",
+      "A {rate}% commission is deducted on each ticket sold.",
+      "You assign your box office and gate agents to each event.",
+      "Online and box office sales land in the same dashboard.",
+      "You request your payouts, approved by the EvenTIC administration."
+    ],
+    "videoTitle": "Watch it in action",
+    "videoText": "See on video how to create, sell and manage an event with EvenTIC.",
+    "play": "Play video",
+    "bannerTitle": "Ready to get started?",
+    "bannerText": "Create your first event and see how simple EvenTIC is.",
     "bannerCta": "Create your event"
   }
 }

@@ -228,6 +228,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               </li>
             ))}
           </ol>
+          <div className="mt-8 flex justify-center">
+            <ButtonLink href="/how-it-works" variant="outline" size="lg" className="border-brand-600 text-brand-700 hover:bg-brand-50">
+              {t("how.more")}
+              <ArrowRight className="size-4" aria-hidden />
+            </ButtonLink>
+          </div>
         </div>
       </section>
 

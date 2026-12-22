@@ -35,7 +35,8 @@
     "boxOffice": "Guichet (POS)",
     "accessControl": "Contrôle d'accès",
     "salesReports": "Ventes et rapports",
-    "openMenu": "Ouvrir le sous-menu"
+    "openMenu": "Ouvrir le sous-menu",
+    "howItWorks": "Comment ça marche"
   },
   "roles": {
     "buyer": "Acheteur",
@@ -193,7 +194,8 @@
           "text": "Validez les billets par QR code pour une entrée rapide et sécurisée."
         }
       },
-      "step": "Étape {n}"
+      "step": "Étape {n}",
+      "more": "Voir le détail"
     }
   },
   "footer": {
@@ -598,6 +600,73 @@
     "testimonialsText": "Des créateurs d'événements, salles et organisations nous font confiance.",
     "bannerTitle": "Prêt à organiser votre prochain événement ?",
     "bannerText": "Rejoignez EvenTIC et gardez le contrôle de vos événements.",
+    "bannerCta": "Créer votre événement"
+  },
+  "howItWorks": {
+    "metaTitle": "Comment ça marche",
+    "metaDescription": "De la création de l'événement à l'entrée du public : comment fonctionne EvenTIC pour les organisateurs, le public, le guichet et le contrôle d'accès.",
+    "breadcrumb": "Comment ça marche",
+    "titleA": "Comment ça",
+    "titleB": "marche",
+    "heroText": "De la création de l'événement à l'entrée du public : voici le rôle de chacun et le parcours d'un billet sur EvenTIC.",
+    "ctaEvents": "Voir les événements",
+    "ctaCreate": "Créer votre événement",
+    "rolesTitle": "Qui fait quoi",
+    "roles": {
+      "organizer": {
+        "title": "Organisateur",
+        "text": "Crée l'événement et suit ses ventes"
+      },
+      "buyer": {
+        "title": "Public",
+        "text": "Achète et reçoit son billet QR"
+      },
+      "boxOffice": {
+        "title": "Guichet",
+        "text": "Vend les billets sur place"
+      },
+      "gate": {
+        "title": "Contrôle",
+        "text": "Scanne les billets à l'entrée"
+      },
+      "admin": {
+        "title": "Administration",
+        "text": "Valide et reverse les recettes"
+      }
+    },
+    "journeyTitle": "Votre billet en 4 étapes",
+    "journeyText": "Le parcours du public, de la recherche à l'entrée.",
+    "journey": {
+      "find": {
+        "title": "Trouvez un événement",
+        "text": "Cherchez par ville, date ou catégorie et ouvrez la page de l'événement."
+      },
+      "choose": {
+        "title": "Choisissez vos billets",
+        "text": "Sélectionnez la catégorie et la quantité. Vos places sont réservées {minutes} minutes pendant le paiement."
+      },
+      "pay": {
+        "title": "Payez par mobile money",
+        "text": "Wave, Airtel Money, NITA ou AMANA. Tous les prix sont en FCFA."
+      },
+      "enter": {
+        "title": "Recevez votre QR et entrez",
+        "text": "Le billet arrive par e-mail et reste dans « Mes billets ». Chaque QR code n'est valable qu'une fois."
+      }
+    },
+    "detailTitle": "Côté organisateur, en détail",
+    "detail": [
+      "Création et publication gratuites, sans abonnement.",
+      "Une commission de {rate} % est déduite sur chaque billet vendu.",
+      "Vous affectez vos agents de guichet et de contrôle à chaque événement.",
+      "Les ventes en ligne et au guichet arrivent dans le même tableau de bord.",
+      "Vous demandez vos reversements, validés par l'administration EvenTIC."
+    ],
+    "videoTitle": "Voir en action",
+    "videoText": "Découvrez en vidéo comment créer, vendre et gérer un événement avec EvenTIC.",
+    "play": "Lire la vidéo",
+    "bannerTitle": "Prêt à commencer ?",
+    "bannerText": "Créez votre premier événement et découvrez la simplicité d'EvenTIC.",
     "bannerCta": "Créer votre événement"
   }
 }

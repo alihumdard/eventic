@@ -15,6 +15,7 @@ export async function Footer() {
       links: [
         { href: "/", label: nav("home") },
         { href: "/events", label: nav("events") },
+        { href: "/how-it-works", label: nav("howItWorks") },
         { href: "/organizers", label: nav("organizers") },
         { href: "/about", label: nav("about") },
         { href: "/contact", label: nav("contact") },
