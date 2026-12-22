@@ -36,7 +36,7 @@ type NavItem = NavLink & {
 function useNav(): NavItem[] {
   const t = useTranslations("nav");
 
-  // Pricing and Solutions point to sections of the Organizers page (section 13: screens 07 and 08 merged into 06).
+  // Solutions points to a section of the Pricing page until its own page exists. /organizers redirects to /pricing for now (next.config.ts).
   return [
     { href: "/", icon: House, label: t("home") },
     {
@@ -52,11 +52,11 @@ function useNav(): NavItem[] {
       match: "/organizers",
     },
     {
-      href: "/organizers#solutions",
+      href: "/pricing#solutions",
       icon: Layers,
       label: t("solutions"),
     },
-    { href: "/organizers#pricing", icon: Tag, label: t("pricing") },
+    { href: "/pricing", icon: Tag, label: t("pricing"), match: "/pricing" },
     {
       href: "/contact",
       icon: MessageCircle,
@@ -338,7 +338,7 @@ export function Header() {
   // "Event Ticketing Platform" fits next to the logo from 1440px in English. The French menu is too long for it.
   const taglineFrom = locale === "en" ? "min-[1440px]:block" : "";
 
-  // Highlight the page that is open. Links like /organizers#pricing count only with their own #section.
+  // Highlight the page that is open. Links like /pricing#solutions count only with their own #section.
   const extras = useUrlExtras();
   const isCurrent: IsCurrent = (href) => {
     const cut = href.search(/[?#]/);
@@ -354,7 +354,7 @@ export function Header() {
     if (item.href === "/") return pathname === "/";
     if (item.href.includes("#")) return sectionActive(item);
     if (!item.match || !pathname.startsWith(item.match)) return false;
-    // /organizers#pricing belongs to "Pricing", not "Organizers".
+    // /pricing#solutions belongs to "Solutions", not "Pricing".
     return !nav.some(
       (o) => o !== item && o.href.includes("#") && sectionActive(o),
     );

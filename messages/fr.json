@@ -422,7 +422,7 @@
     "bannerText": "Créez, gérez et vendez vos billets avec EvenTIC dès aujourd'hui.",
     "bannerCta": "Créer votre événement"
   },
-  "organizers": {
+  "pricing": {
     "metaTitle": "Organisateurs et tarifs",
     "metaDescription": "Créez votre événement gratuitement sur EvenTIC. Un seul tarif : 3 % de commission par billet vendu, sans abonnement.",
     "breadcrumb": "Tarifs",

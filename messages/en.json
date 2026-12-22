@@ -422,7 +422,7 @@
     "bannerText": "Create, manage and sell tickets with EvenTIC today.",
     "bannerCta": "Create your event"
   },
-  "organizers": {
+  "pricing": {
     "metaTitle": "Organizers and pricing",
     "metaDescription": "Create your event for free on EvenTIC. One price: a 3% commission per ticket sold, no subscription.",
     "breadcrumb": "Pricing",

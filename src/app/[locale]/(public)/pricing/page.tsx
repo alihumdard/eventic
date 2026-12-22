@@ -33,7 +33,7 @@ const EXAMPLE_PRICE = 5000;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "organizers" });
+  const t = await getTranslations({ locale, namespace: "pricing" });
   return { title: t("metaTitle"), description: t("metaDescription") };
 }
 
@@ -57,10 +57,10 @@ type Plan = {
   featured?: boolean;
 };
 
-export default async function OrganizersPage({ params }: Props) {
+export default async function PricingPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations("organizers");
+  const t = await getTranslations("pricing");
   const nav = await getTranslations("nav");
 
   const rate = site.commissionRate;
