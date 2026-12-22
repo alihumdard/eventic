@@ -71,16 +71,16 @@ export function TestimonialsCarousel({
 
   return (
     <div>
-      <div className="flex items-end justify-between gap-6">
-        <div>
-          <h2 className="flex items-center gap-3 font-display text-2xl font-extrabold text-ink-900 sm:gap-4 sm:text-3xl">
-            <span className="h-1 w-6 shrink-0 rounded-full bg-brand-600 sm:w-10" aria-hidden />
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+        <div className="min-w-0">
+          <h2 className="flex items-start gap-3 text-balance font-display text-[22px] font-extrabold leading-tight text-ink-900 sm:gap-4 sm:text-3xl">
+            <span className="mt-[0.55em] h-1 w-6 shrink-0 rounded-full bg-brand-600 sm:w-10" aria-hidden />
             {title}
           </h2>
-          <p className="mt-2 pl-9 text-sm text-ink-500 sm:pl-14">{text}</p>
+          <p className="mt-2 pl-9 text-sm leading-relaxed text-ink-500 sm:pl-14">{text}</p>
         </div>
         {maxIndex > 0 && (
-          <div className="flex shrink-0 gap-2 sm:gap-3">
+          <div className="flex shrink-0 gap-2 pl-9 sm:gap-3 sm:pl-0">
             <button type="button" onClick={() => go(-1)} disabled={current === 0} aria-label={prevLabel} className={arrowClass(current > 0)}>
               <ArrowLeft className="size-5" />
             </button>

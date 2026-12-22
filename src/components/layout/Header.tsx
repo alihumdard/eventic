@@ -6,6 +6,7 @@ import {
   CalendarDays,
   ChevronDown,
   House,
+  Info,
   Mail,
   Menu,
   MessageCircle,
@@ -51,6 +52,7 @@ function useNav(): NavItem[] {
       match: "/organizers",
     },
     { href: "/pricing", icon: Tag, label: t("pricing"), match: "/pricing" },
+    { href: "/about", icon: Info, label: t("about"), match: "/about" },
     {
       href: "/contact",
       icon: MessageCircle,
