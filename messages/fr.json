@@ -668,5 +668,43 @@
     "bannerTitle": "Prêt à commencer ?",
     "bannerText": "Créez votre premier événement et découvrez la simplicité d'EvenTIC.",
     "bannerCta": "Créer votre événement"
+  },
+  "auth": {
+    "tabLogin": "Connexion",
+    "tabRegister": "Créer un compte",
+    "login": {
+      "metaTitle": "Connexion",
+      "metaDescription": "Connectez-vous à votre compte EvenTIC pour gérer vos événements, billets et participants.",
+      "welcomeA": "Bon retour sur",
+      "heroText": "Connectez-vous pour gérer vos événements, billets, participants et plus encore.",
+      "features": {
+        "create": "Créer et gérer vos événements",
+        "sell": "Vendre en ligne et au guichet",
+        "checkin": "Contrôle d'accès par QR code",
+        "track": "Suivi des ventes et des entrées"
+      },
+      "title": "Connectez-vous à votre compte",
+      "text": "Accédez à votre espace EvenTIC et gérez vos événements.",
+      "email": "Adresse e-mail",
+      "emailPlaceholder": "Entrez votre e-mail",
+      "password": "Mot de passe",
+      "passwordPlaceholder": "Entrez votre mot de passe",
+      "showPassword": "Afficher le mot de passe",
+      "hidePassword": "Masquer le mot de passe",
+      "remember": "Se souvenir de moi",
+      "forgot": "Mot de passe oublié ?",
+      "submit": "Se connecter",
+      "submitting": "Connexion…",
+      "noAccount": "Pas encore de compte ?",
+      "createAccount": "Créer un compte",
+      "success": "Connexion réussie, redirection…"
+    },
+    "trust": {
+      "secure": "Sécurisé et chiffré",
+      "quick": "Accès rapide et simple",
+      "devices": "Sur tous les appareils",
+      "support": "Support dédié"
+    },
+    "required": "obligatoire"
   }
 }

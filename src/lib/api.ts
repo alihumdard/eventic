@@ -15,13 +15,15 @@ export class ApiError extends Error {
 
 export function getToken(): string | null {
   if (typeof window === "undefined") return null;
-  return window.localStorage.getItem(TOKEN_KEY);
+  return window.localStorage.getItem(TOKEN_KEY) ?? window.sessionStorage.getItem(TOKEN_KEY);
 }
 
-export function setToken(token: string | null) {
+/** remember = false keeps the token only for this browser tab session ("Remember me" unticked). */
+export function setToken(token: string | null, remember = true) {
   if (typeof window === "undefined") return;
-  if (token) window.localStorage.setItem(TOKEN_KEY, token);
-  else window.localStorage.removeItem(TOKEN_KEY);
+  window.localStorage.removeItem(TOKEN_KEY);
+  window.sessionStorage.removeItem(TOKEN_KEY);
+  if (token) (remember ? window.localStorage : window.sessionStorage).setItem(TOKEN_KEY, token);
 }
 
 type Options = Omit<RequestInit, "body"> & {

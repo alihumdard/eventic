@@ -21,7 +21,7 @@ export interface RegisterInput {
 interface AuthState {
   user: User | null;
   loading: boolean;
-  login: (email: string, password: string) => Promise<User>;
+  login: (email: string, password: string, remember?: boolean) => Promise<User>;
   register: (input: RegisterInput) => Promise<User>;
   logout: () => Promise<void>;
   refresh: () => Promise<void>;
@@ -75,9 +75,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [refresh]);
 
   const login = useCallback(
-    async (email: string, password: string) => {
+    async (email: string, password: string, remember = true) => {
       const res = await api<TokenResponse>("/auth/login", { method: "POST", body: { email, password }, locale });
-      setToken(res.token);
+      setToken(res.token, remember);
       setUser(res.user);
       return res.user;
     },

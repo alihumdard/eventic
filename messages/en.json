@@ -668,5 +668,43 @@
     "bannerTitle": "Ready to get started?",
     "bannerText": "Create your first event and see how simple EvenTIC is.",
     "bannerCta": "Create your event"
+  },
+  "auth": {
+    "tabLogin": "Log in",
+    "tabRegister": "Create account",
+    "login": {
+      "metaTitle": "Log in",
+      "metaDescription": "Log in to your EvenTIC account to manage your events, tickets and attendees.",
+      "welcomeA": "Welcome back to",
+      "heroText": "Log in to manage your events, tickets, attendees and more.",
+      "features": {
+        "create": "Create and manage events",
+        "sell": "Sell tickets online and on site",
+        "checkin": "Check-in with QR codes",
+        "track": "Track sales and attendance"
+      },
+      "title": "Log in to your account",
+      "text": "Access your EvenTIC dashboard and start managing your events.",
+      "email": "Email address",
+      "emailPlaceholder": "Enter your email",
+      "password": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "remember": "Remember me",
+      "forgot": "Forgot password?",
+      "submit": "Log in",
+      "submitting": "Logging in…",
+      "noAccount": "Don't have an account?",
+      "createAccount": "Create a new account",
+      "success": "Logged in, redirecting…"
+    },
+    "trust": {
+      "secure": "Secure and encrypted",
+      "quick": "Quick and easy access",
+      "devices": "Works on all devices",
+      "support": "Dedicated support"
+    },
+    "required": "required"
   }
 }
