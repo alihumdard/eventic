@@ -49,8 +49,8 @@ async function getStats(locale: string): Promise<HomeData["stats"]> {
 function SectionTitle({ title, text }: { title: string; text?: string }) {
   return (
     <div>
-      <h2 className="flex items-center gap-3 font-display text-2xl font-extrabold text-ink-900 sm:gap-4 sm:text-3xl">
-        <span className="h-1 w-6 shrink-0 rounded-full bg-brand-600 sm:w-10" aria-hidden />
+      <h2 className="flex items-start gap-3 font-display text-[22px] font-extrabold leading-tight text-ink-900 text-balance sm:gap-4 sm:text-3xl">
+        <span className="mt-[0.55em] h-1 w-6 shrink-0 rounded-full bg-brand-600 sm:w-10" aria-hidden />
         {title}
       </h2>
       {text && <p className="mt-2 pl-9 text-sm text-ink-500 sm:pl-14">{text}</p>}
