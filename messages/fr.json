@@ -750,6 +750,32 @@
       "success": "Compte créé, redirection…",
       "haveAccount": "Vous avez déjà un compte ?",
       "login": "Se connecter"
+    },
+    "forgot": {
+      "metaTitle": "Mot de passe oublié",
+      "metaDescription": "Recevez un lien pour réinitialiser le mot de passe de votre compte EvenTIC.",
+      "heroA": "Mot de passe",
+      "heroAccent": "oublié ?",
+      "heroText": "Pas d'inquiétude ! Entrez votre adresse e-mail et nous vous enverrons un lien pour réinitialiser votre mot de passe.",
+      "features": {
+        "secure": "Sécurisé et chiffré",
+        "quick": "Réinitialisation rapide",
+        "safe": "Votre compte reste protégé"
+      },
+      "title": "Réinitialiser le mot de passe",
+      "text": "Entrez l'adresse e-mail de votre compte EvenTIC, nous vous enverrons un lien de réinitialisation.",
+      "email": "Adresse e-mail",
+      "emailPlaceholder": "Entrez votre e-mail d'inscription",
+      "submit": "Envoyer le lien",
+      "submitting": "Envoi…",
+      "remember": "Vous vous souvenez de votre mot de passe ?",
+      "login": "Se connecter",
+      "sentTitle": "Vérifiez votre boîte e-mail",
+      "sentHint": "Le lien est valable 60 minutes. Pensez à regarder dans vos spams.",
+      "resend": "Renvoyer le lien",
+      "resendIn": "Renvoyer dans {seconds} s",
+      "otherEmail": "Utiliser une autre adresse",
+      "trustQuick": "En quelques étapes"
     }
   }
 }

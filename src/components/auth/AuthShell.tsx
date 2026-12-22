@@ -18,6 +18,10 @@ type Props = {
   text: string;
   /** Label of the second trust item (login: quick access, register: quick setup). */
   quickLabel?: string;
+  /** Replaces the coloured "EvenTIC" at the end of the hero title (e.g. "mot de passe ?"). */
+  heroAccent?: string;
+  /** Icon badge above the form title; the heading is then centred. */
+  icon?: LucideIcon;
   children: React.ReactNode;
 };
 
@@ -25,7 +29,7 @@ type Props = {
  * Screens 10–13: a split screen. Left: concert photo with the welcome text; right: the form,
  * side by side (no floating card), sized to fit one laptop screen without scrolling.
  */
-export async function AuthShell({ tab, heroTitle, heroText, features, title, text, quickLabel, children }: Props) {
+export async function AuthShell({ tab, heroTitle, heroText, features, title, text, quickLabel, heroAccent, icon: FormIcon, children }: Props) {
   const t = await getTranslations("auth");
 
   const trust: Feature[] = [
@@ -60,9 +64,13 @@ export async function AuthShell({ tab, heroTitle, heroText, features, title, tex
           <div className="flex h-full flex-col justify-start px-4 py-9 sm:px-6 sm:py-12 lg:py-12 lg:pl-10 lg:pr-12 xl:pl-12 min-[1440px]:pl-[calc((100vw_-_1440px)/2_+_3rem)]">
             <h1 className="font-display text-[30px] font-extrabold leading-[1.1] text-balance sm:text-4xl xl:text-5xl">
               {heroTitle}{" "}
-              <span className="whitespace-nowrap">
-                Even<span className="bg-gradient-to-r from-fuchsia-400 to-brand-400 bg-clip-text text-transparent">TIC</span>
-              </span>
+              {heroAccent ? (
+                <span className="bg-gradient-to-r from-fuchsia-400 to-brand-400 bg-clip-text text-transparent">{heroAccent}</span>
+              ) : (
+                <span className="whitespace-nowrap">
+                  Even<span className="bg-gradient-to-r from-fuchsia-400 to-brand-400 bg-clip-text text-transparent">TIC</span>
+                </span>
+              )}
             </h1>
             <p className="mt-3 max-w-md text-[15px] text-white/85 sm:text-lg">{heroText}</p>
             <ul className="mt-7 hidden gap-3 sm:grid sm:grid-cols-2 lg:grid-cols-1">
@@ -104,7 +112,12 @@ export async function AuthShell({ tab, heroTitle, heroText, features, title, tex
                 })}
               </nav>
             )}
-            <div className={cn(tab && "mt-5")}>
+            <div className={cn(tab && "mt-5", FormIcon && "text-center")}>
+              {FormIcon && (
+                <span className="mx-auto mb-4 grid size-14 place-items-center rounded-2xl bg-brand-100 text-brand-600">
+                  <FormIcon className="size-7" aria-hidden />
+                </span>
+              )}
               <h2 className="font-display text-2xl font-extrabold text-ink-900 text-balance sm:text-[26px]">{title}</h2>
               <p className="mt-1.5 text-sm text-ink-600">{text}</p>
             </div>

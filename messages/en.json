@@ -750,6 +750,32 @@
       "success": "Account created, redirecting…",
       "haveAccount": "Already have an account?",
       "login": "Log in"
+    },
+    "forgot": {
+      "metaTitle": "Forgot password",
+      "metaDescription": "Get a link to reset the password of your EvenTIC account.",
+      "heroA": "Forgot your",
+      "heroAccent": "password?",
+      "heroText": "No worries! Enter your registered email address and we will send you a link to reset your password.",
+      "features": {
+        "secure": "Secure and encrypted",
+        "quick": "Quick and easy reset",
+        "safe": "Keep your account safe"
+      },
+      "title": "Reset your password",
+      "text": "Enter the email address of your EvenTIC account and we will send you a reset link.",
+      "email": "Email address",
+      "emailPlaceholder": "Enter your registered email",
+      "submit": "Send reset link",
+      "submitting": "Sending…",
+      "remember": "Remember your password?",
+      "login": "Log in",
+      "sentTitle": "Check your inbox",
+      "sentHint": "The link is valid for 60 minutes. Remember to check your spam folder.",
+      "resend": "Resend the link",
+      "resendIn": "Resend in {seconds}s",
+      "otherEmail": "Use another email",
+      "trustQuick": "Reset in a few steps"
     }
   }
 }
