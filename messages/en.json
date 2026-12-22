@@ -792,5 +792,84 @@
       }
     },
     "backToLogin": "Back to login"
+  },
+  "dashboard": {
+    "nav": {
+      "dashboard": "Dashboard",
+      "events": "My events",
+      "create": "Create event",
+      "orders": "Bookings & orders",
+      "attendees": "Attendees",
+      "payouts": "Payouts & earnings",
+      "reports": "Reports & analytics",
+      "profile": "Organizer profile",
+      "settings": "Settings",
+      "logout": "Log out"
+    },
+    "role": {
+      "organizer": "Organizer",
+      "verified": "Verified account",
+      "pending": "Pending verification",
+      "suspended": "Account suspended"
+    },
+    "help": {
+      "title": "Need help?",
+      "text": "Our team supports you with your events and payouts.",
+      "cta": "Contact support"
+    },
+    "loading": "Loading…",
+    "retry": "Try again",
+    "organizer": {
+      "metaTitle": "Organizer dashboard",
+      "titleA": "Organizer",
+      "titleB": "dashboard",
+      "hello": "Hello {name}, here is what is happening at {org}.",
+      "pendingNote": "Your account is being reviewed by the EvenTIC team. You can prepare your events; they go live once approved.",
+      "stats": {
+        "events": "Events",
+        "tickets": "Tickets sold",
+        "gross": "Total sales",
+        "net": "Net earnings",
+        "netHint": "After {rate}% commission"
+      },
+      "recentEvents": "My events",
+      "viewAllEvents": "All events",
+      "noEvents": "You have no events yet.",
+      "status": {
+        "live": "On sale",
+        "upcoming": "Upcoming",
+        "draft": "Draft",
+        "ended": "Ended",
+        "cancelled": "Cancelled"
+      },
+      "quick": "Quick actions",
+      "actions": {
+        "create": "Create an event",
+        "manage": "Manage my events",
+        "orders": "View bookings",
+        "reports": "View reports"
+      },
+      "sales": "Ticket sales",
+      "period": "Period",
+      "days": "Last {days} days",
+      "salesTotal": "Sales in this period",
+      "vsPrevious": "vs previous period",
+      "noSales": "No sales in this period.",
+      "noSalesHint": "Sales will show up here as soon as you sell your first tickets.",
+      "orders": "Latest bookings",
+      "viewAllOrders": "All bookings",
+      "noOrders": "No bookings yet.",
+      "ticketsCount": "{count, plural, one {# ticket} other {# tickets}}",
+      "channel": {
+        "online": "Online",
+        "pos": "Box office"
+      },
+      "chartLabel": "Daily sales in FCFA",
+      "revenue": "Sales",
+      "ordersLabel": "{count, plural, one {# order} other {# orders}}",
+      "showTable": "Show table",
+      "hideTable": "Hide table",
+      "date": "Date"
+    }
   }
 }

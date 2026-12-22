@@ -792,5 +792,84 @@
       }
     },
     "backToLogin": "Retour à la connexion"
+  },
+  "dashboard": {
+    "nav": {
+      "dashboard": "Tableau de bord",
+      "events": "Mes événements",
+      "create": "Créer un événement",
+      "orders": "Réservations et commandes",
+      "attendees": "Participants",
+      "payouts": "Paiements et revenus",
+      "reports": "Rapports et statistiques",
+      "profile": "Profil organisateur",
+      "settings": "Paramètres",
+      "logout": "Se déconnecter"
+    },
+    "role": {
+      "organizer": "Organisateur",
+      "verified": "Compte vérifié",
+      "pending": "En attente de vérification",
+      "suspended": "Compte suspendu"
+    },
+    "help": {
+      "title": "Besoin d'aide ?",
+      "text": "Notre équipe vous accompagne pour vos événements et vos paiements.",
+      "cta": "Contacter le support"
+    },
+    "loading": "Chargement…",
+    "retry": "Réessayer",
+    "organizer": {
+      "metaTitle": "Tableau de bord organisateur",
+      "titleA": "Tableau de bord",
+      "titleB": "organisateur",
+      "hello": "Bonjour {name}, voici l'activité de {org}.",
+      "pendingNote": "Votre compte est en cours de vérification par l'équipe EvenTIC. Vous pouvez préparer vos événements ; ils seront publiés après validation.",
+      "stats": {
+        "events": "Événements",
+        "tickets": "Billets vendus",
+        "gross": "Ventes totales",
+        "net": "Revenus nets",
+        "netHint": "Après commission de {rate} %"
+      },
+      "recentEvents": "Mes événements",
+      "viewAllEvents": "Tous les événements",
+      "noEvents": "Vous n'avez pas encore d'événement.",
+      "status": {
+        "live": "En vente",
+        "upcoming": "À venir",
+        "draft": "Brouillon",
+        "ended": "Terminé",
+        "cancelled": "Annulé"
+      },
+      "quick": "Actions rapides",
+      "actions": {
+        "create": "Créer un événement",
+        "manage": "Gérer mes événements",
+        "orders": "Voir les réservations",
+        "reports": "Voir les rapports"
+      },
+      "sales": "Ventes de billets",
+      "period": "Période",
+      "days": "{days} derniers jours",
+      "salesTotal": "Ventes sur la période",
+      "vsPrevious": "vs période précédente",
+      "noSales": "Aucune vente sur cette période.",
+      "noSalesHint": "Les ventes apparaîtront ici dès vos premiers billets vendus.",
+      "orders": "Dernières réservations",
+      "viewAllOrders": "Toutes les réservations",
+      "noOrders": "Aucune réservation pour le moment.",
+      "ticketsCount": "{count, plural, one {# billet} other {# billets}}",
+      "channel": {
+        "online": "En ligne",
+        "pos": "Guichet"
+      },
+      "chartLabel": "Ventes par jour en FCFA",
+      "revenue": "Ventes",
+      "ordersLabel": "{count, plural, one {# commande} other {# commandes}}",
+      "showTable": "Voir le tableau",
+      "hideTable": "Masquer le tableau",
+      "date": "Date"
+    }
   }
 }
