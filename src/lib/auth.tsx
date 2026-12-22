@@ -16,6 +16,7 @@ export interface RegisterInput {
   password_confirmation: string;
   account_type: "buyer" | "organizer";
   organization_name?: string;
+  terms: boolean;
 }
 
 interface AuthState {

@@ -703,8 +703,53 @@
       "secure": "Sécurisé et chiffré",
       "quick": "Accès rapide et simple",
       "devices": "Sur tous les appareils",
-      "support": "Support dédié"
+      "support": "Support dédié",
+      "setup": "Inscription rapide"
     },
-    "required": "obligatoire"
+    "required": "obligatoire",
+    "register": {
+      "metaTitle": "Créer un compte",
+      "metaDescription": "Créez votre compte EvenTIC gratuitement : achetez des billets ou organisez vos événements.",
+      "heroA": "Créez votre compte",
+      "heroText": "Rejoignez EvenTIC et commencez à créer, gérer et développer vos événements en quelques minutes.",
+      "title": "Créez votre compte",
+      "text": "Gratuit, en quelques minutes.",
+      "typeLabel": "Je souhaite",
+      "types": {
+        "buyer": {
+          "title": "Acheter des billets",
+          "text": "Compte participant"
+        },
+        "organizer": {
+          "title": "Organiser des événements",
+          "text": "Compte organisateur"
+        }
+      },
+      "firstName": "Prénom",
+      "firstNamePlaceholder": "Votre prénom",
+      "lastName": "Nom",
+      "lastNamePlaceholder": "Votre nom",
+      "organization": "Nom de l'organisation",
+      "organizationPlaceholder": "Ex. : Association culturelle de Niamey",
+      "email": "Adresse e-mail",
+      "emailPlaceholder": "Votre e-mail",
+      "phone": "Téléphone",
+      "phoneOptional": "(facultatif)",
+      "phonePlaceholder": "+227 90 00 00 00",
+      "password": "Mot de passe",
+      "passwordPlaceholder": "8 caractères minimum",
+      "passwordHint": "8 caractères minimum.",
+      "confirm": "Confirmation",
+      "confirmPlaceholder": "Retapez le mot de passe",
+      "mismatch": "Les mots de passe ne correspondent pas.",
+      "terms": "J'accepte les conditions d'utilisation et la politique de confidentialité.",
+      "termsRequired": "Vous devez accepter les conditions pour continuer.",
+      "organizerNote": "Votre compte organisateur sera vérifié par l'équipe EvenTIC.",
+      "submit": "Créer mon compte",
+      "submitting": "Création…",
+      "success": "Compte créé, redirection…",
+      "haveAccount": "Vous avez déjà un compte ?",
+      "login": "Se connecter"
+    }
   }
 }

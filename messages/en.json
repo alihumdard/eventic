@@ -703,8 +703,53 @@
       "secure": "Secure and encrypted",
       "quick": "Quick and easy access",
       "devices": "Works on all devices",
-      "support": "Dedicated support"
+      "support": "Dedicated support",
+      "setup": "Quick setup"
     },
-    "required": "required"
+    "required": "required",
+    "register": {
+      "metaTitle": "Create an account",
+      "metaDescription": "Create your free EvenTIC account: buy tickets or organize your events.",
+      "heroA": "Create your",
+      "heroText": "Join EvenTIC and start creating, managing and growing your events in minutes.",
+      "title": "Create your account",
+      "text": "Free, in just a few minutes.",
+      "typeLabel": "I want to",
+      "types": {
+        "buyer": {
+          "title": "Buy tickets",
+          "text": "Attendee account"
+        },
+        "organizer": {
+          "title": "Organize events",
+          "text": "Organizer account"
+        }
+      },
+      "firstName": "First name",
+      "firstNamePlaceholder": "Your first name",
+      "lastName": "Last name",
+      "lastNamePlaceholder": "Your last name",
+      "organization": "Organization name",
+      "organizationPlaceholder": "e.g. Niamey Cultural Association",
+      "email": "Email address",
+      "emailPlaceholder": "Your email",
+      "phone": "Phone",
+      "phoneOptional": "(optional)",
+      "phonePlaceholder": "+227 90 00 00 00",
+      "password": "Password",
+      "passwordPlaceholder": "At least 8 characters",
+      "passwordHint": "At least 8 characters.",
+      "confirm": "Confirm password",
+      "confirmPlaceholder": "Retype the password",
+      "mismatch": "Passwords do not match.",
+      "terms": "I agree to the Terms of Service and the Privacy Policy.",
+      "termsRequired": "You must accept the terms to continue.",
+      "organizerNote": "Your organizer account will be reviewed by the EvenTIC team.",
+      "submit": "Create my account",
+      "submitting": "Creating…",
+      "success": "Account created, redirecting…",
+      "haveAccount": "Already have an account?",
+      "login": "Log in"
+    }
   }
 }
