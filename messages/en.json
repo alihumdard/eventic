@@ -171,7 +171,30 @@
     },
     "previous": "Previous",
     "next": "Next",
-    "weekend": "This weekend"
+    "weekend": "This weekend",
+    "how": {
+      "title": "How it works",
+      "text": "Launch, sell and manage your event, all in one place, in 4 simple steps.",
+      "steps": {
+        "create": {
+          "title": "Create your event",
+          "text": "Add event details, venue, date, ticket types and settings in minutes."
+        },
+        "sell": {
+          "title": "Sell tickets",
+          "text": "Sell online and/or at the box office (POS), paid with Wave, Airtel Money, NITA or AMANA."
+        },
+        "track": {
+          "title": "Manage & track",
+          "text": "Monitor sales, revenue and registrations in real time."
+        },
+        "checkin": {
+          "title": "Check-in & enjoy",
+          "text": "Validate tickets with QR codes for a fast and secure entry."
+        }
+      },
+      "step": "Step {n}"
+    }
   },
   "footer": {
     "about": "A complete, bilingual (French / English) platform for online ticketing, on-site sales and secure access control.",

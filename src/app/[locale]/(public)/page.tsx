@@ -4,6 +4,7 @@ import {
   ArrowRight,
   BarChart3,
   CalendarDays,
+  CalendarPlus,
   CheckCircle2,
   Globe,
   Layers,
@@ -11,6 +12,8 @@ import {
   Printer,
   QrCode,
   ShieldCheck,
+  Ticket,
+  TrendingUp,
   UserRound,
   UserRoundCheck,
   Users,
@@ -75,6 +78,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     { icon: Printer, key: "pos" },
     { icon: BarChart3, key: "reports" },
     { icon: UserRoundCheck, key: "access" },
+  ] as const;
+
+  const steps = [
+    { icon: CalendarPlus, key: "create" },
+    { icon: Ticket, key: "sell" },
+    { icon: TrendingUp, key: "track" },
+    { icon: QrCode, key: "checkin" },
   ] as const;
 
   const number = new Intl.NumberFormat(locale === "en" ? "en-GB" : "fr-FR");
@@ -184,6 +194,41 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         ) : (
           <p className="mt-8 rounded-card border border-dashed border-ink-200 bg-white p-10 text-center text-ink-500">{t("noEvents")}</p>
         )}
+      </section>
+
+      {/* ---- How it works (screen 09, merged into the home page) ----------- */}
+      <section id="how-it-works" className="scroll-mt-24 border-t border-ink-200 bg-white py-14 lg:py-16">
+        <div className="container-page">
+          <SectionTitle title={t("how.title")} text={t("how.text")} />
+          <ol className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+            {steps.map(({ icon: Icon, key }, i) => (
+              <li
+                key={key}
+                className="group relative flex flex-col rounded-3xl bg-white p-6 shadow-[0_10px_30px_rgb(46_16_101/0.07)] ring-1 ring-ink-100 transition duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_18px_40px_rgb(91_33_182/0.14)] hover:ring-brand-200 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              >
+                <div className="flex items-center gap-3">
+                  <span
+                    className="grid size-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand-600 to-fuchsia-600 font-display text-base font-extrabold text-white shadow-[0_6px_14px_rgb(124_58_237/0.35)]"
+                    aria-label={t("how.step", { n: i + 1 })}
+                  >
+                    {i + 1}
+                  </span>
+                  <h3 className="font-display text-lg font-extrabold leading-tight text-ink-900">{t(`how.steps.${key}.title`)}</h3>
+                </div>
+                <span className="mx-auto my-6 grid size-24 place-items-center rounded-[28px] bg-gradient-to-br from-brand-100 via-brand-50 to-fuchsia-50 text-brand-600 transition-colors duration-300 group-hover:from-brand-600 group-hover:via-brand-600 group-hover:to-fuchsia-600 group-hover:text-white">
+                  <Icon className="size-11" strokeWidth={1.6} aria-hidden />
+                </span>
+                <p className="text-sm leading-relaxed text-ink-600">{t(`how.steps.${key}.text`)}</p>
+                {i < steps.length - 1 && (
+                  <ArrowRight
+                    className="absolute -right-7 top-1/2 hidden size-5 -translate-y-1/2 text-brand-400 lg:block"
+                    aria-hidden
+                  />
+                )}
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
       {/* ---- Why choose + organizers CTA (picture sits on the section's bottom edge) -- */}

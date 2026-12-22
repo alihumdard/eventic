@@ -171,7 +171,30 @@
     },
     "previous": "Précédent",
     "next": "Suivant",
-    "weekend": "Ce week-end"
+    "weekend": "Ce week-end",
+    "how": {
+      "title": "Comment ça marche",
+      "text": "Lancez, vendez et gérez votre événement, tout au même endroit, en 4 étapes simples.",
+      "steps": {
+        "create": {
+          "title": "Créez votre événement",
+          "text": "Ajoutez les détails, le lieu, la date, les catégories de billets et les réglages en quelques minutes."
+        },
+        "sell": {
+          "title": "Vendez vos billets",
+          "text": "Vendez en ligne et/ou au guichet (POS), payé par Wave, Airtel Money, NITA ou AMANA."
+        },
+        "track": {
+          "title": "Suivez en direct",
+          "text": "Suivez les ventes, les recettes et les inscriptions en temps réel."
+        },
+        "checkin": {
+          "title": "Contrôlez l'entrée",
+          "text": "Validez les billets par QR code pour une entrée rapide et sécurisée."
+        }
+      },
+      "step": "Étape {n}"
+    }
   },
   "footer": {
     "about": "Une plateforme bilingue (français / anglais) de billetterie en ligne, de vente au guichet et de contrôle d'accès sécurisé.",
