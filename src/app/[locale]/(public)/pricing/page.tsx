@@ -208,7 +208,7 @@ export default async function PricingPage({ params }: Props) {
       {/* ---- Everything included (header "Solutions" lands here) ------------ */}
       <section id="solutions" className="container-page scroll-mt-24 pb-14 lg:pb-16">
         <div className="grid grid-cols-1 items-center gap-8 rounded-3xl bg-gradient-to-r from-brand-50 via-white to-brand-50/60 p-6 ring-1 ring-brand-100 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-10">
-          <Image src={laptopImage} alt="" sizes="(min-width: 1024px) 45vw, 92vw" className="mx-auto w-full max-w-xl drop-shadow-xl" />
+          <Image src={laptopImage} alt="" sizes="(min-width: 1024px) 45vw, 92vw" className="mx-auto w-full max-w-xl mix-blend-multiply" />
           <div>
             <SectionTitle title={t("includeTitle")} />
             <ul className="mt-6 space-y-3.5 pl-9 sm:pl-14">
