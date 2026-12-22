@@ -3,6 +3,8 @@
 // A social icon with an empty URL is shown but not clickable.
 
 export const site = {
+  /** Platform commission per ticket, in percent (section 4 and 13: free creation, 3% per ticket). Mirrors EVENTIC_COMMISSION_RATE. */
+  commissionRate: 3,
   phone: "+227 90 12 34 56",
   email: "support@eventic.com",
   social: {

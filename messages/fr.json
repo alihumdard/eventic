@@ -421,5 +421,87 @@
     "bannerTitle": "Prêt à lancer votre prochain événement ?",
     "bannerText": "Créez, gérez et vendez vos billets avec EvenTIC dès aujourd'hui.",
     "bannerCta": "Créer votre événement"
+  },
+  "organizers": {
+    "metaTitle": "Organisateurs et tarifs",
+    "metaDescription": "Créez votre événement gratuitement sur EvenTIC. Un seul tarif : 3 % de commission par billet vendu, sans abonnement.",
+    "breadcrumb": "Tarifs",
+    "titleA": "Des tarifs simples et",
+    "titleB": "transparents",
+    "heroText": "Créez et publiez vos événements gratuitement. Vous ne payez qu'une commission de {rate} % sur chaque billet vendu, sans abonnement ni frais cachés.",
+    "ctaStart": "Créer mon événement",
+    "ctaCompare": "Voir le tarif",
+    "strip": {
+      "free": {
+        "title": "Création gratuite",
+        "text": "Commencez tout de suite"
+      },
+      "secure": {
+        "title": "Paiements sécurisés",
+        "text": "Wave, Airtel Money, NITA, AMANA"
+      },
+      "qr": {
+        "title": "Contrôle d'accès QR",
+        "text": "Entrée rapide et sans contact"
+      },
+      "noSub": {
+        "title": "Sans abonnement",
+        "text": "Aucun engagement"
+      }
+    },
+    "planTitle": "Un seul tarif, pour tous",
+    "planText": "Pas de forfait à choisir : vous payez uniquement quand vous vendez.",
+    "popular": "Le tarif EvenTIC",
+    "plans": {
+      "create": {
+        "name": "Création d'événement",
+        "text": "Pour publier et gérer vos événements.",
+        "unit": "par événement",
+        "features": [
+          "Événements illimités",
+          "Page d'événement bilingue (FR / EN)",
+          "Plusieurs catégories de billets",
+          "Tableau de bord organisateur"
+        ],
+        "cta": "Commencer gratuitement"
+      },
+      "commission": {
+        "name": "Commission",
+        "text": "Uniquement sur les billets vendus.",
+        "unit": "par billet vendu",
+        "features": [
+          "Vente en ligne et au guichet (POS)",
+          "Billets avec QR code signé",
+          "Contrôle d'accès à l'entrée",
+          "Rapports de ventes et de présence",
+          "Reversements de vos recettes"
+        ],
+        "cta": "Créer mon événement",
+        "example": "Exemple : billet à {price} → commission de {fee}, vous recevez {net}."
+      },
+      "custom": {
+        "name": "Grands volumes",
+        "text": "Pour les grands événements, salles et organisations.",
+        "value": "Sur mesure",
+        "unit": "taux étudié avec vous",
+        "features": [
+          "Accompagnement à la mise en place",
+          "Plusieurs agents de guichet et de contrôle",
+          "Suivi personnalisé de vos ventes"
+        ],
+        "cta": "Nous contacter"
+      }
+    },
+    "includeTitle": "Tout est inclus",
+    "include": [
+      "Une billetterie sûre et fiable",
+      "Gestion des événements en temps réel",
+      "Pensée pour le mobile, organisateurs et public",
+      "Sécurité et protection des données",
+      "Plateforme bilingue (français / anglais)"
+    ],
+    "bannerTitle": "Prêt à commencer ?",
+    "bannerText": "Créez votre premier événement en quelques minutes avec EvenTIC.",
+    "bannerCta": "Créer votre événement"
   }
 }

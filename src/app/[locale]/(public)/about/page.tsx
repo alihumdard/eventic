@@ -135,7 +135,7 @@ export default async function AboutPage({ params }: Props) {
       <section className="container-page grid grid-cols-1 items-center gap-10 py-14 lg:grid-cols-2 lg:gap-14 lg:py-16">
         <div className="relative mx-auto w-full max-w-xl">
           <div className="absolute inset-x-6 inset-y-8 -z-10 -skew-x-6 rounded-[2rem] bg-gradient-to-br from-brand-200 via-brand-100 to-fuchsia-100" aria-hidden />
-          <Image src={devicesImage} alt="" placeholder="blur" sizes="(min-width: 1024px) 45vw, 92vw" className="w-full drop-shadow-xl" />
+          <Image src={devicesImage} alt="" sizes="(min-width: 1024px) 45vw, 92vw" className="w-full drop-shadow-xl" />
         </div>
         <div className="lg:border-l lg:border-ink-200 lg:pl-12">
           <SectionTitle title={t("missionTitle")} />

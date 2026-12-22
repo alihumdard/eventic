@@ -421,5 +421,87 @@
     "bannerTitle": "Ready to launch your next event?",
     "bannerText": "Create, manage and sell tickets with EvenTIC today.",
     "bannerCta": "Create your event"
+  },
+  "organizers": {
+    "metaTitle": "Organizers and pricing",
+    "metaDescription": "Create your event for free on EvenTIC. One price: a 3% commission per ticket sold, no subscription.",
+    "breadcrumb": "Pricing",
+    "titleA": "Simple and transparent",
+    "titleB": "pricing",
+    "heroText": "Create and publish your events for free. You only pay a {rate}% commission on each ticket sold, with no subscription and no hidden fees.",
+    "ctaStart": "Create my event",
+    "ctaCompare": "See pricing",
+    "strip": {
+      "free": {
+        "title": "Free event creation",
+        "text": "Get started instantly"
+      },
+      "secure": {
+        "title": "Secure payments",
+        "text": "Wave, Airtel Money, NITA, AMANA"
+      },
+      "qr": {
+        "title": "QR access control",
+        "text": "Fast and contactless entry"
+      },
+      "noSub": {
+        "title": "No subscription",
+        "text": "No long-term commitment"
+      }
+    },
+    "planTitle": "One price for everyone",
+    "planText": "No plan to choose: you only pay when you sell.",
+    "popular": "The EvenTIC price",
+    "plans": {
+      "create": {
+        "name": "Event creation",
+        "text": "To publish and manage your events.",
+        "unit": "per event",
+        "features": [
+          "Unlimited events",
+          "Bilingual event page (FR / EN)",
+          "Several ticket categories",
+          "Organizer dashboard"
+        ],
+        "cta": "Get started free"
+      },
+      "commission": {
+        "name": "Commission",
+        "text": "Only on tickets sold.",
+        "unit": "per ticket sold",
+        "features": [
+          "Online and box office (POS) sales",
+          "Tickets with a signed QR code",
+          "Access control at the entrance",
+          "Sales and attendance reports",
+          "Payouts of your revenue"
+        ],
+        "cta": "Create my event",
+        "example": "Example: a {price} ticket → {fee} commission, you receive {net}."
+      },
+      "custom": {
+        "name": "High volume",
+        "text": "For large events, venues and organizations.",
+        "value": "Custom",
+        "unit": "rate agreed with you",
+        "features": [
+          "Help with your setup",
+          "Several box office and gate agents",
+          "Personal follow-up of your sales"
+        ],
+        "cta": "Contact us"
+      }
+    },
+    "includeTitle": "Everything is included",
+    "include": [
+      "Secure and reliable ticketing platform",
+      "Real-time event management",
+      "Mobile-friendly for organizers and attendees",
+      "Data security and privacy protection",
+      "Bilingual support (English / French)"
+    ],
+    "bannerTitle": "Ready to get started?",
+    "bannerText": "Create your first event in minutes and experience the power of EvenTIC.",
+    "bannerCta": "Create your event"
   }
 }
