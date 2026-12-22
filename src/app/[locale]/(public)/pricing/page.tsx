@@ -136,7 +136,7 @@ export default async function PricingPage({ params }: Props) {
       {/* ---- Pricing ----------------------------------------------------- */}
       <section id="pricing" className="container-page scroll-mt-24 py-14 lg:py-16">
         <SectionTitle title={t("planTitle")} text={t("planText")} />
-        <ul className="mt-12 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3">
+        <ul className="mt-12 grid grid-cols-1 items-stretch gap-12 sm:gap-10 lg:grid-cols-3 lg:gap-6">
           {plans.map(({ key, icon: Icon, value, href, featured }) => (
             <li
               key={key}
@@ -167,8 +167,8 @@ export default async function PricingPage({ params }: Props) {
                 </div>
               </div>
 
-              <p className="mt-6 flex flex-wrap items-baseline gap-x-2">
-                <span className={cn("font-display text-4xl font-extrabold tracking-tight", featured ? "text-white" : "text-ink-900")}>{value}</span>
+              <p className="mt-6 flex flex-col gap-1">
+                <span className={cn("font-display text-[32px] font-extrabold leading-none tracking-tight sm:text-4xl", featured ? "text-white" : "text-ink-900")}>{value}</span>
                 <span className={cn("text-sm", featured ? "text-brand-100" : "text-ink-500")}>{t(`plans.${key}.unit`)}</span>
               </p>
               {key === "commission" && (
