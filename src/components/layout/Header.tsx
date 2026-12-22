@@ -513,7 +513,7 @@ export function Header() {
             aria-label="Mobile"
           >
             {/* Links on top, language + contact at the bottom: the screen is filled without an empty block. */}
-            <div className="flex max-h-[500px] flex-1 flex-col gap-1 [&>*]:my-auto">
+            <div className="flex max-h-[400px] flex-1 flex-col gap-1 [&>*]:my-auto">
               {nav.map((item, i) => (
                 <MobileItem
                   key={item.label}
