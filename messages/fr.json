@@ -503,5 +503,78 @@
     "bannerTitle": "Prêt à commencer ?",
     "bannerText": "Créez votre premier événement en quelques minutes avec EvenTIC.",
     "bannerCta": "Créer votre événement"
+  },
+  "organizers": {
+    "metaTitle": "Organisateurs",
+    "metaDescription": "Créez, gérez et développez vos événements avec EvenTIC : billetterie en ligne, guichet, contrôle d'accès QR et rapports en temps réel.",
+    "breadcrumb": "Organisateurs",
+    "titleA": "Pour les",
+    "titleB": "organisateurs",
+    "heroText": "Créez, gérez et développez vos événements avec une billetterie puissante et simple. Vendez vos billets en ligne, au guichet (box office) et contrôlez les entrées en toute sécurité.",
+    "ctaCreate": "Créer votre événement",
+    "ctaHow": "Comment ça marche",
+    "strip": {
+      "sell": {
+        "title": "Vente de billets",
+        "text": "En ligne et sur place"
+      },
+      "access": {
+        "title": "Contrôle d'accès",
+        "text": "Sécurisé par QR"
+      },
+      "reports": {
+        "title": "Temps réel",
+        "text": "Ventes et rapports"
+      },
+      "attendees": {
+        "title": "Participants",
+        "text": "Inscriptions et suivi"
+      },
+      "promote": {
+        "title": "Visibilité",
+        "text": "Votre événement en ligne"
+      }
+    },
+    "whyTitle": "Pourquoi choisir EvenTIC pour vos événements ?",
+    "why": [
+      "Lancez vos événements en quelques minutes, sans compétences techniques.",
+      "Vendez en ligne, au guichet (POS) ou les deux.",
+      "Validez les entrées avec des codes QR, en ligne comme sur place.",
+      "Suivez ventes, recettes et présence en temps réel.",
+      "Touchez un public plus large et faites grandir votre événement."
+    ],
+    "toolsTitle": "Des outils puissants pour les organisateurs",
+    "toolsText": "Tout ce qu'il faut pour préparer, vendre et réussir vos événements.",
+    "tools": {
+      "events": {
+        "title": "Gestion des événements",
+        "text": "Créez, modifiez et gérez vos événements facilement."
+      },
+      "ticketing": {
+        "title": "Billets et tarifs",
+        "text": "Définissez catégories, prix et limites de billets."
+      },
+      "access": {
+        "title": "Contrôle d'accès (QR)",
+        "text": "Entrée rapide et sûre grâce aux codes QR."
+      },
+      "pos": {
+        "title": "Guichet (POS)",
+        "text": "Vendez sur place, synchronisé en temps réel."
+      },
+      "reports": {
+        "title": "Ventes et rapports",
+        "text": "Suivez ventes, recettes et présence en détail."
+      },
+      "attendees": {
+        "title": "Gestion des participants",
+        "text": "Consultez, recherchez et gérez vos participants."
+      }
+    },
+    "testimonialsTitle": "Ce que disent les organisateurs",
+    "testimonialsText": "Des créateurs d'événements, salles et organisations nous font confiance.",
+    "bannerTitle": "Prêt à organiser votre prochain événement ?",
+    "bannerText": "Rejoignez EvenTIC et gardez le contrôle de vos événements.",
+    "bannerCta": "Créer votre événement"
   }
 }

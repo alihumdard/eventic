@@ -503,5 +503,78 @@
     "bannerTitle": "Ready to get started?",
     "bannerText": "Create your first event in minutes and experience the power of EvenTIC.",
     "bannerCta": "Create your event"
+  },
+  "organizers": {
+    "metaTitle": "Organizers",
+    "metaDescription": "Create, manage and grow your events with EvenTIC: online ticketing, box office, QR access control and real-time reports.",
+    "breadcrumb": "Organizers",
+    "titleA": "For event",
+    "titleB": "organizers",
+    "heroText": "Create, manage and grow your events with a powerful and easy-to-use ticketing platform. Sell tickets online, onsite (box office) and control access securely.",
+    "ctaCreate": "Create your event",
+    "ctaHow": "See how it works",
+    "strip": {
+      "sell": {
+        "title": "Sell tickets",
+        "text": "Online & onsite"
+      },
+      "access": {
+        "title": "Secure",
+        "text": "Access control"
+      },
+      "reports": {
+        "title": "Real-time",
+        "text": "Sales & reports"
+      },
+      "attendees": {
+        "title": "Manage attendees",
+        "text": "& registrations"
+      },
+      "promote": {
+        "title": "Promote",
+        "text": "Your event"
+      }
+    },
+    "whyTitle": "Why choose EvenTIC for your events?",
+    "why": [
+      "Launch events in minutes, no technical skills needed.",
+      "Sell tickets online, at the box office (POS) or both.",
+      "Validate entry with QR codes (online & onsite).",
+      "Track sales, revenue and attendance in real time.",
+      "Reach a wider audience and grow your event."
+    ],
+    "toolsTitle": "Powerful tools for organizers",
+    "toolsText": "Everything you need to plan, sell and manage successful events.",
+    "tools": {
+      "events": {
+        "title": "Event management",
+        "text": "Create, edit and manage your events easily."
+      },
+      "ticketing": {
+        "title": "Ticketing & pricing",
+        "text": "Set ticket types, prices and limits."
+      },
+      "access": {
+        "title": "Access control (QR)",
+        "text": "Fast and secure entry validation with QR codes."
+      },
+      "pos": {
+        "title": "Box office (POS)",
+        "text": "Sell tickets onsite and sync in real time."
+      },
+      "reports": {
+        "title": "Sales & reports",
+        "text": "Track sales, revenue and attendance with detailed reports."
+      },
+      "attendees": {
+        "title": "Attendee management",
+        "text": "View, search and manage your event attendees."
+      }
+    },
+    "testimonialsTitle": "What organizers say",
+    "testimonialsText": "Trusted by event creators, venues and organizations.",
+    "bannerTitle": "Ready to organize your next event?",
+    "bannerText": "Join EvenTIC today and take control of your events.",
+    "bannerCta": "Create your event"
   }
 }

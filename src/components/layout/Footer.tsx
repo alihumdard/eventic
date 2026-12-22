@@ -23,10 +23,10 @@ export async function Footer() {
     {
       title: t("solutions"),
       links: [
-        { href: "/pricing#solutions", label: t("eventManagement") },
-        { href: "/pricing#solutions", label: t("boxOffice") },
-        { href: "/pricing#solutions", label: t("accessControl") },
-        { href: "/pricing#solutions", label: t("salesReports") },
+        { href: "/organizers#solutions", label: t("eventManagement") },
+        { href: "/organizers#solutions", label: t("boxOffice") },
+        { href: "/organizers#solutions", label: t("accessControl") },
+        { href: "/organizers#solutions", label: t("salesReports") },
         { href: "/pricing", label: t("pricing") },
       ],
     },
