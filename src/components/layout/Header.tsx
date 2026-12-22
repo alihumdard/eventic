@@ -6,7 +6,6 @@ import {
   CalendarDays,
   ChevronDown,
   House,
-  Layers,
   Mail,
   Menu,
   MessageCircle,
@@ -36,7 +35,7 @@ type NavItem = NavLink & {
 function useNav(): NavItem[] {
   const t = useTranslations("nav");
 
-  // Solutions points to the tools section of the Organizers page (screen 08 is the organizers page).
+  // No separate "Solutions" item: solutions are a section of the Organizers page (section 13), linked from the footer.
   return [
     { href: "/", icon: House, label: t("home") },
     {
@@ -50,11 +49,6 @@ function useNav(): NavItem[] {
       icon: Users,
       label: t("organizers"),
       match: "/organizers",
-    },
-    {
-      href: "/organizers#solutions",
-      icon: Layers,
-      label: t("solutions"),
     },
     { href: "/pricing", icon: Tag, label: t("pricing"), match: "/pricing" },
     {
@@ -338,7 +332,7 @@ export function Header() {
   // "Event Ticketing Platform" fits next to the logo from 1440px in English. The French menu is too long for it.
   const taglineFrom = locale === "en" ? "min-[1440px]:block" : "";
 
-  // Highlight the page that is open. Links like /organizers#solutions count only with their own #section.
+  // Highlight the page that is open. A link with a #section counts only on that section.
   const extras = useUrlExtras();
   const isCurrent: IsCurrent = (href) => {
     const cut = href.search(/[?#]/);
@@ -354,7 +348,7 @@ export function Header() {
     if (item.href === "/") return pathname === "/";
     if (item.href.includes("#")) return sectionActive(item);
     if (!item.match || !pathname.startsWith(item.match)) return false;
-    // /organizers#solutions belongs to "Solutions", not "Organizers".
+    // A page whose #section has its own item highlights that item, not the page.
     return !nav.some(
       (o) => o !== item && o.href.includes("#") && sectionActive(o),
     );
