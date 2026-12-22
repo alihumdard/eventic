@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Loader2, Mail, MailCheck, RotateCw, Send } from "lucide-react";
-import { Link } from "@/i18n/navigation";
 import { api, ApiError } from "@/lib/api";
 import { cn } from "@/lib/cn";
 import { authInput } from "./LoginForm";
@@ -50,15 +49,6 @@ export function ForgotForm({ defaultEmail = "" }: { defaultEmail?: string }) {
     }
   }
 
-  const loginLine = (
-    <p className="border-t border-ink-100 pt-4 text-center text-sm text-ink-600">
-        {t("remember")}{" "}
-        <Link href="/auth/login" className="whitespace-nowrap font-semibold text-brand-700 underline underline-offset-4 hover:text-brand-800">
-          {t("login")}
-        </Link>
-      </p>
-  );
-
   if (sent) {
     return (
       <div className="space-y-5 text-center" role="status">
@@ -96,13 +86,12 @@ export function ForgotForm({ defaultEmail = "" }: { defaultEmail?: string }) {
             {t("otherEmail")}
           </button>
         </div>
-        {loginLine}
       </div>
     );
   }
 
   return (
-    <form onSubmit={send} noValidate className="space-y-5">
+    <form onSubmit={send} noValidate className="space-y-4">
       {formError && (
         <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
           {formError}
@@ -150,7 +139,6 @@ export function ForgotForm({ defaultEmail = "" }: { defaultEmail?: string }) {
         {sending ? t("submitting") : t("submit")}
       </button>
 
-      {loginLine}
     </form>
   );
 }

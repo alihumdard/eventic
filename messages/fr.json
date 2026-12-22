@@ -754,15 +754,7 @@
     "forgot": {
       "metaTitle": "Mot de passe oublié",
       "metaDescription": "Recevez un lien pour réinitialiser le mot de passe de votre compte EvenTIC.",
-      "heroA": "Mot de passe",
-      "heroAccent": "oublié ?",
-      "heroText": "Pas d'inquiétude ! Entrez votre adresse e-mail et nous vous enverrons un lien pour réinitialiser votre mot de passe.",
-      "features": {
-        "secure": "Sécurisé et chiffré",
-        "quick": "Réinitialisation rapide",
-        "safe": "Votre compte reste protégé"
-      },
-      "title": "Réinitialiser le mot de passe",
+      "title": "Mot de passe oublié ?",
       "text": "Entrez l'adresse e-mail de votre compte EvenTIC, nous vous enverrons un lien de réinitialisation.",
       "email": "Adresse e-mail",
       "emailPlaceholder": "Entrez votre e-mail d'inscription",
@@ -774,8 +766,31 @@
       "sentHint": "Le lien est valable 60 minutes. Pensez à regarder dans vos spams.",
       "resend": "Renvoyer le lien",
       "resendIn": "Renvoyer dans {seconds} s",
-      "otherEmail": "Utiliser une autre adresse",
-      "trustQuick": "En quelques étapes"
-    }
+      "otherEmail": "Utiliser une autre adresse"
+    },
+    "reset": {
+      "metaTitle": "Nouveau mot de passe",
+      "metaDescription": "Choisissez un nouveau mot de passe pour votre compte EvenTIC.",
+      "title": "Nouveau mot de passe",
+      "text": "Créez un nouveau mot de passe pour votre compte.",
+      "email": "Adresse e-mail",
+      "password": "Nouveau mot de passe",
+      "passwordPlaceholder": "8 caractères minimum",
+      "confirm": "Confirmer le mot de passe",
+      "confirmPlaceholder": "Retapez le mot de passe",
+      "mismatch": "Les mots de passe ne correspondent pas.",
+      "submit": "Enregistrer le mot de passe",
+      "submitting": "Enregistrement…",
+      "doneTitle": "Mot de passe modifié",
+      "doneText": "Vous avez été déconnecté de tous vos appareils. Connectez-vous avec votre nouveau mot de passe.",
+      "goLogin": "Se connecter",
+      "invalidLink": "Ce lien est incomplet ou a expiré.",
+      "newLink": "Demander un nouveau lien",
+      "rules": {
+        "length": "Au moins 8 caractères",
+        "match": "Les deux mots de passe sont identiques"
+      }
+    },
+    "backToLogin": "Retour à la connexion"
   }
 }

@@ -754,15 +754,7 @@
     "forgot": {
       "metaTitle": "Forgot password",
       "metaDescription": "Get a link to reset the password of your EvenTIC account.",
-      "heroA": "Forgot your",
-      "heroAccent": "password?",
-      "heroText": "No worries! Enter your registered email address and we will send you a link to reset your password.",
-      "features": {
-        "secure": "Secure and encrypted",
-        "quick": "Quick and easy reset",
-        "safe": "Keep your account safe"
-      },
-      "title": "Reset your password",
+      "title": "Forgot your password?",
       "text": "Enter the email address of your EvenTIC account and we will send you a reset link.",
       "email": "Email address",
       "emailPlaceholder": "Enter your registered email",
@@ -774,8 +766,31 @@
       "sentHint": "The link is valid for 60 minutes. Remember to check your spam folder.",
       "resend": "Resend the link",
       "resendIn": "Resend in {seconds}s",
-      "otherEmail": "Use another email",
-      "trustQuick": "Reset in a few steps"
-    }
+      "otherEmail": "Use another email"
+    },
+    "reset": {
+      "metaTitle": "New password",
+      "metaDescription": "Choose a new password for your EvenTIC account.",
+      "title": "New password",
+      "text": "Create a new password for your account.",
+      "email": "Email address",
+      "password": "New password",
+      "passwordPlaceholder": "At least 8 characters",
+      "confirm": "Confirm password",
+      "confirmPlaceholder": "Retype the password",
+      "mismatch": "Passwords do not match.",
+      "submit": "Save password",
+      "submitting": "Saving…",
+      "doneTitle": "Password changed",
+      "doneText": "You have been signed out of all your devices. Log in with your new password.",
+      "goLogin": "Log in",
+      "invalidLink": "This link is incomplete or has expired.",
+      "newLink": "Request a new link",
+      "rules": {
+        "length": "At least 8 characters",
+        "match": "Both passwords match"
+      }
+    },
+    "backToLogin": "Back to login"
   }
 }

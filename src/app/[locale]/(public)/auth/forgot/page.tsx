@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { LockKeyhole, ShieldCheck, Zap } from "lucide-react";
-import { AuthShell } from "@/components/auth/AuthShell";
+import { LockKeyhole } from "lucide-react";
+import { AuthCard } from "@/components/auth/AuthCard";
 import { ForgotForm } from "@/components/auth/ForgotForm";
 
 type Props = {
@@ -23,22 +23,8 @@ export default async function ForgotPage({ params, searchParams }: Props) {
   const t = await getTranslations("auth.forgot");
 
   return (
-    <AuthShell
-      tab={null}
-      icon={LockKeyhole}
-      heroTitle={t("heroA")}
-      heroAccent={t("heroAccent")}
-      heroText={t("heroText")}
-      features={[
-        { icon: LockKeyhole, label: t("features.secure") },
-        { icon: Zap, label: t("features.quick") },
-        { icon: ShieldCheck, label: t("features.safe") },
-      ]}
-      title={t("title")}
-      text={t("text")}
-      quickLabel={t("trustQuick")}
-    >
+    <AuthCard icon={LockKeyhole} title={t("title")} text={t("text")}>
       <ForgotForm defaultEmail={email ?? ""} />
-    </AuthShell>
+    </AuthCard>
   );
 }
