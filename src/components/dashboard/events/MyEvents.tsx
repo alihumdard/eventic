@@ -74,6 +74,10 @@ const FILTERS: { f: Filter; dot: string }[] = [
   { f: "past", dot: "bg-ink-400" },
 ];
 
+/** "sam. 2 janv. 2027" / "Sat 2 Jan 2027", in Niger time. */
+const shortDate = (iso: string, locale: string) =>
+  new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "fr-FR", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "Africa/Niamey" }).format(new Date(iso));
+
 type Shown = "draft" | "published" | "ended" | "cancelled";
 const shownStatus = (r: Row): Shown => (r.status === "published" && r.over ? "ended" : r.status === "ended" ? "ended" : r.status);
 const STATUS_STYLE: Record<Shown, string> = {
@@ -309,7 +313,15 @@ function MyEventsBody() {
           <>
             {/* Desktop table */}
             <div className="hidden overflow-x-auto xl:block">
-            <table className="w-full text-sm">
+            <table className="w-full table-fixed text-sm">
+              <colgroup>
+                <col />
+                <col className="w-[9.5rem] 2xl:w-[15%]" />
+                <col className="w-[9.5rem] 2xl:w-[14%]" />
+                <col className="w-[8.5rem] 2xl:w-[11%]" />
+                <col className="w-[7.5rem]" />
+                <col className="w-[10rem]" />
+              </colgroup>
               <thead className="bg-ink-50/70 text-left text-xs font-semibold uppercase tracking-wide text-ink-500">
                 <tr>
                   <th className="px-5 py-3">{t("cols.event")}</th>
@@ -324,14 +336,14 @@ function MyEventsBody() {
                 {data.data.map((r) => (
                   <tr key={r.id} className={cn("transition-colors hover:bg-brand-50/30", busyId === r.id && "opacity-60")}>
                     <td className="px-5 py-3">
-                      <div className="w-[21rem] 2xl:w-[26rem]">
+                      <div className="min-w-0">
                         <EventCell row={r} />
                       </div>
                     </td>
-                    <td className="whitespace-nowrap px-3 py-3 text-ink-700">
+                    <td className="px-3 py-3 text-ink-700">
                       {r.starts_at ? (
                         <>
-                          <span className="block">{formatEventDate(r.starts_at, locale, false)}</span>
+                          <span className="block">{shortDate(r.starts_at, locale)}</span>
                           <span className="block text-xs text-ink-500">{formatEventTime(r.starts_at, locale)}</span>
                         </>
                       ) : (
@@ -341,7 +353,7 @@ function MyEventsBody() {
                     <td className="px-3 py-3">
                       <Progress sold={r.sold} capacity={r.capacity} nf={nf} />
                     </td>
-                    <td className="whitespace-nowrap px-3 py-3 text-right font-semibold tabular-nums text-ink-900">{formatFcfa(r.revenue, locale)}</td>
+                    <td className="px-3 py-3 text-right font-semibold tabular-nums text-ink-900">{formatFcfa(r.revenue, locale)}</td>
                     <td className="px-3 py-3">
                       <StatusBadge row={r} />
                     </td>
@@ -465,7 +477,7 @@ function EventCell({ row }: { row: Row }) {
         ) : null}
       </span>
       <div className="min-w-0">
-        <Link href={`/organizer/events/${row.id}/edit?step=${row.status === "draft" ? 5 : 1}`} className="line-clamp-2 font-semibold text-ink-900 hover:text-brand-700 xl:line-clamp-1">
+        <Link href={`/organizer/events/${row.id}/edit?step=${row.status === "draft" ? 5 : 1}`} className="line-clamp-2 font-semibold leading-snug text-ink-900 hover:text-brand-700">
           {row.title}
         </Link>
         <p className="mt-0.5 flex min-w-0 items-center gap-x-2.5 text-xs text-ink-500">
@@ -489,7 +501,7 @@ function EventCell({ row }: { row: Row }) {
 function Progress({ sold, capacity, nf }: { sold: number; capacity: number; nf: (n: number) => string }) {
   const pct = capacity > 0 ? Math.min(100, Math.round((sold / capacity) * 100)) : 0;
   return (
-    <div className="min-w-[7.5rem]">
+    <div className="min-w-0">
       <p className="text-sm font-semibold tabular-nums text-ink-900">
         {nf(sold)} <span className="font-normal text-ink-400">/ {nf(capacity)}</span>
       </p>
