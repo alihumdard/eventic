@@ -184,9 +184,9 @@ export function DashboardShell({
           hidden ? "lg:-translate-x-full" : "lg:translate-x-0",
         )}
       >
-        <div className="flex h-16 shrink-0 items-center justify-between border-b border-ink-100 px-5">
+        <div className="flex h-16 shrink-0 items-center gap-2 border-b border-ink-100 pl-5 pr-3">
           {/* Logo; a small "view website" icon shows beside it on hover (always on touch screens). */}
-          <div className="group/logo flex items-center gap-2">
+          <div className="group/logo flex min-w-0 flex-1 items-center justify-between gap-2">
             <Logo />
             <a
               href="/"
@@ -194,7 +194,7 @@ export function DashboardShell({
               rel="noopener"
               title={t("top.viewSite")}
               aria-label={t("top.viewSite")}
-              className="grid size-7 place-items-center rounded-lg bg-brand-50 text-brand-600 outline-none transition duration-200 hover:bg-brand-600 hover:text-white focus-visible:opacity-100 lg:pointer-events-none lg:-translate-x-1 lg:opacity-0 lg:group-hover/logo:pointer-events-auto lg:group-hover/logo:translate-x-0 lg:group-hover/logo:opacity-100"
+              className="grid size-7 place-items-center rounded-lg bg-brand-50 text-brand-600 outline-none transition duration-200 hover:bg-brand-600 hover:text-white focus-visible:opacity-100 lg:pointer-events-none lg:opacity-0 lg:group-hover/logo:pointer-events-auto lg:group-hover/logo:opacity-100"
             >
               <Globe className="size-4" aria-hidden />
             </a>
