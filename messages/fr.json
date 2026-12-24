@@ -1228,6 +1228,78 @@
         "unpublished": "L'événement est repassé en brouillon.",
         "draftSaved": "Brouillon enregistré. Vous pourrez publier plus tard."
       }
+    },
+    "events": {
+      "meta": "Mes événements",
+      "crumb": "Mes événements",
+      "titleA": "Mes",
+      "titleB": "événements",
+      "sub": "Gérez, modifiez et suivez tous vos événements au même endroit.",
+      "stats": {
+        "all": "Événements",
+        "published": "Publiés",
+        "draft": "Brouillons",
+        "cancelled": "Annulés",
+        "revenue": "Revenus encaissés",
+        "revenueHint": "Ventes payées, avant commission"
+      },
+      "tabs": {
+        "all": "Tous",
+        "published": "Publiés",
+        "draft": "Brouillons",
+        "cancelled": "Annulés",
+        "past": "Passés"
+      },
+      "search": "Rechercher un événement…",
+      "create": "Créer un événement",
+      "sort": "Trier par {col}",
+      "cols": {
+        "event": "Événement",
+        "date": "Date",
+        "tickets": "Billets",
+        "revenue": "Revenus",
+        "status": "Statut",
+        "actions": "Actions"
+      },
+      "status": {
+        "draft": "Brouillon",
+        "published": "Publié",
+        "ended": "Terminé",
+        "cancelled": "Annulé"
+      },
+      "visibility": {
+        "unlisted": "Non listé",
+        "private": "Privé"
+      },
+      "actions": {
+        "edit": "Modifier",
+        "view": "Voir la page",
+        "more": "Plus d'actions",
+        "duplicate": "Dupliquer",
+        "publish": "Publier",
+        "unpublish": "Repasser en brouillon",
+        "delete": "Supprimer"
+      },
+      "confirmDelete": "Supprimer « {title} » ? Cette action est définitive.",
+      "confirmUnpublish": "Retirer « {title} » du site ? Les billets déjà vendus restent valables.",
+      "deleted": "Événement supprimé.",
+      "duplicated": "Copie créée en brouillon.",
+      "unpublished": "L'événement est repassé en brouillon.",
+      "showing": "{from}–{to} sur {total} événements",
+      "prev": "Page précédente",
+      "next": "Page suivante",
+      "page": "Page {n}",
+      "empty": "Vous n'avez pas encore d'événement.",
+      "emptyText": "Créez votre premier événement en quelques minutes : la création est gratuite.",
+      "emptyFilter": "Aucun événement ne correspond à votre recherche.",
+      "clear": "Effacer les filtres",
+      "tips": "Conseils",
+      "tipsList": [
+        "Gardez les informations de vos événements à jour.",
+        "Suivez vos ventes et vos revenus régulièrement.",
+        "Dupliquez un événement pour gagner du temps sur une nouvelle édition."
+      ],
+      "noDate": "Date à définir"
     }
   }
 }

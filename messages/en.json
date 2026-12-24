@@ -1228,6 +1228,78 @@
         "unpublished": "The event is back to draft.",
         "draftSaved": "Draft saved. You can publish later."
       }
+    },
+    "events": {
+      "meta": "My events",
+      "crumb": "My events",
+      "titleA": "My",
+      "titleB": "events",
+      "sub": "Manage, edit and track all your events in one place.",
+      "stats": {
+        "all": "Events",
+        "published": "Published",
+        "draft": "Drafts",
+        "cancelled": "Cancelled",
+        "revenue": "Revenue collected",
+        "revenueHint": "Paid sales, before commission"
+      },
+      "tabs": {
+        "all": "All",
+        "published": "Published",
+        "draft": "Drafts",
+        "cancelled": "Cancelled",
+        "past": "Past"
+      },
+      "search": "Search events…",
+      "create": "Create event",
+      "sort": "Sort by {col}",
+      "cols": {
+        "event": "Event",
+        "date": "Date",
+        "tickets": "Tickets",
+        "revenue": "Revenue",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "status": {
+        "draft": "Draft",
+        "published": "Published",
+        "ended": "Ended",
+        "cancelled": "Cancelled"
+      },
+      "visibility": {
+        "unlisted": "Unlisted",
+        "private": "Private"
+      },
+      "actions": {
+        "edit": "Edit",
+        "view": "View page",
+        "more": "More actions",
+        "duplicate": "Duplicate",
+        "publish": "Publish",
+        "unpublish": "Back to draft",
+        "delete": "Delete"
+      },
+      "confirmDelete": "Delete \"{title}\"? This cannot be undone.",
+      "confirmUnpublish": "Take \"{title}\" off the website? Tickets already sold stay valid.",
+      "deleted": "Event deleted.",
+      "duplicated": "Copy created as a draft.",
+      "unpublished": "The event is back to draft.",
+      "showing": "{from}–{to} of {total} events",
+      "prev": "Previous page",
+      "next": "Next page",
+      "page": "Page {n}",
+      "empty": "You don't have any events yet.",
+      "emptyText": "Create your first event in a few minutes: it's free.",
+      "emptyFilter": "No events match your search.",
+      "clear": "Clear filters",
+      "tips": "Tips",
+      "tipsList": [
+        "Keep your event details up to date.",
+        "Track your sales and revenue regularly.",
+        "Duplicate an event to save time on a new edition."
+      ],
+      "noDate": "Date to be set"
     }
   }
 }
