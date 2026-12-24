@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import {
   BadgeCheck,
   BarChart3,
   CalendarDays,
+  ChevronDown,
   Clock3,
   ExternalLink,
   Headphones,
@@ -13,7 +14,10 @@ import {
   Loader2,
   LogOut,
   Menu,
+  PanelLeftClose,
+  PanelLeftOpen,
   PlusSquare,
+  Receipt,
   Search,
   Settings,
   ShieldAlert,
@@ -31,8 +35,13 @@ import type { Role } from "@/lib/types";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { Logo } from "@/components/layout/Logo";
 
-type NavItem = { href: string; label: string; icon: LucideIcon; exact?: boolean };
-type NavGroup = { label?: string; items: NavItem[] };
+type NavLeaf = { href: string; label: string; icon: LucideIcon; exact?: boolean };
+type NavParent = { key: string; label: string; icon: LucideIcon; children: NavLeaf[] };
+type NavEntry = NavLeaf | NavParent;
+type NavGroup = { label?: string; items: NavEntry[] };
+
+const isParent = (e: NavEntry): e is NavParent => "children" in e;
+const COLLAPSE_KEY = "eventic_sidebar_hidden";
 
 export function initials(name: string) {
   return name
@@ -44,9 +53,10 @@ export function initials(name: string) {
 }
 
 /**
- * App layout for the signed-in areas: full-height sidebar (logo, grouped links that scroll, user card
- * pinned at the bottom) and a top bar with section search, language and the user. On phones the
- * sidebar is a drawer. Visitors go to login; other roles go to their own home.
+ * App layout for the signed-in areas: full-height sidebar (logo, grouped links with sub-menus that
+ * scroll, user card pinned at the bottom) and a top bar (menu toggle, section search, language, user
+ * menu). On phones the sidebar is a drawer; on desktop it can be hidden. Visitors go to login; other
+ * roles go to their own home.
  */
 export function DashboardShell({
   role,
@@ -63,6 +73,7 @@ export function DashboardShell({
   const router = useRouter();
   const pathname = usePathname();
   const [drawer, setDrawer] = useState(false);
+  const [hidden, setHidden] = useState(false);
 
   const allowed = !!user && (user.role === role || user.role === "super_admin");
 
@@ -72,6 +83,7 @@ export function DashboardShell({
     else if (!allowed) router.replace(homeForRole(user.role));
   }, [loading, user, allowed, pathname, router]);
 
+  useEffect(() => setHidden(window.localStorage.getItem(COLLAPSE_KEY) === "1"), []);
   // Close the phone drawer after navigating.
   useEffect(() => setDrawer(false), [pathname]);
 
@@ -81,10 +93,24 @@ export function DashboardShell({
       {
         label: t("nav.groups.manage"),
         items: [
-          { href: "/organizer/events", label: t("nav.events"), icon: CalendarDays, exact: true },
-          { href: "/organizer/events/new", label: t("nav.create"), icon: PlusSquare },
-          { href: "/organizer/orders", label: t("nav.orders"), icon: Ticket },
-          { href: "/organizer/attendees", label: t("nav.attendees"), icon: Users },
+          {
+            key: "events",
+            label: t("nav.eventsGroup"),
+            icon: CalendarDays,
+            children: [
+              { href: "/organizer/events", label: t("nav.events"), icon: CalendarDays, exact: true },
+              { href: "/organizer/events/new", label: t("nav.create"), icon: PlusSquare },
+            ],
+          },
+          {
+            key: "sales",
+            label: t("nav.salesGroup"),
+            icon: Receipt,
+            children: [
+              { href: "/organizer/orders", label: t("nav.orders"), icon: Ticket },
+              { href: "/organizer/attendees", label: t("nav.attendees"), icon: Users },
+            ],
+          },
         ],
       },
       {
@@ -117,7 +143,8 @@ export function DashboardShell({
     );
   }
 
-  const isActive = (i: NavItem) => (i.exact ? pathname === i.href : pathname === i.href || pathname.startsWith(i.href + "/"));
+  const isActive = (i: NavLeaf) => (i.exact ? pathname === i.href : pathname === i.href || pathname.startsWith(i.href + "/"));
+  const leaves = groups.flatMap((g) => g.items.flatMap((e) => (isParent(e) ? e.children : [e])));
 
   const status =
     orgStatus === "verified"
@@ -133,16 +160,27 @@ export function DashboardShell({
     router.replace("/auth/login");
   }
 
+  function toggleMenu() {
+    if (window.matchMedia("(min-width: 1024px)").matches) {
+      const next = !hidden;
+      setHidden(next);
+      window.localStorage.setItem(COLLAPSE_KEY, next ? "1" : "0");
+    } else {
+      setDrawer(true);
+    }
+  }
+
   return (
-    <div className="min-h-screen bg-ink-50/70 lg:pl-64">
+    <div className={cn("min-h-screen bg-ink-50/70 transition-[padding] duration-200", !hidden && "lg:pl-64")}>
       {/* Phone drawer backdrop */}
       {drawer && <button type="button" aria-label={t("top.close")} onClick={() => setDrawer(false)} className="fixed inset-0 z-40 bg-ink-950/40 lg:hidden" />}
 
       {/* Sidebar */}
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-ink-100 bg-white transition-transform duration-200 lg:w-64 lg:translate-x-0",
+          "fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-ink-100 bg-white transition-transform duration-200 lg:w-64",
           drawer ? "translate-x-0 shadow-2xl" : "-translate-x-full",
+          hidden ? "lg:-translate-x-full" : "lg:translate-x-0",
         )}
       >
         <div className="flex h-16 shrink-0 items-center justify-between border-b border-ink-100 px-5">
@@ -157,31 +195,20 @@ export function DashboardShell({
           </button>
         </div>
 
-        <nav className="min-h-0 flex-1 overflow-y-auto px-3 py-3 [scrollbar-width:thin]" aria-label={t("nav.dashboard")}>
+        <nav className="min-h-0 flex-1 overflow-y-auto px-3 py-3 [scrollbar-color:var(--color-ink-200)_transparent] [scrollbar-width:thin]" aria-label={t("nav.dashboard")}>
           {groups.map((g, gi) => (
             <div key={gi} className={cn(gi > 0 && "mt-3 border-t border-ink-100 pt-3")}>
               {g.label && <p className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-ink-400">{g.label}</p>}
               <ul className="space-y-0.5">
-                {g.items.map((item) => {
-                  const active = isActive(item);
-                  return (
-                    <li key={item.href}>
-                      <Link
-                        href={item.href}
-                        aria-current={active ? "page" : undefined}
-                        className={cn(
-                          "relative flex h-10 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors",
-                          active
-                            ? "bg-brand-50 font-semibold text-brand-700 ring-1 ring-brand-100 before:absolute before:inset-y-2 before:-left-3 before:w-1 before:rounded-r-full before:bg-brand-600"
-                            : "text-ink-700 hover:bg-ink-50 hover:text-brand-700",
-                        )}
-                      >
-                        <item.icon className={cn("size-[18px] shrink-0", active ? "text-brand-600" : "text-ink-500")} aria-hidden />
-                        <span className="truncate">{item.label}</span>
-                      </Link>
+                {g.items.map((entry) =>
+                  isParent(entry) ? (
+                    <NavSub key={entry.key} entry={entry} isActive={isActive} />
+                  ) : (
+                    <li key={entry.href}>
+                      <NavLink item={entry} active={isActive(entry)} />
                     </li>
-                  );
-                })}
+                  ),
+                )}
               </ul>
             </div>
           ))}
@@ -220,33 +247,20 @@ export function DashboardShell({
       <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-ink-100 bg-white/90 px-4 backdrop-blur sm:px-6 lg:px-8">
         <button
           type="button"
-          onClick={() => setDrawer(true)}
-          aria-label={t("top.menu")}
-          className="grid size-10 shrink-0 place-items-center rounded-lg border border-ink-200 text-ink-700 lg:hidden"
+          onClick={toggleMenu}
+          aria-label={hidden ? t("top.expand") : t("top.collapse")}
+          title={hidden ? t("top.expand") : t("top.collapse")}
+          className="grid size-10 shrink-0 place-items-center rounded-lg border border-ink-200 text-ink-600 transition-colors hover:border-brand-200 hover:text-brand-700 lg:border-transparent"
         >
-          <Menu className="size-5" aria-hidden />
+          <Menu className="size-5 lg:hidden" aria-hidden />
+          {hidden ? <PanelLeftOpen className="hidden size-5 lg:block" aria-hidden /> : <PanelLeftClose className="hidden size-5 lg:block" aria-hidden />}
         </button>
 
-        <SectionSearch items={groups.flatMap((g) => g.items)} />
+        <SectionSearch items={leaves} />
 
         <div className="ml-auto flex items-center gap-2 sm:gap-3">
-          <Link
-            href="/"
-            className="hidden h-10 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-ink-600 transition-colors hover:bg-ink-50 hover:text-brand-700 md:flex"
-          >
-            <ExternalLink className="size-4" aria-hidden />
-            {t("top.viewSite")}
-          </Link>
           <LanguageSwitcher />
-          <span className="hidden items-center gap-2.5 border-l border-ink-100 pl-3 sm:flex">
-            <span className="grid size-9 place-items-center rounded-full bg-gradient-to-br from-brand-500 to-purple-600 text-xs font-bold text-white">
-              {initials(user.name)}
-            </span>
-            <span className="hidden leading-tight xl:block">
-              <span className="block max-w-40 truncate text-sm font-semibold text-ink-900">{user.name}</span>
-              <span className="block text-xs text-ink-500">{t("role.organizer")}</span>
-            </span>
-          </span>
+          <UserMenu name={user.name} role={t("role.organizer")} onSignOut={signOut} />
         </div>
       </header>
 
@@ -255,8 +269,147 @@ export function DashboardShell({
   );
 }
 
+function NavLink({ item, active, sub = false }: { item: NavLeaf; active: boolean; sub?: boolean }) {
+  return (
+    <Link
+      href={item.href}
+      aria-current={active ? "page" : undefined}
+      className={cn(
+        "relative flex items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors",
+        sub ? "h-9" : "h-10",
+        active
+          ? "bg-brand-50 font-semibold text-brand-700 ring-1 ring-brand-100"
+          : "text-ink-700 hover:bg-ink-50 hover:text-brand-700",
+        active && !sub && "before:absolute before:inset-y-2 before:-left-3 before:w-1 before:rounded-r-full before:bg-brand-600",
+      )}
+    >
+      {sub ? (
+        <span className={cn("size-1.5 shrink-0 rounded-full", active ? "bg-brand-600" : "bg-ink-300")} aria-hidden />
+      ) : (
+        <item.icon className={cn("size-[18px] shrink-0", active ? "text-brand-600" : "text-ink-500")} aria-hidden />
+      )}
+      <span className="truncate">{item.label}</span>
+    </Link>
+  );
+}
+
+/** A link with sub-links: opens and closes smoothly; open by default when one of its pages is shown. */
+function NavSub({ entry, isActive }: { entry: NavParent; isActive: (i: NavLeaf) => boolean }) {
+  const childActive = entry.children.some(isActive);
+  const [open, setOpen] = useState(childActive);
+  const id = useId();
+
+  useEffect(() => {
+    if (childActive) setOpen(true);
+  }, [childActive]);
+
+  return (
+    <li>
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        aria-controls={id}
+        className={cn(
+          "relative flex h-10 w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-medium transition-colors hover:bg-ink-50 hover:text-brand-700",
+          childActive ? "text-brand-700" : "text-ink-700",
+          childActive && "before:absolute before:inset-y-2 before:-left-3 before:w-1 before:rounded-r-full before:bg-brand-600",
+        )}
+      >
+        <entry.icon className={cn("size-[18px] shrink-0", childActive ? "text-brand-600" : "text-ink-500")} aria-hidden />
+        <span className="flex-1 truncate">{entry.label}</span>
+        <ChevronDown className={cn("size-4 shrink-0 text-ink-400 transition-transform duration-200", open && "rotate-180")} aria-hidden />
+      </button>
+      <div id={id} className={cn("grid transition-[grid-template-rows,opacity] duration-200", open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
+        <ul className="ml-5 space-y-0.5 overflow-hidden border-l border-ink-100 pl-2" inert={!open}>
+          <li className="h-1" aria-hidden />
+          {entry.children.map((c) => (
+            <li key={c.href}>
+              <NavLink item={c} active={isActive(c)} sub />
+            </li>
+          ))}
+          <li className="h-1" aria-hidden />
+        </ul>
+      </div>
+    </li>
+  );
+}
+
+/** Avatar, name and role; opens a small menu (profile, settings, website, log out). */
+function UserMenu({ name, role, onSignOut }: { name: string; role: string; onSignOut: () => void }) {
+  const t = useTranslations("dashboard");
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const close = (e: MouseEvent) => !ref.current?.contains(e.target as Node) && setOpen(false);
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("mousedown", close);
+    document.addEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("mousedown", close);
+      document.removeEventListener("keydown", esc);
+    };
+  }, []);
+  useEffect(() => setOpen(false), [pathname]);
+
+  const item = "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm text-ink-700 transition-colors hover:bg-brand-50 hover:text-brand-700";
+
+  return (
+    <div ref={ref} className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        aria-haspopup="menu"
+        aria-label={t("top.account")}
+        className="flex items-center gap-2.5 rounded-xl py-1 pl-1 pr-1 transition-colors hover:bg-ink-50 sm:border-l sm:border-ink-100 sm:pl-3 sm:pr-2"
+      >
+        <span className="grid size-9 place-items-center rounded-full bg-gradient-to-br from-brand-500 to-purple-600 text-xs font-bold text-white">
+          {initials(name)}
+        </span>
+        <span className="hidden text-left leading-tight xl:block">
+          <span className="block max-w-40 truncate text-sm font-semibold text-ink-900">{name}</span>
+          <span className="block text-xs text-ink-500">{role}</span>
+        </span>
+        <ChevronDown className={cn("hidden size-4 text-ink-400 transition-transform sm:block", open && "rotate-180")} aria-hidden />
+      </button>
+
+      {open && (
+        <div role="menu" className="absolute right-0 top-full z-40 mt-2 w-60 rounded-xl border border-ink-100 bg-white p-1.5 shadow-lg">
+          <div className="border-b border-ink-100 px-3 pb-2.5 pt-1.5">
+            <p className="truncate text-sm font-semibold text-ink-900">{name}</p>
+            <p className="text-xs text-ink-500">{role}</p>
+          </div>
+          <div className="py-1">
+            <Link role="menuitem" href="/organizer/profile" className={item}>
+              <UserRound className="size-4 text-ink-500" aria-hidden />
+              {t("nav.profile")}
+            </Link>
+            <Link role="menuitem" href="/organizer/settings" className={item}>
+              <Settings className="size-4 text-ink-500" aria-hidden />
+              {t("nav.settings")}
+            </Link>
+            <Link role="menuitem" href="/" className={item}>
+              <ExternalLink className="size-4 text-ink-500" aria-hidden />
+              {t("top.viewSite")}
+            </Link>
+          </div>
+          <div className="border-t border-ink-100 pt-1">
+            <button role="menuitem" type="button" onClick={onSignOut} className={cn(item, "text-red-600 hover:bg-red-50 hover:text-red-700")}>
+              <LogOut className="size-4" aria-hidden />
+              {t("nav.logout")}
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 /** "Go to a section": filters the sidebar links; Enter opens the first match. */
-function SectionSearch({ items }: { items: NavItem[] }) {
+function SectionSearch({ items }: { items: NavLeaf[] }) {
   const t = useTranslations("dashboard.top");
   const router = useRouter();
   const [q, setQ] = useState("");

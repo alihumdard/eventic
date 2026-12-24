@@ -810,7 +810,9 @@
         "finance": "Finance",
         "account": "Account"
       },
-      "support": "Help & support"
+      "support": "Help & support",
+      "eventsGroup": "Events",
+      "salesGroup": "Sales"
     },
     "role": {
       "organizer": "Organizer",
@@ -836,7 +838,11 @@
         "tickets": "Tickets sold",
         "gross": "Total sales",
         "net": "Net earnings",
-        "netHint": "After {rate}% commission"
+        "netHint": "After {rate}% commission",
+        "balance": "Available balance",
+        "eventsHint": "All statuses",
+        "ticketsHint": "Online and at the box office",
+        "grossHint": "Before commission"
       },
       "recentEvents": "My events",
       "viewAllEvents": "All events",
@@ -848,12 +854,14 @@
         "ended": "Ended",
         "cancelled": "Cancelled"
       },
-      "quick": "Quick actions",
+      "quick": "Quick access",
       "actions": {
         "create": "Create an event",
-        "manage": "Manage my events",
-        "orders": "View bookings",
-        "reports": "View reports"
+        "manage": "My events",
+        "orders": "Bookings",
+        "reports": "Reports",
+        "attendees": "Attendees",
+        "payouts": "Payouts"
       },
       "sales": "Ticket sales",
       "period": "Period",
@@ -875,14 +883,26 @@
       "ordersLabel": "{count, plural, one {# order} other {# orders}}",
       "showTable": "Show table",
       "hideTable": "Hide table",
-      "date": "Date"
+      "date": "Date",
+      "crumb": "Organizer area",
+      "pageSub": "Overview of your events and quick access",
+      "helloShort": "Hello {name}",
+      "heroText": "Here is the activity of {org}: events, tickets sold and earnings.",
+      "quickSub": "The sections you open most often.",
+      "perfTitle": "Sales and earnings",
+      "perfSub": "Figures across all your events, in FCFA.",
+      "activityTitle": "Recent activity",
+      "activitySub": "Your latest events, bookings and sales."
     },
     "top": {
       "search": "Go to a section…",
       "noMatch": "No matching section",
       "viewSite": "View website",
       "menu": "Open menu",
-      "close": "Close menu"
+      "close": "Close menu",
+      "collapse": "Hide menu",
+      "expand": "Show menu",
+      "account": "My account"
     }
   }
 }

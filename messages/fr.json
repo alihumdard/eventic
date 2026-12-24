@@ -810,7 +810,9 @@
         "finance": "Finances",
         "account": "Compte"
       },
-      "support": "Aide et support"
+      "support": "Aide et support",
+      "eventsGroup": "Événements",
+      "salesGroup": "Ventes"
     },
     "role": {
       "organizer": "Organisateur",
@@ -836,7 +838,11 @@
         "tickets": "Billets vendus",
         "gross": "Ventes totales",
         "net": "Revenus nets",
-        "netHint": "Après commission de {rate} %"
+        "netHint": "Après commission de {rate} %",
+        "balance": "Solde disponible",
+        "eventsHint": "Tous statuts confondus",
+        "ticketsHint": "En ligne et au guichet",
+        "grossHint": "Avant commission"
       },
       "recentEvents": "Mes événements",
       "viewAllEvents": "Tous les événements",
@@ -848,12 +854,14 @@
         "ended": "Terminé",
         "cancelled": "Annulé"
       },
-      "quick": "Actions rapides",
+      "quick": "Accès rapide",
       "actions": {
         "create": "Créer un événement",
-        "manage": "Gérer mes événements",
-        "orders": "Voir les réservations",
-        "reports": "Voir les rapports"
+        "manage": "Mes événements",
+        "orders": "Réservations",
+        "reports": "Rapports",
+        "attendees": "Participants",
+        "payouts": "Paiements"
       },
       "sales": "Ventes de billets",
       "period": "Période",
@@ -875,14 +883,26 @@
       "ordersLabel": "{count, plural, one {# commande} other {# commandes}}",
       "showTable": "Voir le tableau",
       "hideTable": "Masquer le tableau",
-      "date": "Date"
+      "date": "Date",
+      "crumb": "Espace organisateur",
+      "pageSub": "Vue d'ensemble de vos événements et accès rapide",
+      "helloShort": "Bonjour {name}",
+      "heroText": "Voici l'activité de {org} : événements, billets vendus et revenus.",
+      "quickSub": "Les sections que vous ouvrez le plus souvent.",
+      "perfTitle": "Ventes et revenus",
+      "perfSub": "Les chiffres de tous vos événements, en FCFA.",
+      "activityTitle": "Activité récente",
+      "activitySub": "Vos derniers événements, réservations et ventes."
     },
     "top": {
       "search": "Aller à une section…",
       "noMatch": "Aucune section trouvée",
       "viewSite": "Voir le site",
       "menu": "Ouvrir le menu",
-      "close": "Fermer le menu"
+      "close": "Fermer le menu",
+      "collapse": "Masquer le menu",
+      "expand": "Afficher le menu",
+      "account": "Mon compte"
     }
   }
 }
