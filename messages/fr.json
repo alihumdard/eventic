@@ -1036,7 +1036,67 @@
           "Une catégorie masquée n'est plus vendue, mais ses billets restent valables."
         ]
       },
-      "leaveUnsaved": "Vos modifications ne sont pas enregistrées. Quitter quand même ?"
+      "leaveUnsaved": "Vos modifications ne sont pas enregistrées. Quitter quand même ?",
+      "media": {
+        "media": "Médias de l'événement",
+        "mediaSub": "Affiche, photos et vidéo de présentation.",
+        "poster": "Affiche / bannière",
+        "posterHint": "JPG, PNG ou WebP, 5 Mo max, au moins 600 × 300 px. Conseillé : 1600 × 900 px.",
+        "posterNeeded": "Obligatoire pour publier.",
+        "drop": "Glissez une image ici ou",
+        "browse": "choisissez un fichier",
+        "change": "Changer l'image",
+        "remove": "Supprimer",
+        "uploading": "Envoi…",
+        "gallery": "Galerie photos",
+        "gallerySub": "Photos d'éditions passées, du lieu ou des artistes.",
+        "addPhotos": "Ajouter",
+        "removePhoto": "Retirer la photo {n}",
+        "video": "Vidéo de présentation",
+        "videoSub": "Un lien YouTube ou Vimeo.",
+        "videoPh": "https://www.youtube.com/watch?v=…",
+        "videoErr": "Collez un lien YouTube ou Vimeo valide.",
+        "highlights": "Points forts",
+        "highlightsSub": "Jusqu'à {max} atouts affichés sur la page.",
+        "highlightsMax": "{max} points forts maximum.",
+        "speakers": "Artistes et intervenants",
+        "speakersSub": "Affichés dans l'onglet Programme de la page.",
+        "addSpeaker": "Ajouter un artiste ou intervenant",
+        "speakerName": "Nom",
+        "speakerRole": "Rôle (FR)",
+        "speakerRoleEn": "Rôle (EN)",
+        "speakerRolePh": "Ex. : Chanteur, DJ, Conférencière",
+        "photo": "Photo",
+        "changePhoto": "Changer la photo",
+        "addPhoto": "Ajouter une photo",
+        "removeSpeaker": "Retirer",
+        "faqs": "Questions fréquentes",
+        "faqsSub": "Répondez aux questions que les visiteurs se posent.",
+        "addFaq": "Ajouter une question",
+        "question": "Question (FR)",
+        "answer": "Réponse (FR)",
+        "questionEn": "Question (EN)",
+        "answerEn": "Réponse (EN)",
+        "addEn": "Ajouter la version anglaise",
+        "hideEn": "Masquer la version anglaise",
+        "removeFaq": "Retirer",
+        "none": "Rien pour le moment.",
+        "preview": "Aperçu en direct",
+        "previewSub": "Ce que les visiteurs verront.",
+        "tabs": {
+          "about": "À propos",
+          "lineup": "Programme",
+          "venue": "Lieu",
+          "faq": "FAQ"
+        },
+        "book": "Réserver",
+        "tips": [
+          "Une affiche nette et lumineuse attire plus de clics.",
+          "Ajoutez 3 à 6 photos de qualité.",
+          "Une courte vidéo augmente les ventes."
+        ],
+        "pendingUploads": "Patientez, un envoi est en cours."
+      }
     }
   }
 }

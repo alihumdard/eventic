@@ -57,3 +57,25 @@ export async function api<T>(path: string, { body, locale, revalidate, headers, 
 
   return data as T;
 }
+
+/** Uploads one file as multipart "file" (no JSON body). Same errors as api(). */
+export async function upload<T>(path: string, file: File, { locale }: { locale?: string } = {}): Promise<T> {
+  const token = getToken();
+  const form = new FormData();
+  form.append("file", file);
+  const res = await fetch(`${API_URL}${path}`, {
+    method: "POST",
+    headers: {
+      Accept: "application/json",
+      ...(locale ? { "X-Locale": locale } : {}),
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+    body: form,
+  });
+  const data = await res.json().catch(() => null);
+  if (!res.ok) {
+    const first = data?.errors ? (Object.values(data.errors)[0] as string[] | undefined)?.[0] : undefined;
+    throw new ApiError(res.status, first ?? data?.message ?? res.statusText, data?.errors ?? {});
+  }
+  return data as T;
+}

@@ -1036,7 +1036,67 @@
           "A hidden category is no longer sold, but its tickets stay valid."
         ]
       },
-      "leaveUnsaved": "Your changes are not saved. Leave anyway?"
+      "leaveUnsaved": "Your changes are not saved. Leave anyway?",
+      "media": {
+        "media": "Event media",
+        "mediaSub": "Poster, photos and promo video.",
+        "poster": "Poster / banner",
+        "posterHint": "JPG, PNG or WebP, 5 MB max, at least 600 × 300 px. Recommended: 1600 × 900 px.",
+        "posterNeeded": "Required to publish.",
+        "drop": "Drop an image here or",
+        "browse": "choose a file",
+        "change": "Change image",
+        "remove": "Remove",
+        "uploading": "Uploading…",
+        "gallery": "Photo gallery",
+        "gallerySub": "Photos of past editions, the venue or the artists.",
+        "addPhotos": "Add",
+        "removePhoto": "Remove photo {n}",
+        "video": "Promo video",
+        "videoSub": "A YouTube or Vimeo link.",
+        "videoPh": "https://www.youtube.com/watch?v=…",
+        "videoErr": "Paste a valid YouTube or Vimeo link.",
+        "highlights": "Highlights",
+        "highlightsSub": "Up to {max} strong points shown on the page.",
+        "highlightsMax": "{max} highlights maximum.",
+        "speakers": "Artists and speakers",
+        "speakersSub": "Shown in the Line-up tab of the page.",
+        "addSpeaker": "Add an artist or speaker",
+        "speakerName": "Name",
+        "speakerRole": "Role (FR)",
+        "speakerRoleEn": "Role (EN)",
+        "speakerRolePh": "E.g. Singer, DJ, Speaker",
+        "photo": "Photo",
+        "changePhoto": "Change photo",
+        "addPhoto": "Add a photo",
+        "removeSpeaker": "Remove",
+        "faqs": "Frequently asked questions",
+        "faqsSub": "Answer the questions visitors ask.",
+        "addFaq": "Add a question",
+        "question": "Question (FR)",
+        "answer": "Answer (FR)",
+        "questionEn": "Question (EN)",
+        "answerEn": "Answer (EN)",
+        "addEn": "Add the English version",
+        "hideEn": "Hide the English version",
+        "removeFaq": "Remove",
+        "none": "Nothing yet.",
+        "preview": "Live preview",
+        "previewSub": "What visitors will see.",
+        "tabs": {
+          "about": "About",
+          "lineup": "Line-up",
+          "venue": "Venue",
+          "faq": "FAQ"
+        },
+        "book": "Book",
+        "tips": [
+          "A sharp, bright poster gets more clicks.",
+          "Add 3 to 6 good photos.",
+          "A short video increases sales."
+        ],
+        "pendingUploads": "Please wait, an upload is in progress."
+      }
     }
   }
 }

@@ -42,7 +42,7 @@ export type OrgEvent = {
   video_url: string | null;
   highlights: string[];
   faqs: { question: string; answer: string; question_en?: string | null; answer_en?: string | null }[];
-  speakers: { name: string; role: string | null; role_en: string | null }[];
+  speakers: { name: string; role: string | null; role_en: string | null; photo_path: string | null; photo_url: string | null }[];
   refund_policy: string | null;
   options: Record<string, boolean>;
   checklist: Record<string, boolean>;
