@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { Check, ChevronRight, Construction, Home, Loader2 } from "lucide-react";
+import { Check, ChevronRight, Home, Loader2 } from "lucide-react";
 import { Link, useRouter } from "@/i18n/navigation";
 import { api, ApiError } from "@/lib/api";
 import { cn } from "@/lib/cn";
@@ -11,6 +11,7 @@ import { WIZARD_STEPS, type OrgEvent, type WizardStep } from "@/lib/organizer-ev
 import { DashboardShell } from "../DashboardShell";
 import { StepDetails } from "./StepDetails";
 import { StepMedia } from "./StepMedia";
+import { StepReview } from "./StepReview";
 import { StepSettings } from "./StepSettings";
 import { StepTickets } from "./StepTickets";
 
@@ -134,24 +135,9 @@ function WizardBody({ eventId, step }: { eventId?: number; step: WizardStep }) {
             if (next) goTo(saved.id, 5);
           }}
         />
-      ) : (
-        <div className="flex flex-col items-center rounded-2xl bg-white px-6 py-14 text-center ring-1 ring-ink-100">
-          <span className="grid size-14 place-items-center rounded-2xl bg-brand-50 text-brand-600">
-            <Construction className="size-7" aria-hidden />
-          </span>
-          <h2 className="mt-4 font-display text-xl font-extrabold text-ink-900">{t("soonTitle")}</h2>
-          <p className="mt-1 max-w-md text-sm text-ink-500">{t("soonText")}</p>
-          {event && (
-            <button
-              type="button"
-              onClick={() => goTo(event.id, 1)}
-              className="mt-5 inline-flex h-11 items-center rounded-xl border border-brand-600 px-5 text-sm font-semibold text-brand-700 hover:bg-brand-50"
-            >
-              {t("prev", { step: t("steps.1") })}
-            </button>
-          )}
-        </div>
-      )}
+      ) : event ? (
+        <StepReview event={event} onChanged={setEvent} onGoTo={(s) => goTo(event.id, s)} />
+      ) : null}
     </div>
   );
 }
