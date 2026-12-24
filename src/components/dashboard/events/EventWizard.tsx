@@ -10,6 +10,7 @@ import { cn } from "@/lib/cn";
 import { WIZARD_STEPS, type OrgEvent, type WizardStep } from "@/lib/organizer-events";
 import { DashboardShell } from "../DashboardShell";
 import { StepDetails } from "./StepDetails";
+import { StepTickets } from "./StepTickets";
 
 /**
  * Create-event wizard (screens 22–26). Step 1 creates the draft; afterwards every step edits it at
@@ -101,6 +102,15 @@ function WizardBody({ eventId, step }: { eventId?: number; step: WizardStep }) {
             setEvent(saved);
             if (next) goTo(saved.id, 2);
             else if (!eventId) router.replace(`/organizer/events/${saved.id}/edit?step=1`);
+          }}
+        />
+      ) : step === 2 && event ? (
+        <StepTickets
+          event={event}
+          onBack={() => goTo(event.id, 1)}
+          onSaved={(saved, next) => {
+            setEvent(saved);
+            if (next) goTo(saved.id, 3);
           }}
         />
       ) : (

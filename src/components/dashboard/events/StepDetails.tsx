@@ -106,6 +106,7 @@ export function StepDetails({ event, onSaved }: { event: OrgEvent | null; onSave
 
   const set = <K extends keyof Form>(key: K, value: Form[K]) => {
     setForm((f) => ({ ...f, [key]: value }));
+    if (notice) setNotice(null);
     if (errors[key]) setErrors((e) => ({ ...e, [key]: undefined }));
   };
 

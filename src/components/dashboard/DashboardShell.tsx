@@ -36,7 +36,7 @@ import type { Role } from "@/lib/types";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { Logo } from "@/components/layout/Logo";
 
-type NavLeaf = { href: string; label: string; icon: LucideIcon; exact?: boolean };
+type NavLeaf = { href: string; label: string; icon: LucideIcon; exact?: boolean; match?: (path: string) => boolean };
 type NavParent = { key: string; label: string; icon: LucideIcon; children: NavLeaf[] };
 type NavEntry = NavLeaf | NavParent;
 type NavGroup = { label?: string; items: NavEntry[] };
@@ -99,7 +99,7 @@ export function DashboardShell({
             label: t("nav.eventsGroup"),
             icon: CalendarDays,
             children: [
-              { href: "/organizer/events", label: t("nav.events"), icon: CalendarDays, exact: true },
+              { href: "/organizer/events", label: t("nav.events"), icon: CalendarDays, match: (p) => p === "/organizer/events" || /^\/organizer\/events\/\d+/.test(p) },
               { href: "/organizer/events/new", label: t("nav.create"), icon: PlusSquare },
             ],
           },
@@ -144,7 +144,8 @@ export function DashboardShell({
     );
   }
 
-  const isActive = (i: NavLeaf) => (i.exact ? pathname === i.href : pathname === i.href || pathname.startsWith(i.href + "/"));
+  const isActive = (i: NavLeaf) =>
+    i.match ? i.match(pathname) : i.exact ? pathname === i.href : pathname === i.href || pathname.startsWith(i.href + "/");
   const leaves = groups.flatMap((g) => g.items.flatMap((e) => (isParent(e) ? e.children : [e])));
 
   const status =

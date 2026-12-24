@@ -47,6 +47,7 @@ export type OrgEvent = {
   options: Record<string, boolean>;
   checklist: Record<string, boolean>;
   organizer_verified: boolean;
+  commission_rate: number;
 };
 
 export const WIZARD_STEPS = [1, 2, 3, 4, 5] as const;
