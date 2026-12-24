@@ -798,7 +798,7 @@
       "dashboard": "Tableau de bord",
       "events": "Mes événements",
       "create": "Créer un événement",
-      "orders": "Réservations et commandes",
+      "orders": "Réservations",
       "attendees": "Participants",
       "payouts": "Paiements et revenus",
       "reports": "Rapports et statistiques",
@@ -809,12 +809,6 @@
         "manage": "Gestion",
         "finance": "Finances",
         "account": "Compte"
-      },
-      "short": {
-        "orders": "Réservations",
-        "payouts": "Paiements",
-        "reports": "Rapports",
-        "profile": "Profil"
       },
       "support": "Aide et support"
     },
@@ -882,6 +876,13 @@
       "showTable": "Voir le tableau",
       "hideTable": "Masquer le tableau",
       "date": "Date"
+    },
+    "top": {
+      "search": "Aller à une section…",
+      "noMatch": "Aucune section trouvée",
+      "viewSite": "Voir le site",
+      "menu": "Ouvrir le menu",
+      "close": "Fermer le menu"
     }
   }
 }

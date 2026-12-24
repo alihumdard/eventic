@@ -810,17 +810,11 @@
         "finance": "Finance",
         "account": "Account"
       },
-      "short": {
-        "orders": "Bookings",
-        "payouts": "Payouts",
-        "reports": "Reports",
-        "profile": "Profile"
-      },
       "support": "Help & support"
     },
     "role": {
       "organizer": "Organizer",
-      "verified": "Verified account",
+      "verified": "Verified",
       "pending": "Pending verification",
       "suspended": "Account suspended"
     },
@@ -882,6 +876,13 @@
       "showTable": "Show table",
       "hideTable": "Hide table",
       "date": "Date"
+    },
+    "top": {
+      "search": "Go to a section…",
+      "noMatch": "No matching section",
+      "viewSite": "View website",
+      "menu": "Open menu",
+      "close": "Close menu"
     }
   }
 }
