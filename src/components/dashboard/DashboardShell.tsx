@@ -9,6 +9,7 @@ import {
   ChevronDown,
   Clock3,
   ExternalLink,
+  Globe,
   Headphones,
   LayoutDashboard,
   Loader2,
@@ -184,7 +185,20 @@ export function DashboardShell({
         )}
       >
         <div className="flex h-16 shrink-0 items-center justify-between border-b border-ink-100 px-5">
-          <Logo />
+          {/* Logo; a small "view website" icon shows beside it on hover (always on touch screens). */}
+          <div className="group/logo flex items-center gap-2">
+            <Logo />
+            <a
+              href="/"
+              target="_blank"
+              rel="noopener"
+              title={t("top.viewSite")}
+              aria-label={t("top.viewSite")}
+              className="grid size-7 place-items-center rounded-lg bg-brand-50 text-brand-600 outline-none transition duration-200 hover:bg-brand-600 hover:text-white focus-visible:opacity-100 lg:pointer-events-none lg:-translate-x-1 lg:opacity-0 lg:group-hover/logo:pointer-events-auto lg:group-hover/logo:translate-x-0 lg:group-hover/logo:opacity-100"
+            >
+              <Globe className="size-4" aria-hidden />
+            </a>
+          </div>
           <button
             type="button"
             onClick={() => setDrawer(false)}
@@ -269,24 +283,28 @@ export function DashboardShell({
   );
 }
 
+// Sidebar items: no focus outline on click (keyboard focus shows the same tint as hover);
+// the open or current item keeps a tinted pill with a bar on its left edge, as in the reference.
+const NAV_ITEM =
+  "group relative flex items-center gap-3 overflow-hidden rounded-xl px-3 text-sm font-medium outline-none transition-colors hover:bg-brand-50/70 hover:text-brand-700 focus-visible:bg-brand-50 focus-visible:text-brand-700";
+const NAV_ON =
+  "bg-brand-50 font-semibold text-brand-700 before:absolute before:inset-y-0 before:left-0 before:w-[3px] before:bg-brand-600";
+
 function NavLink({ item, active, sub = false }: { item: NavLeaf; active: boolean; sub?: boolean }) {
   return (
     <Link
       href={item.href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "relative flex items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors",
-        sub ? "h-9" : "h-10",
-        active
-          ? "bg-brand-50 font-semibold text-brand-700 ring-1 ring-brand-100"
-          : "text-ink-700 hover:bg-ink-50 hover:text-brand-700",
-        active && !sub && "before:absolute before:inset-y-2 before:-left-3 before:w-1 before:rounded-r-full before:bg-brand-600",
+        NAV_ITEM,
+        sub ? "h-9 pl-3" : "h-10",
+        active ? (sub ? "bg-brand-50 font-semibold text-brand-700" : NAV_ON) : "text-ink-700",
       )}
     >
       {sub ? (
-        <span className={cn("size-1.5 shrink-0 rounded-full", active ? "bg-brand-600" : "bg-ink-300")} aria-hidden />
+        <span className={cn("size-1.5 shrink-0 rounded-full transition-colors", active ? "bg-fuchsia-500" : "bg-ink-300 group-hover:bg-brand-400")} aria-hidden />
       ) : (
-        <item.icon className={cn("size-[18px] shrink-0", active ? "text-brand-600" : "text-ink-500")} aria-hidden />
+        <item.icon className={cn("size-[18px] shrink-0 transition-colors", active ? "text-brand-600" : "text-ink-500 group-hover:text-brand-600")} aria-hidden />
       )}
       <span className="truncate">{item.label}</span>
     </Link>
@@ -310,18 +328,17 @@ function NavSub({ entry, isActive }: { entry: NavParent; isActive: (i: NavLeaf) 
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-controls={id}
-        className={cn(
-          "relative flex h-10 w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-medium transition-colors hover:bg-ink-50 hover:text-brand-700",
-          childActive ? "text-brand-700" : "text-ink-700",
-          childActive && "before:absolute before:inset-y-2 before:-left-3 before:w-1 before:rounded-r-full before:bg-brand-600",
-        )}
+        className={cn(NAV_ITEM, "h-10 w-full text-left", open || childActive ? NAV_ON : "text-ink-700")}
       >
-        <entry.icon className={cn("size-[18px] shrink-0", childActive ? "text-brand-600" : "text-ink-500")} aria-hidden />
+        <entry.icon
+          className={cn("size-[18px] shrink-0 transition-colors", open || childActive ? "text-brand-600" : "text-ink-500 group-hover:text-brand-600")}
+          aria-hidden
+        />
         <span className="flex-1 truncate">{entry.label}</span>
-        <ChevronDown className={cn("size-4 shrink-0 text-ink-400 transition-transform duration-200", open && "rotate-180")} aria-hidden />
+        <ChevronDown className={cn("size-4 shrink-0 transition-transform duration-200", open ? "rotate-180 text-brand-600" : "text-ink-400")} aria-hidden />
       </button>
       <div id={id} className={cn("grid transition-[grid-template-rows,opacity] duration-200", open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
-        <ul className="ml-5 space-y-0.5 overflow-hidden border-l border-ink-100 pl-2" inert={!open}>
+        <ul className="ml-5 space-y-0.5 overflow-hidden border-l border-brand-100 pl-2" inert={!open}>
           <li className="h-1" aria-hidden />
           {entry.children.map((c) => (
             <li key={c.href}>
