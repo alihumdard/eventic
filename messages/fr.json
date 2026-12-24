@@ -804,7 +804,19 @@
       "reports": "Rapports et statistiques",
       "profile": "Profil organisateur",
       "settings": "Paramètres",
-      "logout": "Se déconnecter"
+      "logout": "Se déconnecter",
+      "groups": {
+        "manage": "Gestion",
+        "finance": "Finances",
+        "account": "Compte"
+      },
+      "short": {
+        "orders": "Réservations",
+        "payouts": "Paiements",
+        "reports": "Rapports",
+        "profile": "Profil"
+      },
+      "support": "Aide et support"
     },
     "role": {
       "organizer": "Organisateur",

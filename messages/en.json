@@ -804,7 +804,19 @@
       "reports": "Reports & analytics",
       "profile": "Organizer profile",
       "settings": "Settings",
-      "logout": "Log out"
+      "logout": "Log out",
+      "groups": {
+        "manage": "Manage",
+        "finance": "Finance",
+        "account": "Account"
+      },
+      "short": {
+        "orders": "Bookings",
+        "payouts": "Payouts",
+        "reports": "Reports",
+        "profile": "Profile"
+      },
+      "support": "Help & support"
     },
     "role": {
       "organizer": "Organizer",
