@@ -67,7 +67,8 @@
     "notFoundTitle": "Page introuvable",
     "notFoundText": "La page que vous cherchez n'existe pas ou a été déplacée.",
     "backHome": "Retour à l'accueil",
-    "forbidden": "Vous n'avez pas accès à cette page."
+    "forbidden": "Vous n'avez pas accès à cette page.",
+    "browseEvents": "Voir les événements"
   },
   "header": {
     "tagline": "Lancez votre prochain événement avec EvenTIC — billetterie en ligne, guichet et contrôle d'accès sécurisé",
