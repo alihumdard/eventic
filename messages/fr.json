@@ -1096,6 +1096,73 @@
           "Une courte vidéo augmente les ventes."
         ],
         "pendingUploads": "Patientez, un envoi est en cours."
+      },
+      "settings": {
+        "booking": "Réservation",
+        "bookingSub": "Ce que l'acheteur peut faire en une commande.",
+        "maxPerOrder": "Billets maximum par commande",
+        "maxPerOrderHint": "Entre 1 et 50.",
+        "errMax": "Entrez un nombre entre 1 et 50.",
+        "showRemaining": "Afficher les places restantes",
+        "showRemainingHint": "Ex. : « Plus que 12 places » sur la page.",
+        "visibility": "Visibilité",
+        "visibilitySub": "Qui peut trouver l'événement une fois publié.",
+        "public": "Public",
+        "publicHint": "Listé sur EvenTIC et dans les recherches.",
+        "unlisted": "Non listé",
+        "unlistedHint": "Accessible uniquement avec le lien direct.",
+        "private": "Privé",
+        "privateHint": "Masqué du site. Vente au guichet uniquement.",
+        "sales": "Période de vente",
+        "salesSub": "Heure du Niger (UTC+1).",
+        "salesStart": "Ouverture des ventes",
+        "salesStartHint": "Vide : les ventes ouvrent dès la publication.",
+        "salesEnd": "Clôture des ventes",
+        "salesEndHint": "Vide : les ventes ferment au début de l'événement.",
+        "date": "Date",
+        "time": "Heure",
+        "errSalesEnd": "La clôture doit être après l'ouverture.",
+        "errSalesStart": "Les ventes doivent ouvrir avant l'événement.",
+        "errSalesPast": "La clôture doit être dans le futur.",
+        "access": "Accès et contrôle",
+        "accessSub": "Inclus pour chaque billet vendu.",
+        "included": "Inclus",
+        "accessList": [
+          "Billet avec QR code unique",
+          "Contrôle à l'entrée (scan du QR code)",
+          "Billet PDF téléchargeable",
+          "E-mail de confirmation de réservation"
+        ],
+        "policies": "Politiques",
+        "policiesSub": "Affichées aux acheteurs avant le paiement.",
+        "refunds": "Accepter les remboursements",
+        "refundsHint": "Vous traitez les demandes selon votre politique.",
+        "transfers": "Autoriser le transfert de billet",
+        "transfersHint": "L'acheteur peut donner son billet à une autre personne.",
+        "refundPolicy": "Politique de remboursement",
+        "refundPolicyPh": "Ex. : Remboursement possible jusqu'à 7 jours avant l'événement. Frais de service non remboursables.",
+        "notifications": "Notifications",
+        "notificationsSub": "Messages envoyés aux participants.",
+        "reminders": "Rappel la veille de l'événement",
+        "remindersHint": "Par e-mail, avec le billet et l'adresse du lieu.",
+        "summary": "Résumé de l'événement",
+        "ticketTypes": "{count, plural, =0 {Aucun type de billet} one {# type de billet} other {# types de billets}}",
+        "capacity": "Capacité : {count}",
+        "tips": [
+          "La vente non listée convient aux événements sur invitation.",
+          "Une politique de remboursement claire rassure les acheteurs.",
+          "Le rappel la veille réduit les absents."
+        ]
+      },
+      "checklist": {
+        "title": "Prêt à publier ?",
+        "sub": "Ces points sont vérifiés à la publication.",
+        "details": "Informations complètes",
+        "future": "Date dans le futur",
+        "tickets": "Au moins un billet en vente",
+        "poster": "Affiche ajoutée",
+        "sales_window": "Période de vente valide",
+        "fix": "Corriger"
       }
     }
   }

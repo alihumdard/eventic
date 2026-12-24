@@ -1096,6 +1096,73 @@
           "A short video increases sales."
         ],
         "pendingUploads": "Please wait, an upload is in progress."
+      },
+      "settings": {
+        "booking": "Booking",
+        "bookingSub": "What a buyer can do in one order.",
+        "maxPerOrder": "Maximum tickets per order",
+        "maxPerOrderHint": "Between 1 and 50.",
+        "errMax": "Enter a number between 1 and 50.",
+        "showRemaining": "Show remaining seats",
+        "showRemainingHint": "E.g. \"Only 12 seats left\" on the page.",
+        "visibility": "Visibility",
+        "visibilitySub": "Who can find the event once it is published.",
+        "public": "Public",
+        "publicHint": "Listed on EvenTIC and in search.",
+        "unlisted": "Unlisted",
+        "unlistedHint": "Only reachable with the direct link.",
+        "private": "Private",
+        "privateHint": "Hidden from the website. Box office sales only.",
+        "sales": "Sales period",
+        "salesSub": "Niger time (UTC+1).",
+        "salesStart": "Sales open",
+        "salesStartHint": "Empty: sales open as soon as the event is published.",
+        "salesEnd": "Sales close",
+        "salesEndHint": "Empty: sales close when the event starts.",
+        "date": "Date",
+        "time": "Time",
+        "errSalesEnd": "Sales must close after they open.",
+        "errSalesStart": "Sales must open before the event.",
+        "errSalesPast": "The closing date must be in the future.",
+        "access": "Access and check-in",
+        "accessSub": "Included with every ticket sold.",
+        "included": "Included",
+        "accessList": [
+          "Ticket with a unique QR code",
+          "Check-in at the gate (QR scan)",
+          "Downloadable PDF ticket",
+          "Booking confirmation email"
+        ],
+        "policies": "Policies",
+        "policiesSub": "Shown to buyers before they pay.",
+        "refunds": "Accept refunds",
+        "refundsHint": "You handle requests according to your policy.",
+        "transfers": "Allow ticket transfer",
+        "transfersHint": "The buyer can give their ticket to someone else.",
+        "refundPolicy": "Refund policy",
+        "refundPolicyPh": "E.g. Refunds possible up to 7 days before the event. Service fees are not refunded.",
+        "notifications": "Notifications",
+        "notificationsSub": "Messages sent to attendees.",
+        "reminders": "Reminder the day before",
+        "remindersHint": "By email, with the ticket and the venue address.",
+        "summary": "Event summary",
+        "ticketTypes": "{count, plural, =0 {No ticket types} one {# ticket type} other {# ticket types}}",
+        "capacity": "Capacity: {count}",
+        "tips": [
+          "Unlisted works well for invitation-only events.",
+          "A clear refund policy reassures buyers.",
+          "The day-before reminder reduces no-shows."
+        ]
+      },
+      "checklist": {
+        "title": "Ready to publish?",
+        "sub": "These points are checked when you publish.",
+        "details": "Details complete",
+        "future": "Date in the future",
+        "tickets": "At least one ticket on sale",
+        "poster": "Poster added",
+        "sales_window": "Valid sales period",
+        "fix": "Fix"
       }
     }
   }

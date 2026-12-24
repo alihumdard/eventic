@@ -11,6 +11,7 @@ import { WIZARD_STEPS, type OrgEvent, type WizardStep } from "@/lib/organizer-ev
 import { DashboardShell } from "../DashboardShell";
 import { StepDetails } from "./StepDetails";
 import { StepMedia } from "./StepMedia";
+import { StepSettings } from "./StepSettings";
 import { StepTickets } from "./StepTickets";
 
 /**
@@ -121,6 +122,16 @@ function WizardBody({ eventId, step }: { eventId?: number; step: WizardStep }) {
           onSaved={(saved, next) => {
             setEvent(saved);
             if (next) goTo(saved.id, 4);
+          }}
+        />
+      ) : step === 4 && event ? (
+        <StepSettings
+          event={event}
+          onBack={() => goTo(event.id, 3)}
+          onGoTo={(s) => goTo(event.id, s)}
+          onSaved={(saved, next) => {
+            setEvent(saved);
+            if (next) goTo(saved.id, 5);
           }}
         />
       ) : (
