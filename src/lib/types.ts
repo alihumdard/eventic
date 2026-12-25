@@ -44,6 +44,8 @@ export interface EventSummary {
   ticket_categories?: TicketCategory[];
   /** Optional page sections filled in by the organizer (empty ones are hidden). */
   details?: EventDetails;
+  /** Set when the API was unreachable and the design snapshot is shown (no booking possible). */
+  demo?: boolean;
 }
 
 export interface EventDetails {

@@ -23,6 +23,8 @@ export async function getEvent(locale: string, slug: string): Promise<EventSumma
     return res.data;
   } catch (e) {
     if (e instanceof ApiError && e.status === 404) return null;
-    return usesDemoData ? demoEvent(locale, slug) : null;
+    if (!usesDemoData) return null;
+    const demo = demoEvent(locale, slug);
+    return demo ? { ...demo, demo: true } : null;
   }
 }

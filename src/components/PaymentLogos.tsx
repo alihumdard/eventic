@@ -7,7 +7,7 @@ import amana from "../../public/images/payments/amana.png";
 
 // The four mobile money providers of section 9.
 // TODO(client): replace with the official logo files from each provider (the NITA file reads "NTA").
-const PROVIDERS: { key: string; label: string; logo: StaticImageData }[] = [
+export const PAYMENT_PROVIDERS: { key: string; label: string; logo: StaticImageData }[] = [
   { key: "wave", label: "Wave", logo: wave },
   { key: "airtel", label: "Airtel Money", logo: airtel },
   { key: "nita", label: "NITA", logo: nita },
@@ -17,7 +17,7 @@ const PROVIDERS: { key: string; label: string; logo: StaticImageData }[] = [
 export function PaymentLogos({ size = "md", className }: { size?: "sm" | "md"; className?: string }) {
   return (
     <ul className={cn("grid gap-3", size === "md" ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-4 gap-2", className)}>
-      {PROVIDERS.map((p) => (
+      {PAYMENT_PROVIDERS.map((p) => (
         <li
           key={p.key}
           className={cn(
