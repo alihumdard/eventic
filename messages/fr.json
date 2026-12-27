@@ -1420,5 +1420,74 @@
     "resend": "Renvoyer par e-mail",
     "resendLimit": "Trop de demandes. Réessayez dans quelques minutes.",
     "resendError": "L’envoi a échoué. Réessayez plus tard."
+  },
+  "account": {
+    "nav": {
+      "bookings": "Mes réservations",
+      "logout": "Déconnexion"
+    },
+    "helpTitle": "Besoin d’aide ?",
+    "helpText": "Notre équipe vous répond par e-mail.",
+    "helpCta": "Contacter le support",
+    "loading": "Chargement…",
+    "bookings": {
+      "meta": "Mes réservations",
+      "title": "Mes réservations et billets",
+      "sub": "Retrouvez vos réservations, téléchargez vos billets et ajoutez vos événements à votre agenda.",
+      "tabs": {
+        "upcoming": "À venir",
+        "past": "Passés",
+        "cancelled": "Annulés"
+      },
+      "status": {
+        "upcoming": "À venir",
+        "past": "Passé",
+        "cancelled": "Annulé",
+        "refunded": "Remboursé"
+      },
+      "reference": "Référence",
+      "copy": "Copier la référence",
+      "copied": "Copiée",
+      "tickets": "Billets",
+      "total": "Total payé",
+      "free": "Gratuit",
+      "download": "Télécharger (PDF)",
+      "view": "Voir les billets",
+      "resend": "Renvoyer par e-mail",
+      "resent": "Billets renvoyés.",
+      "resendLimit": "Trop de demandes. Réessayez plus tard.",
+      "resendError": "L’envoi a échoué.",
+      "qrAlt": "QR code du premier billet de la commande {ref}",
+      "cancelledNote": "Cet événement a été annulé. Les billets ne sont plus valables.",
+      "empty": {
+        "upcoming": "Aucune réservation à venir.",
+        "past": "Aucun événement passé pour le moment.",
+        "cancelled": "Aucune réservation annulée."
+      },
+      "emptyCta": "Découvrir les événements",
+      "error": "Impossible de charger vos réservations.",
+      "retry": "Réessayer",
+      "prev": "Précédent",
+      "next": "Suivant",
+      "page": "Page {page} sur {last}",
+      "perks": [
+        {
+          "t": "Téléchargement à tout moment",
+          "d": "Vos billets PDF restent disponibles ici."
+        },
+        {
+          "t": "Toujours informé",
+          "d": "Les changements d’un événement vous sont envoyés par e-mail."
+        },
+        {
+          "t": "Ajout au calendrier",
+          "d": "Depuis la page des billets."
+        },
+        {
+          "t": "Entrée sécurisée",
+          "d": "Chaque billet a un QR code unique et signé."
+        }
+      ]
+    }
   }
 }

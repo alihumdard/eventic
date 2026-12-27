@@ -1420,5 +1420,74 @@
     "resend": "Resend by email",
     "resendLimit": "Too many requests. Try again in a few minutes.",
     "resendError": "Sending failed. Please try again later."
+  },
+  "account": {
+    "nav": {
+      "bookings": "My bookings",
+      "logout": "Log out"
+    },
+    "helpTitle": "Need help?",
+    "helpText": "Our team answers you by email.",
+    "helpCta": "Contact support",
+    "loading": "Loading…",
+    "bookings": {
+      "meta": "My bookings",
+      "title": "My bookings and tickets",
+      "sub": "Find your bookings, download your tickets and add your events to your calendar.",
+      "tabs": {
+        "upcoming": "Upcoming",
+        "past": "Past",
+        "cancelled": "Cancelled"
+      },
+      "status": {
+        "upcoming": "Upcoming",
+        "past": "Past",
+        "cancelled": "Cancelled",
+        "refunded": "Refunded"
+      },
+      "reference": "Reference",
+      "copy": "Copy the reference",
+      "copied": "Copied",
+      "tickets": "Tickets",
+      "total": "Total paid",
+      "free": "Free",
+      "download": "Download (PDF)",
+      "view": "View tickets",
+      "resend": "Resend by email",
+      "resent": "Tickets sent again.",
+      "resendLimit": "Too many requests. Try again later.",
+      "resendError": "Sending failed.",
+      "qrAlt": "QR code of the first ticket of order {ref}",
+      "cancelledNote": "This event was cancelled. The tickets are no longer valid.",
+      "empty": {
+        "upcoming": "No upcoming bookings.",
+        "past": "No past events yet.",
+        "cancelled": "No cancelled bookings."
+      },
+      "emptyCta": "Discover events",
+      "error": "Your bookings could not be loaded.",
+      "retry": "Try again",
+      "prev": "Previous",
+      "next": "Next",
+      "page": "Page {page} of {last}",
+      "perks": [
+        {
+          "t": "Download anytime",
+          "d": "Your PDF tickets stay available here."
+        },
+        {
+          "t": "Stay informed",
+          "d": "Changes to an event are sent to you by email."
+        },
+        {
+          "t": "Add to calendar",
+          "d": "From the tickets page."
+        },
+        {
+          "t": "Secure entry",
+          "d": "Each ticket has a unique, signed QR code."
+        }
+      ]
+    }
   }
 }
