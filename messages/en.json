@@ -1403,7 +1403,7 @@
     "seat": "Seat: {seat}",
     "holder": "Holder: {name}",
     "valid": "Paid",
-    "print": "Print tickets",
+    "print": "Print",
     "bookings": "View my bookings",
     "browse": "Browse more events",
     "qrAlt": "QR code of ticket {code}",
@@ -1415,6 +1415,10 @@
     "backToEvent": "Back to the event",
     "notFound": "Order not found",
     "notFoundText": "This link is not valid. Check the address or your confirmation email.",
-    "loading": "Loading your order…"
+    "loading": "Loading your order…",
+    "download": "Download tickets (PDF)",
+    "resend": "Resend by email",
+    "resendLimit": "Too many requests. Try again in a few minutes.",
+    "resendError": "Sending failed. Please try again later."
   }
 }

@@ -1403,7 +1403,7 @@
     "seat": "Place : {seat}",
     "holder": "Titulaire : {name}",
     "valid": "Payé",
-    "print": "Imprimer les billets",
+    "print": "Imprimer",
     "bookings": "Voir mes réservations",
     "browse": "Voir d’autres événements",
     "qrAlt": "QR code du billet {code}",
@@ -1415,6 +1415,10 @@
     "backToEvent": "Retour à l’événement",
     "notFound": "Commande introuvable",
     "notFoundText": "Ce lien n’est pas valide. Vérifiez l’adresse ou l’e-mail de confirmation.",
-    "loading": "Chargement de votre commande…"
+    "loading": "Chargement de votre commande…",
+    "download": "Télécharger les billets (PDF)",
+    "resend": "Renvoyer par e-mail",
+    "resendLimit": "Trop de demandes. Réessayez dans quelques minutes.",
+    "resendError": "L’envoi a échoué. Réessayez plus tard."
   }
 }

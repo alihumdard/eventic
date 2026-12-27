@@ -17,6 +17,8 @@ import {
   Loader2,
   MapPin,
   Printer,
+  Download,
+  Mail,
   QrCode,
   Smartphone,
   Ticket,
@@ -25,7 +27,7 @@ import {
 import { Link } from "@/i18n/navigation";
 import { buttonClasses } from "@/components/ui/Button";
 import { PAYMENT_PROVIDERS } from "@/components/PaymentLogos";
-import { api } from "@/lib/api";
+import { api, ApiError, API_URL } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { cn } from "@/lib/cn";
 import { formatEventDate, formatEventTime, formatFcfa } from "@/lib/format";
@@ -33,6 +35,7 @@ import heroImage from "../../../public/images/event-hero-concert.jpg";
 
 type Order = {
   reference: string;
+  key: string;
   status: "pending" | "paid" | "expired" | "failed" | "cancelled" | "refunded";
   event: {
     slug: string;
@@ -60,6 +63,7 @@ export function OrderSuccess({ reference, accessKey }: { reference: string; acce
   const [order, setOrder] = useState<Order | null>(null);
   const [failed, setFailed] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [resend, setResend] = useState<{ busy: boolean; ok?: string; error?: string }>({ busy: false });
 
   useEffect(() => {
     api<{ data: Order }>(`/orders/${encodeURIComponent(reference)}?key=${encodeURIComponent(accessKey)}`, { locale })
@@ -68,6 +72,17 @@ export function OrderSuccess({ reference, accessKey }: { reference: string; acce
   }, [reference, accessKey, locale]);
 
   const paid = order?.status === "paid";
+
+  async function resendEmail() {
+    if (!order) return;
+    setResend({ busy: true });
+    try {
+      const r = await api<{ message: string }>(`/orders/${order.reference}/resend?key=${order.key}`, { method: "POST", locale });
+      setResend({ busy: false, ok: r.message });
+    } catch (e) {
+      setResend({ busy: false, error: e instanceof ApiError && e.status === 429 ? t("resendLimit") : t("resendError") });
+    }
+  }
 
   function copy() {
     if (!order) return;
@@ -290,14 +305,31 @@ export function OrderSuccess({ reference, accessKey }: { reference: string; acce
               </ul>
 
               <div className="mt-5 space-y-3 print:hidden">
-                <button type="button" onClick={() => window.print()} className={buttonClasses("primary", "lg", "w-full")}>
-                  <Printer className="size-5" aria-hidden />
-                  {t("print")}
-                </button>
+                <a
+                  href={`${API_URL}/orders/${order.reference}/tickets.pdf?key=${order.key}`}
+                  className={buttonClasses("primary", "lg", "w-full")}
+                  download
+                >
+                  <Download className="size-5" aria-hidden />
+                  {t("download")}
+                </a>
+                <div className="flex flex-wrap gap-3">
+                  <button type="button" onClick={resendEmail} disabled={resend.busy || !!resend.ok} className={buttonClasses("outline", "md", "flex-auto whitespace-nowrap px-4")}>
+                    {resend.busy ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Mail className="size-4" aria-hidden />}
+                    {t("resend")}
+                  </button>
+                  <button type="button" onClick={() => window.print()} className={buttonClasses("outline", "md", "flex-auto whitespace-nowrap px-4")}>
+                    <Printer className="size-4" aria-hidden />
+                    {t("print")}
+                  </button>
+                </div>
+                {(resend.ok || resend.error) && (
+                  <p role="status" className={cn("text-center text-sm", resend.ok ? "text-emerald-700" : "text-red-600")}>{resend.ok ?? resend.error}</p>
+                )}
                 {user ? (
-                  <Link href="/account/bookings" className={buttonClasses("outline", "lg", "w-full")}>{t("bookings")}</Link>
+                  <Link href="/account/bookings" className={buttonClasses("ghost", "md", "w-full text-brand-700")}>{t("bookings")}</Link>
                 ) : (
-                  <Link href="/events" className={buttonClasses("outline", "lg", "w-full")}>{t("browse")}</Link>
+                  <Link href="/events" className={buttonClasses("ghost", "md", "w-full text-brand-700")}>{t("browse")}</Link>
                 )}
               </div>
             </aside>

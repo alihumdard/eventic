@@ -1,6 +1,6 @@
 // Thin fetch wrapper around the Laravel API. Works on the server (SSR) and in the browser.
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api/v1";
+export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api/v1";
 const TOKEN_KEY = "eventic_token";
 
 export class ApiError extends Error {
