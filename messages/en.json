@@ -1425,7 +1425,8 @@
     "nav": {
       "bookings": "My bookings",
       "logout": "Log out",
-      "profile": "My profile"
+      "profile": "My profile",
+      "notifications": "Notifications"
     },
     "helpTitle": "Need help?",
     "helpText": "Our team answers you by email.",
@@ -1543,6 +1544,39 @@
       "deleteOrganizer": "An organizer account is deleted with the help of support.",
       "contactSupport": "Contact support",
       "error": "Something went wrong. Please try again."
+    },
+    "notifications": {
+      "meta": "Notifications",
+      "title": "Notifications",
+      "sub": "Follow your bookings, your events and your account activity.",
+      "kinds": {
+        "all": "All",
+        "booking": "Bookings",
+        "event": "Events",
+        "promo": "Offers",
+        "system": "Account"
+      },
+      "list": "Your notifications",
+      "markAll": "Mark all as read",
+      "markRead": "Mark as read",
+      "remove": "Delete",
+      "actions": "Actions",
+      "unread": "Unread",
+      "open": "View",
+      "empty": {
+        "all": "No notifications yet.",
+        "booking": "No booking notifications.",
+        "event": "No event notifications.",
+        "promo": "No offers yet.",
+        "system": "No account notifications."
+      },
+      "emptyHint": "You will be told here about your bookings, event reminders and account activity.",
+      "justNow": "Just now",
+      "error": "Your notifications could not be loaded.",
+      "retry": "Try again",
+      "prev": "Previous",
+      "next": "Next",
+      "page": "Page {page} of {last}"
     }
   }
 }

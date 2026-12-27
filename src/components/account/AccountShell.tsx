@@ -4,7 +4,7 @@
 // Organizers can buy tickets too, so they see their bookings here as well.
 import { useEffect } from "react";
 import { useTranslations } from "next-intl";
-import { Headphones, Loader2, LogOut, Ticket, UserRound, type LucideIcon } from "lucide-react";
+import { Bell, Headphones, Loader2, LogOut, Ticket, UserRound, type LucideIcon } from "lucide-react";
 import Image from "next/image";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { buttonClasses } from "@/components/ui/Button";
@@ -13,6 +13,7 @@ import { cn } from "@/lib/cn";
 
 const NAV: { href: string; key: string; icon: LucideIcon }[] = [
   { href: "/account/bookings", key: "bookings", icon: Ticket },
+  { href: "/account/notifications", key: "notifications", icon: Bell },
   { href: "/account/profile", key: "profile", icon: UserRound },
 ];
 const ALLOWED = ["buyer", "organizer", "super_admin"];
@@ -46,7 +47,7 @@ export function AccountShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="bg-ink-50/60 py-6 sm:py-8">
-      <div className="container-page grid items-start gap-6 lg:grid-cols-[250px_minmax(0,1fr)]">
+      <div className="container-page grid grid-cols-1 items-start gap-6 lg:grid-cols-[250px_minmax(0,1fr)]">
         <aside className="space-y-4 lg:sticky lg:top-24">
           <div className="rounded-2xl border border-ink-100 bg-white p-4 shadow-sm">
             <div className="flex items-center gap-3">
@@ -73,6 +74,11 @@ export function AccountShell({ children }: { children: React.ReactNode }) {
                   >
                     <Icon className="size-[18px]" aria-hidden />
                     {t(`nav.${key}`)}
+                    {key === "notifications" && !!user.unread_notifications && (
+                      <span className={cn("ml-auto rounded-full px-1.5 text-xs font-bold tabular-nums", active ? "bg-white text-brand-700" : "bg-brand-600 text-white")}>
+                        {user.unread_notifications}
+                      </span>
+                    )}
                   </Link>
                 );
               })}

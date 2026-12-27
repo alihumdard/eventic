@@ -1425,7 +1425,8 @@
     "nav": {
       "bookings": "Mes réservations",
       "logout": "Déconnexion",
-      "profile": "Mon profil"
+      "profile": "Mon profil",
+      "notifications": "Notifications"
     },
     "helpTitle": "Besoin d’aide ?",
     "helpText": "Notre équipe vous répond par e-mail.",
@@ -1543,6 +1544,39 @@
       "deleteOrganizer": "Un compte organisateur se supprime avec l’aide du support.",
       "contactSupport": "Contacter le support",
       "error": "Une erreur est survenue. Réessayez."
+    },
+    "notifications": {
+      "meta": "Notifications",
+      "title": "Notifications",
+      "sub": "Suivez vos réservations, vos événements et l’activité de votre compte.",
+      "kinds": {
+        "all": "Toutes",
+        "booking": "Réservations",
+        "event": "Événements",
+        "promo": "Offres",
+        "system": "Compte"
+      },
+      "list": "Vos notifications",
+      "markAll": "Tout marquer comme lu",
+      "markRead": "Marquer comme lu",
+      "remove": "Supprimer",
+      "actions": "Actions",
+      "unread": "Non lue",
+      "open": "Voir",
+      "empty": {
+        "all": "Aucune notification pour le moment.",
+        "booking": "Aucune notification de réservation.",
+        "event": "Aucune notification d’événement.",
+        "promo": "Aucune offre pour le moment.",
+        "system": "Aucune notification de compte."
+      },
+      "emptyHint": "Vous serez prévenu ici de vos réservations, des rappels d’événements et de l’activité de votre compte.",
+      "justNow": "À l’instant",
+      "error": "Impossible de charger vos notifications.",
+      "retry": "Réessayer",
+      "prev": "Précédent",
+      "next": "Suivant",
+      "page": "Page {page} sur {last}"
     }
   }
 }

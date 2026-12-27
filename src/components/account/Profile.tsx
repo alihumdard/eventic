@@ -30,7 +30,7 @@ import { cn } from "@/lib/cn";
 import { formatEventDate } from "@/lib/format";
 import heroImage from "../../../public/images/event-hero-concert.jpg";
 
-type ProfileData = {
+export type ProfileData = {
   name: string;
   email: string;
   phone: string | null;
@@ -86,7 +86,7 @@ export function Profile() {
           <Loader2 className="size-6 animate-spin text-brand-500" aria-hidden />
         </div>
       ) : (
-        <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+        <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
           <PersonalCard data={data} onSaved={updated} />
           <div className="space-y-6">
             <SecurityCard data={data} onSaved={updated} />
@@ -393,7 +393,7 @@ function Toggle({ checked, onChange, disabled, label }: { checked: boolean; onCh
   );
 }
 
-function NotificationsCard({ data, onSaved }: { data: ProfileData; onSaved: (d: ProfileData) => void }) {
+export function NotificationsCard({ data, onSaved }: { data: ProfileData; onSaved: (d: ProfileData) => void }) {
   const t = useTranslations("account.profile");
   const locale = useLocale();
   const [busy, setBusy] = useState(false);

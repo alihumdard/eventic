@@ -9,6 +9,7 @@ export interface User {
   phone: string | null;
   locale: "fr" | "en";
   avatar_url?: string | null;
+  unread_notifications?: number;
   role: Role;
   status: "active" | "suspended";
   email_verified: boolean;
