@@ -8,6 +8,7 @@ export interface User {
   email: string;
   phone: string | null;
   locale: "fr" | "en";
+  avatar_url?: string | null;
   role: Role;
   status: "active" | "suspended";
   email_verified: boolean;

@@ -1424,7 +1424,8 @@
   "account": {
     "nav": {
       "bookings": "My bookings",
-      "logout": "Log out"
+      "logout": "Log out",
+      "profile": "My profile"
     },
     "helpTitle": "Need help?",
     "helpText": "Our team answers you by email.",
@@ -1488,6 +1489,60 @@
           "d": "Each ticket has a unique, signed QR code."
         }
       ]
+    },
+    "profile": {
+      "meta": "My profile",
+      "title": "My profile",
+      "sub": "Manage your details, your password and your email preferences.",
+      "personal": "Personal information",
+      "name": "Full name",
+      "email": "Email address",
+      "phone": "Phone",
+      "phoneHint": "E.g. +227 90 12 34 56",
+      "locale": "Language of emails and tickets",
+      "fr": "Français",
+      "en": "English",
+      "emailChangeHint": "To change your email address, confirm with your current password.",
+      "currentPassword": "Current password",
+      "unverified": "Address not verified",
+      "photo": "Profile photo",
+      "photoHint": "JPG, PNG or WebP (2 MB max).",
+      "choose": "Choose a photo",
+      "change": "Change photo",
+      "remove": "Remove",
+      "save": "Save changes",
+      "discard": "Discard changes",
+      "saving": "Saving…",
+      "security": "Account security",
+      "password": "Password",
+      "lastChanged": "Changed on {date}",
+      "neverChanged": "Not changed since the account was created",
+      "changePassword": "Change password",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm new password",
+      "passwordHint": "At least 8 characters.",
+      "cancel": "Cancel",
+      "updatePassword": "Update",
+      "errName": "Enter your name (at least 2 characters).",
+      "errEmail": "Enter a valid email address.",
+      "errPhone": "Invalid number (at least 8 digits).",
+      "errCurrent": "Enter your current password.",
+      "errNew": "At least 8 characters.",
+      "errConfirm": "The two passwords do not match.",
+      "notif": "Email preferences",
+      "notifSub": "Choose the emails you receive.",
+      "notifBooking": "Booking confirmations",
+      "notifBookingHint": "Always sent: they contain your tickets.",
+      "notifUpdates": "Event updates and reminders",
+      "notifPromos": "Offers and news",
+      "deleteTitle": "Delete my account",
+      "deleteText": "Your account is deleted for good. Tickets you already bought stay valid with their access link.",
+      "deleteBtn": "Delete my account",
+      "deleteConfirm": "Confirm with your password",
+      "deleteSure": "Delete your account for good?",
+      "deleteOrganizer": "An organizer account is deleted with the help of support.",
+      "contactSupport": "Contact support",
+      "error": "Something went wrong. Please try again."
     }
   }
 }

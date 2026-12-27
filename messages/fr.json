@@ -1424,7 +1424,8 @@
   "account": {
     "nav": {
       "bookings": "Mes réservations",
-      "logout": "Déconnexion"
+      "logout": "Déconnexion",
+      "profile": "Mon profil"
     },
     "helpTitle": "Besoin d’aide ?",
     "helpText": "Notre équipe vous répond par e-mail.",
@@ -1488,6 +1489,60 @@
           "d": "Chaque billet a un QR code unique et signé."
         }
       ]
+    },
+    "profile": {
+      "meta": "Mon profil",
+      "title": "Mon profil",
+      "sub": "Gérez vos informations, votre mot de passe et vos préférences d’e-mail.",
+      "personal": "Informations personnelles",
+      "name": "Nom complet",
+      "email": "Adresse e-mail",
+      "phone": "Téléphone",
+      "phoneHint": "Ex. : +227 90 12 34 56",
+      "locale": "Langue des e-mails et des billets",
+      "fr": "Français",
+      "en": "English",
+      "emailChangeHint": "Pour changer d’adresse e-mail, confirmez avec votre mot de passe actuel.",
+      "currentPassword": "Mot de passe actuel",
+      "unverified": "Adresse non vérifiée",
+      "photo": "Photo de profil",
+      "photoHint": "JPG, PNG ou WebP (2 Mo max).",
+      "choose": "Choisir une photo",
+      "change": "Changer la photo",
+      "remove": "Supprimer",
+      "save": "Enregistrer",
+      "discard": "Annuler les modifications",
+      "saving": "Enregistrement…",
+      "security": "Sécurité du compte",
+      "password": "Mot de passe",
+      "lastChanged": "Modifié le {date}",
+      "neverChanged": "Jamais modifié depuis la création du compte",
+      "changePassword": "Changer le mot de passe",
+      "newPassword": "Nouveau mot de passe",
+      "confirmPassword": "Confirmer le nouveau mot de passe",
+      "passwordHint": "8 caractères minimum.",
+      "cancel": "Annuler",
+      "updatePassword": "Mettre à jour",
+      "errName": "Indiquez votre nom (2 caractères minimum).",
+      "errEmail": "Indiquez une adresse e-mail valide.",
+      "errPhone": "Numéro invalide (8 chiffres minimum).",
+      "errCurrent": "Indiquez votre mot de passe actuel.",
+      "errNew": "8 caractères minimum.",
+      "errConfirm": "Les deux mots de passe ne correspondent pas.",
+      "notif": "Préférences d’e-mail",
+      "notifSub": "Choisissez les e-mails que vous recevez.",
+      "notifBooking": "Confirmations de réservation",
+      "notifBookingHint": "Toujours envoyées : elles contiennent vos billets.",
+      "notifUpdates": "Mises à jour et rappels d’événements",
+      "notifPromos": "Offres et nouveautés",
+      "deleteTitle": "Supprimer mon compte",
+      "deleteText": "Votre compte est supprimé définitivement. Vos billets déjà achetés restent valables avec leur lien d’accès.",
+      "deleteBtn": "Supprimer mon compte",
+      "deleteConfirm": "Confirmez avec votre mot de passe",
+      "deleteSure": "Supprimer définitivement votre compte ?",
+      "deleteOrganizer": "Un compte organisateur se supprime avec l’aide du support.",
+      "contactSupport": "Contacter le support",
+      "error": "Une erreur est survenue. Réessayez."
     }
   }
 }

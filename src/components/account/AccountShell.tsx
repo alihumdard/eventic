@@ -4,13 +4,17 @@
 // Organizers can buy tickets too, so they see their bookings here as well.
 import { useEffect } from "react";
 import { useTranslations } from "next-intl";
-import { Headphones, Loader2, LogOut, Ticket, type LucideIcon } from "lucide-react";
+import { Headphones, Loader2, LogOut, Ticket, UserRound, type LucideIcon } from "lucide-react";
+import Image from "next/image";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { buttonClasses } from "@/components/ui/Button";
 import { homeForRole, useAuth } from "@/lib/auth";
 import { cn } from "@/lib/cn";
 
-const NAV: { href: string; key: string; icon: LucideIcon }[] = [{ href: "/account/bookings", key: "bookings", icon: Ticket }];
+const NAV: { href: string; key: string; icon: LucideIcon }[] = [
+  { href: "/account/bookings", key: "bookings", icon: Ticket },
+  { href: "/account/profile", key: "profile", icon: UserRound },
+];
 const ALLOWED = ["buyer", "organizer", "super_admin"];
 
 export function AccountShell({ children }: { children: React.ReactNode }) {
@@ -46,8 +50,8 @@ export function AccountShell({ children }: { children: React.ReactNode }) {
         <aside className="space-y-4 lg:sticky lg:top-24">
           <div className="rounded-2xl border border-ink-100 bg-white p-4 shadow-sm">
             <div className="flex items-center gap-3">
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-fuchsia-500 text-base font-bold text-white">
-                {initials}
+              <span className="relative flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-brand-500 to-fuchsia-500 text-base font-bold text-white">
+                {user.avatar_url ? <Image src={user.avatar_url} alt="" fill sizes="48px" className="object-cover" unoptimized /> : initials}
               </span>
               <div className="min-w-0">
                 <p className="truncate font-bold text-ink-900">{user.name}</p>
