@@ -197,6 +197,28 @@
       },
       "step": "Étape {n}",
       "more": "Voir le détail"
+    },
+    "slider": {
+      "label": "Présentation EvenTIC",
+      "goTo": "Afficher la diapositive {n} sur {total}",
+      "pause": "Mettre en pause",
+      "play": "Lire",
+      "ad": "Publicité",
+      "adAlt": "Publicité : les meilleurs forfaits internet chez Airtel, 600 Mo à 350 F pour 24 h",
+      "slogan": "N°1 de la billetterie numérique",
+      "logoAlt": "EvenTIC, billetterie et sécurité événementielle : 1er dans la billetterie numérique",
+      "attendees": {
+        "badge": "Pour le public",
+        "title": "Vos billets en",
+        "highlight": "quelques clics",
+        "text": "Trouvez un concert, un spectacle ou une conférence, payez avec Wave, Airtel Money, NITA ou AMANA et recevez votre billet QR code par e-mail."
+      },
+      "entry": {
+        "badge": "Contrôle d'accès",
+        "title": "Une entrée rapide et",
+        "highlight": "sécurisée",
+        "text": "Chaque billet porte un QR code unique, vérifié à l'entrée en une seconde, même sans connexion internet."
+      }
     }
   },
   "footer": {

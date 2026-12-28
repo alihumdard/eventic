@@ -75,3 +75,9 @@
     background-image: linear-gradient(135deg, var(--color-brand-950) 0%, var(--color-brand-700) 55%, var(--color-brand-500) 100%);
   }
 }
+
+/* Home hero slider: the active dot fills while the slide is shown. */
+@keyframes hero-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
