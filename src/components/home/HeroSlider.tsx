@@ -113,7 +113,7 @@ export function HeroSlider({ slides, label, goTo, className }: { slides: HeroSli
               onClick={() => go(i)}
               aria-label={goTo.replace("{n}", String(i + 1)).replace("{total}", String(count))}
               aria-current={i === index}
-              className="grid h-6 place-items-center px-0.5"
+              className="grid h-6 place-items-center rounded-full px-0.5 outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
             >
               <span
                 className={cn(

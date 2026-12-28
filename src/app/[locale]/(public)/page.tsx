@@ -30,13 +30,11 @@ import { TestimonialsCarousel } from "@/components/home/TestimonialsCarousel";
 import { PaymentLogos } from "@/components/PaymentLogos";
 import heroImage from "../../../../public/images/hero.png";
 import heroPhone from "../../../../public/images/hero-phone.png";
-import slideSinger from "../../../../public/images/hero-slides/singer.jpg";
-import slideScan from "../../../../public/images/hero-slides/scan.jpg";
 import slideCrowd from "../../../../public/images/hero-slides/crowd.jpg";
 import adAirtel from "../../../../public/images/ads/airtel-forfait.png";
 import logoSlogan from "../../../../public/images/brand/logo-slogan.png";
 import { HeroSlider } from "@/components/home/HeroSlider";
-import { AdSlide, CrossfadeBackground, LogoSlide, SlideFrame, SlideText } from "@/components/home/HeroSlides";
+import { AdSlide, LogoSlide, SlideFrame, SlideText, ZOOM } from "@/components/home/HeroSlides";
 import whyImage from "../../../../public/images/why-happy-buyer.jpg";
 import toolsImage from "../../../../public/images/tools-dashboard.png";
 import organizerCrowd from "../../../../public/images/organizer-crowd.jpg";
@@ -112,35 +110,24 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         goTo={t.raw("slider.goTo") as string}
         slides={[
           {
-            duration: 12000,
+            duration: 7000,
             node: (
               <SlideFrame
                 background={
                   <>
-                    {/* Three pictures take turns behind the text while the slide is shown. */}
-                    <CrossfadeBackground
-                      cycle={12000}
-                      layers={[
-                        <div key="platform" className="absolute inset-x-0 top-0 bottom-0 lg:bottom-12">
-                          {/* Phones and tablets: the ticket phone sits behind the text (the wide picture cannot fit a narrow screen). */}
-                          <Image
-                            src={heroPhone}
-                            alt=""
-                            priority
-                            placeholder="blur"
-                            fill
-                            sizes="100vw"
-                            className="object-cover object-[center_70%] opacity-60 blur-[2px] lg:hidden"
-                          />
-                          <Image src={heroImage} alt="" priority placeholder="blur" fill sizes="100vw" className="hidden object-cover object-right lg:block" />
-                        </div>,
-                        <Image key="singer" src={slideSinger} alt="" placeholder="blur" fill sizes="100vw" className="object-cover object-[70%_30%]" />,
-                        // Large screens: only on the right part, so the people are not hidden behind the text.
-                        <div key="scan" className="absolute inset-0 lg:left-[38%]">
-                          <Image src={slideScan} alt="" placeholder="blur" fill sizes="(min-width: 1024px) 62vw, 100vw" className="object-cover object-[40%_40%]" />
-                        </div>,
-                      ]}
-                    />
+                    <div className="absolute inset-x-0 top-0 bottom-0 -z-10 overflow-hidden lg:bottom-12">
+                      {/* Phones and tablets: the ticket phone sits behind the text (the wide picture cannot fit a narrow screen). */}
+                      <Image
+                        src={heroPhone}
+                        alt=""
+                        priority
+                        placeholder="blur"
+                        fill
+                        sizes="100vw"
+                        className={`${ZOOM} object-cover object-[center_70%] opacity-60 blur-[2px] lg:hidden`}
+                      />
+                      <Image src={heroImage} alt="" priority placeholder="blur" fill sizes="100vw" className={`${ZOOM} hidden object-cover object-right lg:block`} />
+                    </div>
                     <div
                       className="absolute inset-0 -z-10 bg-gradient-to-b from-brand-950/90 via-brand-950/85 to-brand-950/70 lg:bg-gradient-to-r lg:from-brand-950 lg:via-brand-950/60 lg:to-brand-950/10"
                       aria-hidden

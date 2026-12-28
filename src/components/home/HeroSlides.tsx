@@ -60,32 +60,6 @@ export function SlideText({
 }
 
 /**
- * Pictures behind the first slide that cross-fade in turn while it is shown (one cycle = the slide's
- * duration). Each picture also zooms out slowly. The first one stays when motion is reduced.
- */
-export function CrossfadeBackground({ layers, cycle }: { layers: ReactNode[]; cycle: number }) {
-  const step = cycle / layers.length;
-  return (
-    <div className="absolute inset-0 -z-10 overflow-hidden">
-      {layers.map((layer, i) => (
-        <div
-          key={i}
-          className={cn(
-            "absolute inset-0",
-            i === 0 ? "opacity-100" : "opacity-0",
-            "motion-safe:group-data-[active=true]/slide:[animation-fill-mode:both] motion-safe:group-data-[active=true]/slide:[animation-name:hero-layer] motion-safe:group-data-[active=true]/slide:[animation-timing-function:ease-in-out] motion-safe:group-data-[active=true]/slide:[animation-iteration-count:infinite]",
-          )}
-          // The first picture is already shown when the slide starts; the others come in one step apart.
-          style={{ animationDuration: `${cycle}ms`, animationDelay: `${i === 0 ? -step * 0.25 : i * step - step * 0.25}ms` }}
-        >
-          {layer}
-        </div>
-      ))}
-    </div>
-  );
-}
-
-/**
  * Advertisement slide (client request): the ad poster on a blurred crowd, marked "Publicité".
  * TODO(admin, week 4): ads come from the super admin panel (image, link, dates) instead of this file.
  */
