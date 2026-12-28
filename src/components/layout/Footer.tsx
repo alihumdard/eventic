@@ -46,7 +46,7 @@ export async function Footer() {
     <footer className="bg-brand-950 text-brand-100">
       <div className="container-page grid grid-cols-2 gap-x-6 gap-y-10 py-12 md:grid-cols-3 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.3fr] lg:py-14">
         <div className="col-span-2 max-w-sm md:col-span-3 lg:col-span-1 lg:max-w-xs">
-          <Logo light />
+          <Logo light size="h-28 lg:h-32" />
           <p className="mt-4 text-sm leading-relaxed text-brand-200">{t("about")}</p>
           <SocialLinks className="mt-5 gap-4 text-white" iconClassName="size-5" />
         </div>
