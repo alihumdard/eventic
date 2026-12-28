@@ -36,7 +36,7 @@ import slideCrowd from "../../../../public/images/hero-slides/crowd.jpg";
 import adAirtel from "../../../../public/images/ads/airtel-forfait.png";
 import logoSlogan from "../../../../public/images/brand/logo-slogan.png";
 import { HeroSlider } from "@/components/home/HeroSlider";
-import { AdSlide, LogoSlide, PhotoBackground, SlideFrame, SlideText, ZOOM } from "@/components/home/HeroSlides";
+import { AdSlide, CrossfadeBackground, LogoSlide, SlideFrame, SlideText } from "@/components/home/HeroSlides";
 import whyImage from "../../../../public/images/why-happy-buyer.jpg";
 import toolsImage from "../../../../public/images/tools-dashboard.png";
 import organizerCrowd from "../../../../public/images/organizer-crowd.jpg";
@@ -104,96 +104,82 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <>
-      {/* ---- Hero slider (client request): presentation slides, then an advertisement, then logo + slogan -- */}
+      {/* ---- Hero slider (client request, like the GMA site): 1. presentation, 2. advertisement, 3. logo + slogan -- */}
       {/* Desktop: the hero fits the first screen; the search card overlaps its bottom edge. */}
       <HeroSlider
         className="lg:h-[calc(100svh-108px-40px)] lg:max-h-[620px] lg:min-h-[470px]"
-        labels={{
-          region: t("slider.label"),
-          prev: t("previous"),
-          next: t("next"),
-          goTo: t.raw("slider.goTo") as string,
-          pause: t("slider.pause"),
-          play: t("slider.play"),
-        }}
+        label={t("slider.label")}
+        goTo={t.raw("slider.goTo") as string}
         slides={[
-          <SlideFrame
-            key="platform"
-            background={
-              <>
-                <div className="absolute inset-x-0 top-0 bottom-0 -z-10 overflow-hidden lg:bottom-12">
-                  {/* Phones and tablets: the ticket phone sits behind the text (the wide picture cannot fit a narrow screen). */}
-                  <Image
-                    src={heroPhone}
-                    alt=""
-                    priority
-                    placeholder="blur"
-                    fill
-                    sizes="100vw"
-                    className="object-cover object-[center_70%] opacity-60 blur-[2px] lg:hidden"
-                  />
-                  <Image src={heroImage} alt="" priority placeholder="blur" fill sizes="100vw" className={`${ZOOM} hidden object-cover object-right lg:block`} />
-                </div>
-                <div
-                  className="absolute inset-0 -z-10 bg-gradient-to-b from-brand-950/90 via-brand-950/85 to-brand-950/70 lg:bg-gradient-to-r lg:from-brand-950 lg:via-brand-950/60 lg:to-brand-950/10"
-                  aria-hidden
+          {
+            duration: 12000,
+            node: (
+              <SlideFrame
+                background={
+                  <>
+                    {/* Three pictures take turns behind the text while the slide is shown. */}
+                    <CrossfadeBackground
+                      cycle={12000}
+                      layers={[
+                        <div key="platform" className="absolute inset-x-0 top-0 bottom-0 lg:bottom-12">
+                          {/* Phones and tablets: the ticket phone sits behind the text (the wide picture cannot fit a narrow screen). */}
+                          <Image
+                            src={heroPhone}
+                            alt=""
+                            priority
+                            placeholder="blur"
+                            fill
+                            sizes="100vw"
+                            className="object-cover object-[center_70%] opacity-60 blur-[2px] lg:hidden"
+                          />
+                          <Image src={heroImage} alt="" priority placeholder="blur" fill sizes="100vw" className="hidden object-cover object-right lg:block" />
+                        </div>,
+                        <Image key="singer" src={slideSinger} alt="" placeholder="blur" fill sizes="100vw" className="object-cover object-[70%_30%]" />,
+                        // Large screens: only on the right part, so the people are not hidden behind the text.
+                        <div key="scan" className="absolute inset-0 lg:left-[38%]">
+                          <Image src={slideScan} alt="" placeholder="blur" fill sizes="(min-width: 1024px) 62vw, 100vw" className="object-cover object-[40%_40%]" />
+                        </div>,
+                      ]}
+                    />
+                    <div
+                      className="absolute inset-0 -z-10 bg-gradient-to-b from-brand-950/90 via-brand-950/85 to-brand-950/70 lg:bg-gradient-to-r lg:from-brand-950 lg:via-brand-950/60 lg:to-brand-950/10"
+                      aria-hidden
+                    />
+                  </>
+                }
+              >
+                <SlideText
+                  as="h1"
+                  badge={t("badge")}
+                  badgeIcon={<CalendarDays className="size-3.5" aria-hidden />}
+                  title={t("heroTitle")}
+                  highlight={t("heroHighlight")}
+                  text={t("heroText")}
+                  actions={
+                    <>
+                      <ButtonLink href="/events" size="lg" className="bg-gradient-to-r from-brand-500 to-fuchsia-600 hover:from-brand-600 hover:to-fuchsia-700">
+                        {t("explore")}
+                        <ArrowRight className="size-4" aria-hidden />
+                      </ButtonLink>
+                      <ButtonLink href="/auth/register?type=organizer" variant="outlineLight" size="lg">
+                        <CalendarDays className="size-4" aria-hidden />
+                        {t("createYourEvent")}
+                      </ButtonLink>
+                    </>
+                  }
                 />
-              </>
-            }
-          >
-            <SlideText
-              as="h1"
-              badge={t("badge")}
-              badgeIcon={<CalendarDays className="size-3.5" aria-hidden />}
-              title={t("heroTitle")}
-              highlight={t("heroHighlight")}
-              text={t("heroText")}
-              actions={
-                <>
-                  <ButtonLink href="/events" size="lg" className="bg-gradient-to-r from-brand-500 to-fuchsia-600 hover:from-brand-600 hover:to-fuchsia-700">
-                    {t("explore")}
-                    <ArrowRight className="size-4" aria-hidden />
-                  </ButtonLink>
-                  <ButtonLink href="/auth/register?type=organizer" variant="outlineLight" size="lg">
-                    <CalendarDays className="size-4" aria-hidden />
-                    {t("createYourEvent")}
-                  </ButtonLink>
-                </>
-              }
-            />
-          </SlideFrame>,
-          <SlideFrame key="attendees" background={<PhotoBackground src={slideSinger} position="70% 30%" />}>
-            <SlideText
-              badge={t("slider.attendees.badge")}
-              badgeIcon={<Ticket className="size-3.5" aria-hidden />}
-              title={t("slider.attendees.title")}
-              highlight={t("slider.attendees.highlight")}
-              text={t("slider.attendees.text")}
-              actions={
-                <ButtonLink href="/events" size="lg" className="bg-gradient-to-r from-brand-500 to-fuchsia-600 hover:from-brand-600 hover:to-fuchsia-700">
-                  {t("explore")}
-                  <ArrowRight className="size-4" aria-hidden />
-                </ButtonLink>
-              }
-            />
-          </SlideFrame>,
-          <SlideFrame key="entry" background={<PhotoBackground src={slideScan} side="right" position="40% 40%" />}>
-            <SlideText
-              badge={t("slider.entry.badge")}
-              badgeIcon={<QrCode className="size-3.5" aria-hidden />}
-              title={t("slider.entry.title")}
-              highlight={t("slider.entry.highlight")}
-              text={t("slider.entry.text")}
-              actions={
-                <ButtonLink href="/auth/register?type=organizer" size="lg" className="bg-gradient-to-r from-brand-500 to-fuchsia-600 hover:from-brand-600 hover:to-fuchsia-700">
-                  <CalendarDays className="size-4" aria-hidden />
-                  {t("createYourEvent")}
-                </ButtonLink>
-              }
-            />
-          </SlideFrame>,
-          <AdSlide key="ad" label={t("slider.ad")} background={slideCrowd} ad={{ src: adAirtel, alt: t("slider.adAlt") }} />,
-          <LogoSlide key="logo" src={logoSlogan} alt={t("slider.logoAlt")} slogan={t("slider.slogan")} />,
+              </SlideFrame>
+            ),
+          },
+          {
+            duration: 7000,
+            node: <AdSlide label={t("slider.ad")} background={slideCrowd} ad={{ src: adAirtel, alt: t("slider.adAlt") }} />,
+          },
+          {
+            duration: 7000,
+            light: true,
+            node: <LogoSlide src={logoSlogan} alt={t("slider.logoAlt")} slogan={t("slider.slogan")} />,
+          },
         ]}
       />
 

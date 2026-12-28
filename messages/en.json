@@ -201,24 +201,10 @@
     "slider": {
       "label": "EvenTIC showcase",
       "goTo": "Show slide {n} of {total}",
-      "pause": "Pause",
-      "play": "Play",
       "ad": "Advertisement",
       "adAlt": "Advertisement: the best internet bundles at Airtel, 600 MB for 350 F for 24 h",
       "slogan": "No. 1 in digital ticketing",
-      "logoAlt": "EvenTIC, event ticketing and security: No. 1 in digital ticketing",
-      "attendees": {
-        "badge": "For attendees",
-        "title": "Your tickets in",
-        "highlight": "a few clicks",
-        "text": "Find a concert, a show or a conference, pay with Wave, Airtel Money, NITA or AMANA and get your QR code ticket by e-mail."
-      },
-      "entry": {
-        "badge": "Access control",
-        "title": "Fast and",
-        "highlight": "secure entry",
-        "text": "Every ticket carries a unique QR code, checked at the gate in a second, even without an internet connection."
-      }
+      "logoAlt": "EvenTIC, event ticketing and security: No. 1 in digital ticketing"
     }
   },
   "footer": {

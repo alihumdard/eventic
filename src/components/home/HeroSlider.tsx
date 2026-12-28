@@ -1,27 +1,29 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { cn } from "@/lib/cn";
 
-type Labels = { region: string; prev: string; next: string; goTo: string; pause: string; play: string };
-
-const DELAY = 6500;
+export type HeroSlide = {
+  node: ReactNode;
+  /** How long the slide stays, in ms. */
+  duration: number;
+  /** Light background: the dots turn purple so they stay visible. */
+  light?: boolean;
+};
 
 /**
- * Home hero as a slider (client request, modelled on the GMA site): slides fade into each other, the
- * active one's text rises in and its background slowly zooms. Autoplay every 6.5 s; it pauses on hover,
- * on keyboard focus, when the tab is hidden and for "reduce motion" users. Arrows, dots with a progress
- * bar, swipe on touch screens. All slides share one grid cell, so the hero is as tall as the tallest one.
+ * Home hero as a slider (client request, modelled on the GMA site): slides fade into each other and the
+ * active one plays its entrance animation (see HeroSlides). Autoplay; it pauses on hover, on keyboard
+ * focus, when the tab is hidden and for "reduce motion" users. Dots with a progress bar, arrow keys, swipe.
+ * All slides share one grid cell, so the hero is as tall as the tallest one.
  */
-export function HeroSlider({ slides, labels, className }: { slides: ReactNode[]; labels: Labels; className?: string }) {
+export function HeroSlider({ slides, label, goTo, className }: { slides: HeroSlide[]; label: string; goTo: string; className?: string }) {
   const count = slides.length;
   const [index, setIndex] = useState(0);
   // Bumped on every move, so a click on the current dot also restarts the timer and the progress bar.
   const [turn, setTurn] = useState(0);
   const [hover, setHover] = useState(false);
   const [focus, setFocus] = useState(false);
-  const [stopped, setStopped] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [hidden, setHidden] = useState(false);
   const touchX = useRef<number | null>(null);
@@ -47,18 +49,21 @@ export function HeroSlider({ slides, labels, className }: { slides: ReactNode[];
     };
   }, []);
 
-  const playing = !hover && !focus && !stopped && !reduced && !hidden && count > 1;
+  const playing = !hover && !focus && !reduced && !hidden && count > 1;
+  const duration = slides[index].duration;
 
   useEffect(() => {
     if (!playing) return;
-    const id = window.setTimeout(() => go(index + 1), DELAY);
+    const id = window.setTimeout(() => go(index + 1), duration);
     return () => window.clearTimeout(id);
-  }, [playing, index, turn, go]);
+  }, [playing, index, turn, duration, go]);
+
+  const light = slides[index].light;
 
   return (
     <section
       aria-roledescription="carousel"
-      aria-label={labels.region}
+      aria-label={label}
       className={cn("relative isolate overflow-hidden bg-brand-950", className)}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
@@ -93,66 +98,41 @@ export function HeroSlider({ slides, labels, className }: { slides: ReactNode[];
               i === index ? "z-10 opacity-100" : "z-0 opacity-0",
             )}
           >
-            {slide}
+            {slide.node}
           </div>
         ))}
       </div>
 
       {count > 1 && (
-        <>
-          {/* Controls in one pill above the search card that overlaps the bottom of the hero (side arrows would cover the text). */}
-          <div className="absolute bottom-[58px] left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-brand-950/40 px-1 py-0.5 backdrop-blur sm:bottom-16">
+        // Dots only, like the GMA hero; they sit above the search card that overlaps the bottom of the hero.
+        <div className="absolute bottom-[58px] left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 sm:bottom-16">
+          {slides.map((_, i) => (
             <button
+              key={i}
               type="button"
-              onClick={() => go(index - 1)}
-              aria-label={labels.prev}
-              className="mr-1 grid size-7 place-items-center rounded-full text-white/85 transition hover:bg-white/15 hover:text-white"
+              onClick={() => go(i)}
+              aria-label={goTo.replace("{n}", String(i + 1)).replace("{total}", String(count))}
+              aria-current={i === index}
+              className="grid h-6 place-items-center px-0.5"
             >
-              <ChevronLeft className="size-4" aria-hidden />
-            </button>
-            {slides.map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => go(i)}
-                aria-label={labels.goTo.replace("{n}", String(i + 1)).replace("{total}", String(count))}
-                aria-current={i === index}
-                className="grid h-6 place-items-center"
+              <span
+                className={cn(
+                  "relative block h-1.5 overflow-hidden rounded-full transition-all duration-300",
+                  light ? "bg-brand-200" : "bg-white/45 shadow-[0_1px_3px_rgb(0_0_0/0.25)]",
+                  i === index ? "w-9" : cn("w-2.5", light ? "hover:bg-brand-300" : "hover:bg-white/70"),
+                )}
               >
-                <span
-                  className={cn(
-                    "relative block h-1.5 overflow-hidden rounded-full bg-white/40 shadow-[0_0_0_1px_rgb(0_0_0/0.08)] transition-all duration-300",
-                    i === index ? "w-9" : "w-1.5 hover:bg-white/70",
-                  )}
-                >
-                  {i === index && (
-                    <span
-                      key={`${turn}-${playing}`}
-                      className="absolute inset-0 origin-left rounded-full bg-white"
-                      style={playing ? { animation: `hero-progress ${DELAY}ms linear forwards` } : undefined}
-                    />
-                  )}
-                </span>
-              </button>
-            ))}
-            <button
-              type="button"
-              onClick={() => go(index + 1)}
-              aria-label={labels.next}
-              className="ml-1 grid size-7 place-items-center rounded-full text-white/85 transition hover:bg-white/15 hover:text-white"
-            >
-              <ChevronRight className="size-4" aria-hidden />
+                {i === index && (
+                  <span
+                    key={`${turn}-${playing}`}
+                    className={cn("absolute inset-0 origin-left rounded-full", light ? "bg-brand-600" : "bg-white")}
+                    style={playing ? { animation: `hero-progress ${duration}ms linear forwards` } : undefined}
+                  />
+                )}
+              </span>
             </button>
-            <button
-              type="button"
-              onClick={() => setStopped((s) => !s)}
-              aria-label={stopped ? labels.play : labels.pause}
-              className="grid size-7 place-items-center rounded-full text-white/80 transition hover:bg-white/15 hover:text-white"
-            >
-              {stopped ? <Play className="size-3.5 fill-current" aria-hidden /> : <Pause className="size-3.5 fill-current" aria-hidden />}
-            </button>
-          </div>
-        </>
+          ))}
+        </div>
       )}
     </section>
   );
