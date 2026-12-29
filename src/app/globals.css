@@ -93,3 +93,18 @@
   from { opacity: 0; transform: scale(0.88); }
   to { opacity: 1; transform: none; }
 }
+/* "Reduce motion" (often switched on by phone battery savers): the hero keeps its fades, without movement. */
+@media (prefers-reduced-motion: reduce) {
+  @keyframes hero-rise {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes hero-pop {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes hero-zoom {
+    from { transform: none; }
+    to { transform: none; }
+  }
+}

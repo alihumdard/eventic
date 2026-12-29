@@ -8,10 +8,10 @@ import { cn } from "@/lib/cn";
  */
 
 /** Text of the active slide rises in. Add an `[animation-delay:…]` class to stagger lines. */
-export const RISE = "motion-safe:group-data-[active=true]/slide:animate-[hero-rise_0.8s_ease-out_both]";
+export const RISE = "group-data-[active=true]/slide:animate-[hero-rise_0.8s_ease-out_both]";
 
 /** Background of the active slide slowly zooms out (Ken Burns), like the GMA hero. */
-export const ZOOM = "motion-safe:group-data-[active=true]/slide:animate-[hero-zoom_8s_ease-out_both]";
+export const ZOOM = "group-data-[active=true]/slide:animate-[hero-zoom_8s_ease-out_both]";
 
 /** Shared frame: text block on the left, above the search card that overlaps the bottom of the hero. */
 export function SlideFrame({ children, background }: { children: ReactNode; background: ReactNode }) {
@@ -106,7 +106,7 @@ export function LogoSlide({ src, alt, slogan }: { src: StaticImageData; alt: str
           src={src}
           alt={alt}
           sizes="(min-width: 1024px) 520px, 80vw"
-          className="h-auto w-[min(80vw,440px)] motion-safe:group-data-[active=true]/slide:animate-[hero-pop_1s_ease-out_both] lg:h-[clamp(200px,42svh,300px)] lg:w-auto"
+          className="h-auto w-[min(80vw,440px)] group-data-[active=true]/slide:animate-[hero-pop_1s_ease-out_both] lg:h-[clamp(200px,42svh,300px)] lg:w-auto"
         />
       </div>
     </div>

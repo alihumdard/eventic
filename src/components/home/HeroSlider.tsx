@@ -13,8 +13,8 @@ export type HeroSlide = {
 
 /**
  * Home hero as a slider (client request, modelled on the GMA site): slides fade into each other and the
- * active one plays its entrance animation (see HeroSlides). Autoplay; it pauses on hover, on keyboard
- * focus, when the tab is hidden and for "reduce motion" users. Dots with a progress bar, arrow keys, swipe.
+ * active one plays its entrance animation (see HeroSlides). Autoplay; it pauses on mouse hover, on keyboard
+ * focus and when the tab is hidden. Dots with a progress bar, arrow keys, swipe.
  * All slides share one grid cell, so the hero is as tall as the tallest one.
  */
 export function HeroSlider({ slides, label, goTo, className }: { slides: HeroSlide[]; label: string; goTo: string; className?: string }) {
@@ -24,7 +24,6 @@ export function HeroSlider({ slides, label, goTo, className }: { slides: HeroSli
   const [turn, setTurn] = useState(0);
   const [hover, setHover] = useState(false);
   const [focus, setFocus] = useState(false);
-  const [reduced, setReduced] = useState(false);
   const [hidden, setHidden] = useState(false);
   const touchX = useRef<number | null>(null);
 
@@ -37,19 +36,14 @@ export function HeroSlider({ slides, label, goTo, className }: { slides: HeroSli
   );
 
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setReduced(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
     const vis = () => setHidden(document.hidden);
     document.addEventListener("visibilitychange", vis);
-    return () => {
-      mq.removeEventListener("change", sync);
-      document.removeEventListener("visibilitychange", vis);
-    };
+    return () => document.removeEventListener("visibilitychange", vis);
   }, []);
 
-  const playing = !hover && !focus && !reduced && !hidden && count > 1;
+  // "Reduce motion" (also turned on by battery savers on many phones) keeps the autoplay, which is only a
+  // fade; the entrance moves are softened in CSS instead (globals.css).
+  const playing = !hover && !focus && !hidden && count > 1;
   const duration = slides[index].duration;
 
   useEffect(() => {
@@ -65,9 +59,11 @@ export function HeroSlider({ slides, label, goTo, className }: { slides: HeroSli
       aria-roledescription="carousel"
       aria-label={label}
       className={cn("relative isolate overflow-hidden bg-brand-950", className)}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
-      onFocus={() => setFocus(true)}
+      // Only a real mouse pauses: on phones a tap fires mouseenter with no mouseleave, which froze the slider.
+      onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && setHover(false)}
+      // Only keyboard focus pauses; a tap on a dot also focuses it, and that must not stop the autoplay.
+      onFocus={(e) => (e.target as Element).matches(":focus-visible") && setFocus(true)}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocus(false);
       }}
@@ -94,7 +90,7 @@ export function HeroSlider({ slides, label, goTo, className }: { slides: HeroSli
             inert={i !== index}
             data-active={i === index}
             className={cn(
-              "group/slide col-start-1 row-start-1 transition-opacity duration-1000 ease-out motion-reduce:transition-none",
+              "group/slide col-start-1 row-start-1 transition-opacity duration-1000 ease-out",
               i === index ? "z-10 opacity-100" : "z-0 opacity-0",
             )}
           >
