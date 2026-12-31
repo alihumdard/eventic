@@ -73,6 +73,18 @@ export function OrderSuccess({ reference, accessKey }: { reference: string; acce
 
   const paid = order?.status === "paid";
 
+  // Back from the provider's page (Wave) before its callback arrived: ask again until it is decided.
+  const pending = order?.status === "pending";
+  useEffect(() => {
+    if (!pending) return;
+    const id = window.setInterval(() => {
+      api<{ data: Order }>(`/orders/${encodeURIComponent(reference)}?key=${encodeURIComponent(accessKey)}`, { locale })
+        .then((r) => setOrder(r.data))
+        .catch(() => {});
+    }, 4000);
+    return () => window.clearInterval(id);
+  }, [pending, reference, accessKey, locale]);
+
   async function resendEmail() {
     if (!order) return;
     setResend({ busy: true });

@@ -17,6 +17,7 @@ import {
   Minus,
   Plus,
   ShieldCheck,
+  Smartphone,
   Ticket,
   Timer,
 } from "lucide-react";
@@ -54,6 +55,10 @@ type Order = {
   total: number;
   seconds_left: number;
   sandbox: boolean;
+  /** Latest payment attempt: "pending" while the buyer approves it on the phone. */
+  payment: { provider: string; reference: string; status: string; phone: string | null; redirect_url: string | null; failed: boolean } | null;
+  /** Providers the API can use now; the others show as "coming soon". */
+  providers: { key: string; available: boolean }[];
 };
 type Saved = { token?: string; ref?: string; key?: string };
 type Errors = Partial<Record<"items" | "name" | "email" | "phone" | "provider" | "payPhone" | "general", string>>;
@@ -85,6 +90,8 @@ export function Checkout({ event, initialTicket, initialQty }: { event: EventSum
   const [errors, setErrors] = useState<Errors>({});
   const [busy, setBusy] = useState<"" | "reserve" | "order" | "pay">("");
   const [resuming, setResuming] = useState(true);
+  // While a payment waits for the buyer's approval, they may still switch to another method.
+  const [changing, setChanging] = useState(false);
 
   const save = useCallback((s: Saved | null) => {
     if (s) sessionStorage.setItem(storageKey, JSON.stringify(s));
@@ -118,7 +125,8 @@ export function Checkout({ event, initialTicket, initialQty }: { event: EventSum
             setQtyFrom(r.items);
             setOrder(o);
             setBuyer(o.buyer);
-            setPayPhone(o.buyer.phone);
+            setPayPhone(o.payment?.phone ?? o.buyer.phone);
+            if (o.payment) setProvider(o.payment.provider);
             setDeadline(Date.now() + o.seconds_left * 1000);
             setStep(3);
             return;
@@ -155,6 +163,26 @@ export function Checkout({ event, initialTicket, initialQty }: { event: EventSum
   }, [deadline]);
   const secondsLeft = deadline ? Math.max(0, Math.round((deadline - now) / 1000)) : null;
   const expired = step > 1 && secondsLeft === 0;
+  const waiting = step === 3 && order?.payment?.status === "pending" && order.status === "pending";
+
+  // Payment approved on the phone: the API learns it from the provider's callback (or by asking it),
+  // and this page asks the API every 3 seconds until the order is paid or the payment fails.
+  useEffect(() => {
+    if (!waiting || !order) return;
+    const { reference, key } = order;
+    const id = window.setInterval(async () => {
+      try {
+        const o = (await api<{ data: Order }>(`/orders/${reference}?key=${key}`, { locale })).data;
+        if (o.status === "paid") return goSuccess(o);
+        setOrder(o);
+        if (o.payment?.failed) setErrors({ general: t("payFailed") });
+      } catch { /* network hiccup: try again on the next tick */ }
+    }, 3000);
+    return () => window.clearInterval(id);
+  }, [waiting, order?.reference, order?.payment?.reference]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const available = (key: string) => order?.providers?.find((p) => p.key === key)?.available ?? true;
+  const providerName = (key?: string) => PAYMENT_PROVIDERS.find((p) => p.key === key)?.label ?? key ?? "";
 
   const count = Object.values(qty).reduce((a, b) => a + b, 0);
   const localLines: Line[] = categories
@@ -237,7 +265,7 @@ export function Checkout({ event, initialTicket, initialQty }: { event: EventSum
   async function pay(ev: React.FormEvent) {
     ev.preventDefault();
     const err: Errors = {};
-    if (!provider) err.provider = t("errProvider");
+    if (!provider || !available(provider)) err.provider = t("errProvider");
     if (!PHONE.test(payPhone.trim())) err.payPhone = t("errPhone");
     setErrors(err);
     if (Object.keys(err).length || !order) return;
@@ -250,6 +278,10 @@ export function Checkout({ event, initialTicket, initialQty }: { event: EventSum
       })).data;
       if (o.status === "paid") return goSuccess(o);
       setOrder(o);
+      setChanging(false);
+      if (o.payment?.failed) setErrors({ general: t("payFailed") });
+      // Wave: the buyer approves on Wave's page (or app), which brings them back to the confirmation page.
+      else if (o.payment?.status === "pending" && o.payment.redirect_url) window.location.assign(o.payment.redirect_url);
     } catch (e) {
       setErrors(apiErrors(e, { provider: "provider", phone: "payPhone" }));
     } finally {
@@ -437,7 +469,35 @@ export function Checkout({ event, initialTicket, initialQty }: { event: EventSum
             </form>
           )}
 
-          {step === 3 && order && (
+          {step === 3 && order && waiting && !changing && (
+            <div role="status" aria-live="polite" className="text-center sm:py-4">
+              <span className="relative mx-auto flex size-20 items-center justify-center rounded-full bg-brand-50">
+                <span className="absolute inset-0 rounded-full border-4 border-brand-100 border-t-brand-600 motion-safe:animate-spin" aria-hidden />
+                <Smartphone className="size-9 text-brand-700" aria-hidden />
+              </span>
+              <h2 className="mt-5 text-lg font-bold text-ink-900">{t("waitTitle", { provider: providerName(order.payment?.provider) })}</h2>
+              <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-600">
+                {order.payment?.redirect_url ? t("waitTextRedirect", { provider: providerName(order.payment?.provider) }) : t("waitText", { phone: order.payment?.phone ?? "" })}
+              </p>
+              {order.sandbox && (
+                <p className="mx-auto mt-4 max-w-md rounded-xl border border-brand-100 bg-brand-50 px-4 py-3 text-sm text-brand-800">{t("sandbox")}</p>
+              )}
+              <p className="mt-4 flex items-center justify-center gap-2 text-sm font-medium text-brand-700">
+                <Loader2 className="size-4 animate-spin" aria-hidden />
+                {t("waitChecking")}
+              </p>
+              <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                {order.payment?.redirect_url && (
+                  <a href={order.payment.redirect_url} className="inline-flex h-11 items-center justify-center rounded-xl bg-brand-600 px-5 text-sm font-semibold text-white hover:bg-brand-700">
+                    {t("waitOpen", { provider: providerName(order.payment?.provider) })}
+                  </a>
+                )}
+                <Button type="button" variant="ghost" onClick={() => { setChanging(true); setErrors({}); }}>{t("waitChange")}</Button>
+              </div>
+            </div>
+          )}
+
+          {step === 3 && order && (!waiting || changing) && (
             <form onSubmit={pay} noValidate>
               <h2 className="text-lg font-bold text-ink-900">{t("payment")}</h2>
               <p className="mt-1 text-sm text-ink-500">{t("paymentSub")}</p>
@@ -447,12 +507,14 @@ export function Checkout({ event, initialTicket, initialQty }: { event: EventSum
               <fieldset className="mt-5">
                 <legend className="sr-only">{t("payment")}</legend>
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  {PAYMENT_PROVIDERS.map((p) => (
+                  {PAYMENT_PROVIDERS.map((p) => {
+                    const on = available(p.key);
+                    return (
                     <label
                       key={p.key}
                       className={cn(
-                        "relative flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 bg-white p-3 transition-colors",
-                        provider === p.key ? "border-brand-600 ring-4 ring-brand-100" : "border-ink-100 hover:border-brand-300",
+                        "relative flex flex-col items-center gap-2 rounded-xl border-2 bg-white p-3 transition-colors",
+                        !on ? "cursor-not-allowed border-ink-100 opacity-55 grayscale" : provider === p.key ? "cursor-pointer border-brand-600 ring-4 ring-brand-100" : "cursor-pointer border-ink-100 hover:border-brand-300",
                       )}
                     >
                       <input
@@ -460,9 +522,13 @@ export function Checkout({ event, initialTicket, initialQty }: { event: EventSum
                         name="provider"
                         value={p.key}
                         checked={provider === p.key}
+                        disabled={!on}
                         onChange={() => { setProvider(p.key); setErrors((x) => ({ ...x, provider: undefined })); }}
                         className="sr-only"
                       />
+                      {!on && (
+                        <span className="absolute right-1.5 top-1.5 rounded-full bg-ink-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-ink-600">{t("soon")}</span>
+                      )}
                       {provider === p.key && (
                         <span className="absolute right-2 top-2 flex size-5 items-center justify-center rounded-full bg-brand-600 text-white">
                           <Check className="size-3" aria-hidden />
@@ -473,7 +539,8 @@ export function Checkout({ event, initialTicket, initialQty }: { event: EventSum
                       </span>
                       <span className="text-sm font-semibold text-ink-800">{p.label}</span>
                     </label>
-                  ))}
+                    );
+                  })}
                 </div>
                 {errors.provider && <p className="mt-2 text-sm font-medium text-red-600">{errors.provider}</p>}
               </fieldset>
