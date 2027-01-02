@@ -39,6 +39,7 @@ import { homeForRole, useAuth } from "@/lib/auth";
 import { cn } from "@/lib/cn";
 import type { Role } from "@/lib/types";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
+import { InstallButton } from "@/components/pwa/InstallButton";
 import { Logo } from "@/components/layout/Logo";
 
 type NavLeaf = { href: string; label: string; icon: LucideIcon; exact?: boolean; match?: (path: string) => boolean };
@@ -319,12 +320,16 @@ export function DashboardShell({
         <SectionSearch items={leaves} />
 
         <div className="ml-auto flex items-center gap-2 sm:gap-3">
+          <InstallButton />
           <LanguageSwitcher />
           <UserMenu name={user.name} role={t(`role.${user.role === "super_admin" ? "admin" : user.role}`)} staff={staff} onSignOut={signOut} />
         </div>
       </header>
 
-      <main className="px-4 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-7">{children}</main>
+      <main className="px-4 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-7">
+        <InstallButton variant="banner" />
+        {children}
+      </main>
     </div>
   );
 }

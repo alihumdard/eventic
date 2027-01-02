@@ -84,13 +84,22 @@ function ScanBody() {
   }, []);
 
   useEffect(() => {
+    const pick = (list: ScanEvent[]) => {
+      setEvents(list);
+      const saved = Number(window.localStorage.getItem("eventic_scan_event"));
+      setEventId(list.find((e) => e.id === saved)?.id ?? list[0]?.id ?? null);
+    };
     api<{ data: ScanEvent[] }>("/scan", { locale })
       .then((r) => {
-        setEvents(r.data);
-        const saved = Number(window.localStorage.getItem("eventic_scan_event"));
-        setEventId(r.data.find((e) => e.id === saved)?.id ?? r.data[0]?.id ?? null);
+        window.localStorage.setItem("eventic_scan_events", JSON.stringify(r.data));
+        pick(r.data);
       })
-      .catch((e) => setError(e instanceof Error ? e.message : td("retry")));
+      .catch((e) => {
+        // Opened without network (installed app at the gate): use the last list.
+        const cached = e instanceof ApiError ? null : (JSON.parse(window.localStorage.getItem("eventic_scan_events") ?? "null") as ScanEvent[] | null);
+        if (cached) pick(cached);
+        else setError(e instanceof Error ? e.message : td("retry"));
+      });
   }, [locale, td]);
 
   const refresh = useCallback(async () => {

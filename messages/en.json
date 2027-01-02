@@ -11,7 +11,17 @@
     "save": "Save",
     "cancel": "Cancel",
     "currency": "FCFA",
-    "comingSoon": "Coming soon"
+    "comingSoon": "Coming soon",
+    "pwa": {
+      "install": "Install the app",
+      "installShort": "Install",
+      "hint": "Install EvenTIC on this device; the scanner also works offline",
+      "iosTitle": "Install EvenTIC on iPhone",
+      "iosStep1": "Tap Share in the Safari bar",
+      "iosStep2": "Choose “Add to Home Screen”",
+      "close": "Close",
+      "bannerText": "Open it from your home screen; the scanner also works offline."
+    }
   },
   "nav": {
     "home": "Home",

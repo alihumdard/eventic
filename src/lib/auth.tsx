@@ -32,6 +32,25 @@ const AuthContext = createContext<AuthState | null>(null);
 
 type TokenResponse = { token: string; user: User };
 
+// Last known user, so an installed app opened without network (the gate scanner) still knows who
+// is signed in. Only a fallback for network errors: the API still checks the token on every call.
+const USER_KEY = "eventic_user";
+function rememberUser(user: User | null) {
+  try {
+    if (user) window.localStorage.setItem(USER_KEY, JSON.stringify(user));
+    else window.localStorage.removeItem(USER_KEY);
+  } catch {
+    /* storage full or blocked */
+  }
+}
+function lastUser(): User | null {
+  try {
+    return JSON.parse(window.localStorage.getItem(USER_KEY) ?? "null") as User | null;
+  } catch {
+    return null;
+  }
+}
+
 /** Where each role lands after login (section 5 routes). */
 export function homeForRole(role: Role): string {
   switch (role) {
@@ -55,17 +74,27 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const refresh = useCallback(async () => {
     if (!getToken()) {
+      rememberUser(null);
       setUser(null);
       setLoading(false);
       return;
     }
     try {
       const res = await api<{ data: User }>("/auth/me", { locale });
+      rememberUser(res.data);
       setUser(res.data);
     } catch (e) {
-      // An expired or revoked token: forget it. Network errors keep the token.
-      if (e instanceof ApiError && e.status === 401) setToken(null);
-      setUser(null);
+      if (e instanceof ApiError) {
+        // An expired or revoked token: forget it.
+        if (e.status === 401) {
+          setToken(null);
+          rememberUser(null);
+        }
+        setUser(null);
+      } else {
+        // No network: keep the token and the last known user (offline scanning).
+        setUser(lastUser());
+      }
     } finally {
       setLoading(false);
     }
@@ -79,6 +108,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     async (email: string, password: string, remember = true) => {
       const res = await api<TokenResponse>("/auth/login", { method: "POST", body: { email, password }, locale });
       setToken(res.token, remember);
+      rememberUser(res.user);
       setUser(res.user);
       return res.user;
     },
@@ -89,6 +119,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     async (input: RegisterInput) => {
       const res = await api<TokenResponse>("/auth/register", { method: "POST", body: { ...input, locale }, locale });
       setToken(res.token);
+      rememberUser(res.user);
       setUser(res.user);
       return res.user;
     },
@@ -102,6 +133,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       // The token is dropped locally either way.
     }
     setToken(null);
+    rememberUser(null);
     setUser(null);
   }, [locale]);
 

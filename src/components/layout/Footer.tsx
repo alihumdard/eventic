@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { PaymentLogos } from "@/components/PaymentLogos";
 import { SocialLinks } from "@/components/SocialLinks";
+import { InstallButton } from "@/components/pwa/InstallButton";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { Logo } from "./Logo";
 
@@ -77,6 +78,7 @@ export async function Footer() {
             <div className="mt-4 max-w-60">
               <LanguageSwitcher variant="full" />
             </div>
+            <InstallButton variant="footer" />
           </div>
           <div className="col-span-2 md:col-span-3 lg:mt-5">
             <h3 className="font-display text-sm font-bold text-white lg:sr-only">{t("acceptedPayments")}</h3>

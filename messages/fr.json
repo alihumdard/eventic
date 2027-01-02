@@ -11,7 +11,17 @@
     "save": "Enregistrer",
     "cancel": "Annuler",
     "currency": "FCFA",
-    "comingSoon": "Bientôt disponible"
+    "comingSoon": "Bientôt disponible",
+    "pwa": {
+      "install": "Installer l'application",
+      "installShort": "Installer",
+      "hint": "Installer EvenTIC sur cet appareil, même hors ligne pour le scanner",
+      "iosTitle": "Installer EvenTIC sur l'iPhone",
+      "iosStep1": "Touchez Partager dans la barre de Safari",
+      "iosStep2": "Choisissez « Sur l'écran d'accueil »",
+      "close": "Fermer",
+      "bannerText": "Accès rapide depuis l'écran d'accueil, scanner utilisable hors ligne."
+    }
   },
   "nav": {
     "home": "Accueil",
