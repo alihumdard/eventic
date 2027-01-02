@@ -4,6 +4,7 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import {
   BadgeCheck,
+  Bell,
   BarChart3,
   CalendarDays,
   ChevronDown,
@@ -78,7 +79,7 @@ export function DashboardShell({
   children: React.ReactNode;
 }) {
   const t = useTranslations("dashboard");
-  const { user, loading, logout } = useAuth();
+  const { user, loading, logout, refresh } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
   const [drawer, setDrawer] = useState(false);
@@ -95,6 +96,13 @@ export function DashboardShell({
   }, [loading, user, allowed, pathname, router]);
 
   useEffect(() => setHidden(window.localStorage.getItem(COLLAPSE_KEY) === "1"), []);
+  // Organizers: keep the bell's unread count fresh (sales alerts arrive while the page is open).
+  const isOrganizer = user?.role === "organizer";
+  useEffect(() => {
+    if (!isOrganizer) return;
+    const id = window.setInterval(() => document.visibilityState === "visible" && refresh(), 60_000);
+    return () => window.clearInterval(id);
+  }, [isOrganizer, refresh]);
   // Close the phone drawer after navigating.
   useEffect(() => setDrawer(false), [pathname]);
 
@@ -173,6 +181,7 @@ export function DashboardShell({
       {
         label: t("nav.groups.account"),
         items: [
+          { href: "/organizer/notifications", label: t("nav.notifications"), icon: Bell },
           { href: "/organizer/profile", label: t("nav.profile"), icon: UserRound },
           { href: "/organizer/settings", label: t("nav.settings"), icon: Settings },
           { href: "/contact?subject=support#contact-form", label: t("nav.support"), icon: Headphones, exact: true },
@@ -324,6 +333,21 @@ export function DashboardShell({
 
         <div className="ml-auto flex items-center gap-2 sm:gap-3">
           <InstallButton />
+          {isOrganizer && (
+            <Link
+              href="/organizer/notifications"
+              aria-label={t("nav.notifications")}
+              title={t("nav.notifications")}
+              className="relative grid size-10 shrink-0 place-items-center rounded-lg text-ink-600 transition-colors hover:bg-brand-50 hover:text-brand-700"
+            >
+              <Bell className="size-5" aria-hidden />
+              {!!user.unread_notifications && (
+                <span className="absolute right-1 top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-red-500 px-1 text-[10px] font-bold leading-none text-white ring-2 ring-white">
+                  {user.unread_notifications > 99 ? "99+" : user.unread_notifications}
+                </span>
+              )}
+            </Link>
+          )}
           <LanguageSwitcher />
           <UserMenu name={user.name} role={t(`role.${user.role === "super_admin" ? "admin" : user.role}`)} staff={staff} onSignOut={signOut} />
         </div>

@@ -14,6 +14,7 @@ import {
   Loader2,
   Lock,
   Mail,
+  TrendingUp,
   Megaphone,
   Save,
   ShieldCheck,
@@ -37,7 +38,7 @@ export type ProfileData = {
   locale: "fr" | "en";
   avatar_url: string | null;
   email_verified: boolean;
-  notification_prefs: { event_updates: boolean; promotions: boolean };
+  notification_prefs: { event_updates: boolean; promotions: boolean; sales_alerts?: boolean };
   password_changed_at: string | null;
   can_delete: boolean;
 };
@@ -393,13 +394,18 @@ function Toggle({ checked, onChange, disabled, label }: { checked: boolean; onCh
   );
 }
 
+type PrefKey = "event_updates" | "promotions" | "sales_alerts";
+
 export function NotificationsCard({ data, onSaved }: { data: ProfileData; onSaved: (d: ProfileData) => void }) {
   const t = useTranslations("account.profile");
   const locale = useLocale();
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<Notice>(null);
 
-  async function set(key: "event_updates" | "promotions", value: boolean) {
+  const { user } = useAuth();
+  const organizer = user?.role === "organizer";
+
+  async function set(key: PrefKey, value: boolean) {
     setBusy(true);
     setNotice(null);
     try {
@@ -413,7 +419,8 @@ export function NotificationsCard({ data, onSaved }: { data: ProfileData; onSave
     }
   }
 
-  const rows: { icon: LucideIcon; label: string; hint?: string; checked: boolean; key?: "event_updates" | "promotions" }[] = [
+  const rows: { icon: LucideIcon; label: string; hint?: string; checked: boolean; key?: PrefKey }[] = [
+    ...(organizer ? [{ icon: TrendingUp, label: t("notifSales"), hint: t("notifSalesHint"), checked: data.notification_prefs.sales_alerts ?? true, key: "sales_alerts" as const }] : []),
     { icon: Mail, label: t("notifBooking"), hint: t("notifBookingHint"), checked: true },
     { icon: BellRing, label: t("notifUpdates"), checked: data.notification_prefs.event_updates, key: "event_updates" },
     { icon: Megaphone, label: t("notifPromos"), checked: data.notification_prefs.promotions, key: "promotions" },

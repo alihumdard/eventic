@@ -18,6 +18,8 @@ import {
   ShieldCheck,
   Ticket,
   Trash2,
+  TrendingUp,
+  Wallet,
   type LucideIcon,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -28,18 +30,14 @@ import { useAuth } from "@/lib/auth";
 import { cn } from "@/lib/cn";
 import heroImage from "../../../public/images/event-hero-concert.jpg";
 
-type Kind = "all" | "booking" | "event" | "promo" | "system";
+type Kind = "all" | "booking" | "event" | "promo" | "system" | "sales" | "payout";
 type Item = { id: string; kind: Exclude<Kind, "all">; title: string; body: string; url: string | null; read: boolean; created_at: string };
 type Page = { data: Item[]; meta: { current_page: number; last_page: number; total: number; counts: Record<Kind, number>; unread: number } };
 
-const KINDS: { key: Kind; icon: LucideIcon }[] = [
-  { key: "all", icon: Bell },
-  { key: "booking", icon: Ticket },
-  { key: "event", icon: CalendarDays },
-  { key: "promo", icon: Megaphone },
-  { key: "system", icon: ShieldCheck },
-];
-const ICON: Record<Item["kind"], LucideIcon> = { booking: Ticket, event: CalendarDays, promo: Megaphone, system: ShieldCheck };
+const ICON: Record<Kind, LucideIcon> = { all: Bell, booking: Ticket, event: CalendarDays, promo: Megaphone, system: ShieldCheck, sales: TrendingUp, payout: Wallet };
+const BUYER_KINDS: Kind[] = ["all", "booking", "event", "promo", "system"];
+/** Organizers: sales alerts and payout decisions first. */
+export const ORGANIZER_KINDS: Kind[] = ["all", "sales", "payout", "event", "system"];
 
 function timeAgo(iso: string, locale: string, justNow: string) {
   const s = Math.round((Date.now() - new Date(iso).getTime()) / 1000);
@@ -51,7 +49,7 @@ function timeAgo(iso: string, locale: string, justNow: string) {
   return new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric", timeZone: "Africa/Niamey" }).format(new Date(iso));
 }
 
-export function Notifications() {
+export function Notifications({ kinds = BUYER_KINDS, organizer = false }: { kinds?: Kind[]; organizer?: boolean }) {
   const t = useTranslations("account.notifications");
   const locale = useLocale();
   const { refresh } = useAuth();
@@ -106,11 +104,11 @@ export function Notifications() {
         <Image src={heroImage} alt="" priority placeholder="blur" fill sizes="(min-width: 1024px) 900px, 100vw" className="-z-10 object-cover object-[70%_center]" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-950 from-25% via-brand-950/75 to-brand-950/20" aria-hidden />
         <h1 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">{t("title")}</h1>
-        <p className="mt-2 max-w-lg text-brand-100">{t("sub")}</p>
+        <p className="mt-2 max-w-lg text-brand-100">{t(organizer ? "subOrganizer" : "sub")}</p>
       </section>
 
       <div role="tablist" className="flex gap-1 overflow-x-auto rounded-2xl border border-ink-100 bg-white p-1.5 shadow-sm">
-        {KINDS.map(({ key, icon: Icon }) => (
+        {kinds.map((key) => { const Icon = ICON[key]; return (
           <button
             key={key}
             type="button"
@@ -128,7 +126,7 @@ export function Notifications() {
               <span className={cn("rounded-full px-1.5 text-xs tabular-nums", kind === key ? "bg-white/20" : "bg-ink-100 text-ink-600")}>{data.meta.counts[key]}</span>
             )}
           </button>
-        ))}
+        ); })}
       </div>
 
       <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
@@ -159,7 +157,7 @@ export function Notifications() {
             <div className="px-4 py-12 text-center">
               <Bell className="mx-auto size-10 text-brand-300" aria-hidden />
               <p className="mt-3 font-semibold text-ink-800">{t(`empty.${kind}`)}</p>
-              <p className="mx-auto mt-1 max-w-sm text-sm text-ink-500">{t("emptyHint")}</p>
+              <p className="mx-auto mt-1 max-w-sm text-sm text-ink-500">{t(organizer ? "emptyHintOrganizer" : "emptyHint")}</p>
             </div>
           ) : (
             <ul className={cn("mt-3 space-y-2 transition-opacity", loading && "opacity-60")}>

@@ -92,6 +92,11 @@ function OrdersBody() {
   const [filters, setFilters] = useState<Filters>(EMPTY);
   const [q, setQ] = useState("");
   const [query, setQuery] = useState("");
+  // A sales alert links here with ?q=ORDER-REF.
+  useEffect(() => {
+    const ref = new URLSearchParams(window.location.search).get("q");
+    if (ref) setQ(ref);
+  }, []);
   const [page, setPage] = useState(1);
   const [data, setData] = useState<ListResponse | null>(null);
   const [loading, setLoading] = useState(true);

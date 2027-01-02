@@ -827,6 +827,7 @@
       "attendees": "Participants",
       "payouts": "Paiements et revenus",
       "reports": "Rapports et statistiques",
+      "notifications": "Notifications",
       "profile": "Profil organisateur",
       "settings": "Paramètres",
       "logout": "Se déconnecter",
@@ -2893,7 +2894,9 @@
       "deleteSure": "Supprimer définitivement votre compte ?",
       "deleteOrganizer": "Un compte organisateur se supprime avec l’aide du support.",
       "contactSupport": "Contacter le support",
-      "error": "Une erreur est survenue. Réessayez."
+      "error": "Une erreur est survenue. Réessayez.",
+      "notifSales": "Alertes de ventes par e-mail",
+      "notifSalesHint": "À 50 %, 80 % et 100 % de billets vendus, et quand une catégorie est complète."
     },
     "notifications": {
       "meta": "Notifications",
@@ -2904,7 +2907,9 @@
         "booking": "Réservations",
         "event": "Événements",
         "promo": "Offres",
-        "system": "Compte"
+        "system": "Compte",
+        "sales": "Ventes",
+        "payout": "Retraits"
       },
       "list": "Vos notifications",
       "markAll": "Tout marquer comme lu",
@@ -2918,7 +2923,9 @@
         "booking": "Aucune notification de réservation.",
         "event": "Aucune notification d’événement.",
         "promo": "Aucune offre pour le moment.",
-        "system": "Aucune notification de compte."
+        "system": "Aucune notification de compte.",
+        "sales": "Aucune alerte de vente pour le moment.",
+        "payout": "Aucune notification de retrait."
       },
       "emptyHint": "Vous serez prévenu ici de vos réservations, des rappels d’événements et de l’activité de votre compte.",
       "justNow": "À l’instant",
@@ -2926,7 +2933,9 @@
       "retry": "Réessayer",
       "prev": "Précédent",
       "next": "Suivant",
-      "page": "Page {page} sur {last}"
+      "page": "Page {page} sur {last}",
+      "subOrganizer": "Vos ventes, vos retraits et l’activité de votre compte.",
+      "emptyHintOrganizer": "Vous serez prévenu ici de chaque vente en ligne, des paliers de 50 %, 80 % et 100 % de billets vendus et des décisions sur vos retraits."
     }
   },
   "legal": {

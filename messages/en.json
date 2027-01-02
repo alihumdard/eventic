@@ -827,6 +827,7 @@
       "attendees": "Attendees",
       "payouts": "Payouts & earnings",
       "reports": "Reports & analytics",
+      "notifications": "Notifications",
       "profile": "Organizer profile",
       "settings": "Settings",
       "logout": "Log out",
@@ -2893,7 +2894,9 @@
       "deleteSure": "Delete your account for good?",
       "deleteOrganizer": "An organizer account is deleted with the help of support.",
       "contactSupport": "Contact support",
-      "error": "Something went wrong. Please try again."
+      "error": "Something went wrong. Please try again.",
+      "notifSales": "Sales alerts by e-mail",
+      "notifSalesHint": "At 50%, 80% and 100% of tickets sold, and when a category sells out."
     },
     "notifications": {
       "meta": "Notifications",
@@ -2904,7 +2907,9 @@
         "booking": "Bookings",
         "event": "Events",
         "promo": "Offers",
-        "system": "Account"
+        "system": "Account",
+        "sales": "Sales",
+        "payout": "Payouts"
       },
       "list": "Your notifications",
       "markAll": "Mark all as read",
@@ -2918,7 +2923,9 @@
         "booking": "No booking notifications.",
         "event": "No event notifications.",
         "promo": "No offers yet.",
-        "system": "No account notifications."
+        "system": "No account notifications.",
+        "sales": "No sales alerts yet.",
+        "payout": "No payout notifications."
       },
       "emptyHint": "You will be told here about your bookings, event reminders and account activity.",
       "justNow": "Just now",
@@ -2926,7 +2933,9 @@
       "retry": "Try again",
       "prev": "Previous",
       "next": "Next",
-      "page": "Page {page} of {last}"
+      "page": "Page {page} of {last}",
+      "subOrganizer": "Your sales, your payouts and your account activity.",
+      "emptyHintOrganizer": "You will be told here of each online sale, of the 50%, 80% and 100% sold steps, and of the decisions on your payouts."
     }
   },
   "legal": {
