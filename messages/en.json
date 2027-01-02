@@ -1376,9 +1376,6 @@
       "emptyText": "Orders for your published events will show here from the first sale.",
       "emptyFilter": "No bookings match these filters",
       "showing": "{from}–{to} of {total} bookings",
-      "prev": "Previous page",
-      "next": "Next page",
-      "page": "Page {n}",
       "detail": {
         "title": "Order details",
         "none": "Select an order.",
@@ -1428,6 +1425,108 @@
         "Filter by event and ticket type to prepare check-in.",
         "Export to CSV for your accounts (opens in Excel).",
         "A pending order confirms itself as soon as the buyer approves the payment."
+      ]
+    },
+    "list": {
+      "prev": "Previous page",
+      "next": "Next page",
+      "page": "Page {n}"
+    },
+    "attendees": {
+      "meta": "Attendees",
+      "crumb": "Attendees",
+      "title": "Attendees",
+      "sub": "Track your attendees, their check-ins and the details of every ticket.",
+      "stats": {
+        "total": "Attendees",
+        "checkedIn": "Checked in",
+        "notChecked": "Not checked in",
+        "void": "Void",
+        "events": "{count, plural, one {Event} other {Events}}"
+      },
+      "filters": {
+        "event": "Event",
+        "allEvents": "All events",
+        "ticket": "Ticket type",
+        "allTickets": "All tickets",
+        "pickEvent": "Tickets: choose an event",
+        "status": "Check-in",
+        "allStatus": "All statuses",
+        "period": "Bought between",
+        "from": "From",
+        "to": "To"
+      },
+      "search": "Name, email, phone, ticket code or order no.…",
+      "export": "Export list (CSV)",
+      "exportError": "The export could not be downloaded. Please try again.",
+      "fileName": "attendees",
+      "clear": "Clear filters",
+      "cols": {
+        "attendee": "Attendee",
+        "event": "Event",
+        "ticket": "Ticket",
+        "order": "Order",
+        "checkin": "Check-in",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "status": {
+        "checked_in": "Checked in",
+        "not_checked": "Not checked in",
+        "void": "Void"
+      },
+      "channel": {
+        "online": "online",
+        "pos": "box office"
+      },
+      "seat": "Seat {seat}",
+      "view": "View {name}",
+      "qr": "QR code of {name}",
+      "checkedAt": "Checked in on {time}",
+      "empty": "No attendees yet",
+      "emptyText": "Every paid ticket adds an attendee here.",
+      "emptyFilter": "No attendees match these filters",
+      "showing": "{from}–{to} of {total} attendees",
+      "detail": {
+        "title": "Attendee details",
+        "none": "Select an attendee.",
+        "error": "This attendee could not be loaded.",
+        "order": "Order",
+        "event": "Event",
+        "ticket": "Ticket",
+        "email": "Email",
+        "phone": "Phone",
+        "bought": "Bought on",
+        "checkin": "Check-in",
+        "notYet": "Not checked in yet",
+        "full": "View full details",
+        "close": "Close",
+        "qrAlt": "QR code of ticket {code}",
+        "pdf": "Open ticket (PDF)",
+        "resend": "Resend by email",
+        "resendError": "The email could not be resent. Please try again later.",
+        "scans": "Scan history",
+        "noScans": "This ticket has not been scanned yet.",
+        "offline": "offline"
+      },
+      "scan": {
+        "valid": "Valid",
+        "already_used": "Already used",
+        "invalid": "Invalid",
+        "void": "Void",
+        "wrong_event": "Other event"
+      },
+      "summary": {
+        "title": "Check-in summary",
+        "rate": "checked in",
+        "total": "Total",
+        "note": "Rate based on valid tickets. Check-ins are recorded by the scanner at the entrance."
+      },
+      "tips": "Tips",
+      "tipsList": [
+        "Scanning QR codes at the entrance updates this list automatically.",
+        "Export the list to CSV for a paper backup check.",
+        "Filter by event and ticket type (e.g. VIP)."
       ]
     }
   },

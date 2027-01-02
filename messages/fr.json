@@ -1376,9 +1376,6 @@
       "emptyText": "Les commandes de vos événements publiés apparaîtront ici dès la première vente.",
       "emptyFilter": "Aucune réservation ne correspond à ces filtres",
       "showing": "{from}–{to} sur {total} réservations",
-      "prev": "Page précédente",
-      "next": "Page suivante",
-      "page": "Page {n}",
       "detail": {
         "title": "Détails de la commande",
         "none": "Sélectionnez une commande.",
@@ -1428,6 +1425,108 @@
         "Filtrez par événement et par type de billet pour préparer l'accueil.",
         "Exportez en CSV pour votre comptabilité (s'ouvre dans Excel).",
         "Une commande en attente se confirme toute seule dès que l'acheteur valide le paiement."
+      ]
+    },
+    "list": {
+      "prev": "Page précédente",
+      "next": "Page suivante",
+      "page": "Page {n}"
+    },
+    "attendees": {
+      "meta": "Participants",
+      "crumb": "Participants",
+      "title": "Participants",
+      "sub": "Suivez vos participants, leurs entrées et le détail de chaque billet.",
+      "stats": {
+        "total": "Participants",
+        "checkedIn": "Entrés",
+        "notChecked": "Pas encore entrés",
+        "void": "Annulés",
+        "events": "{count, plural, one {Événement} other {Événements}}"
+      },
+      "filters": {
+        "event": "Événement",
+        "allEvents": "Tous les événements",
+        "ticket": "Type de billet",
+        "allTickets": "Tous les billets",
+        "pickEvent": "Billets : choisissez un événement",
+        "status": "Entrée",
+        "allStatus": "Tous les statuts",
+        "period": "Achetés entre",
+        "from": "Du",
+        "to": "Au"
+      },
+      "search": "Nom, e-mail, téléphone, code billet ou n° de commande…",
+      "export": "Exporter la liste (CSV)",
+      "exportError": "L'export n'a pas pu être téléchargé. Réessayez.",
+      "fileName": "participants",
+      "clear": "Effacer les filtres",
+      "cols": {
+        "attendee": "Participant",
+        "event": "Événement",
+        "ticket": "Billet",
+        "order": "Commande",
+        "checkin": "Entrée",
+        "status": "Statut",
+        "actions": "Actions"
+      },
+      "status": {
+        "checked_in": "Entré",
+        "not_checked": "Pas encore entré",
+        "void": "Annulé"
+      },
+      "channel": {
+        "online": "en ligne",
+        "pos": "guichet"
+      },
+      "seat": "Place {seat}",
+      "view": "Voir {name}",
+      "qr": "QR code de {name}",
+      "checkedAt": "Entré le {time}",
+      "empty": "Aucun participant pour l'instant",
+      "emptyText": "Chaque billet payé ajoute un participant ici.",
+      "emptyFilter": "Aucun participant ne correspond à ces filtres",
+      "showing": "{from}–{to} sur {total} participants",
+      "detail": {
+        "title": "Détails du participant",
+        "none": "Sélectionnez un participant.",
+        "error": "Impossible de charger ce participant.",
+        "order": "Commande",
+        "event": "Événement",
+        "ticket": "Billet",
+        "email": "E-mail",
+        "phone": "Téléphone",
+        "bought": "Acheté le",
+        "checkin": "Entrée",
+        "notYet": "Pas encore entré",
+        "full": "Voir tous les détails",
+        "close": "Fermer",
+        "qrAlt": "QR code du billet {code}",
+        "pdf": "Ouvrir le billet (PDF)",
+        "resend": "Renvoyer par e-mail",
+        "resendError": "L'e-mail n'a pas pu être renvoyé. Réessayez plus tard.",
+        "scans": "Historique des scans",
+        "noScans": "Ce billet n'a pas encore été scanné.",
+        "offline": "hors ligne"
+      },
+      "scan": {
+        "valid": "Valide",
+        "already_used": "Déjà utilisé",
+        "invalid": "Invalide",
+        "void": "Annulé",
+        "wrong_event": "Autre événement"
+      },
+      "summary": {
+        "title": "Résumé des entrées",
+        "rate": "entrés",
+        "total": "Total",
+        "note": "Taux calculé sur les billets valides. Les entrées sont enregistrées par le scanner à l'entrée."
+      },
+      "tips": "Conseils",
+      "tipsList": [
+        "Le scan des QR codes à l'entrée met cette liste à jour automatiquement.",
+        "Exportez la liste en CSV pour un contrôle papier de secours.",
+        "Filtrez par événement et par type de billet (ex. VIP)."
       ]
     }
   },

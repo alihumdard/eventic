@@ -7,7 +7,6 @@ import {
   BarChart3,
   CalendarDays,
   CheckCircle2,
-  ChevronLeft,
   ChevronRight,
   CircleX,
   Clock3,
@@ -15,7 +14,6 @@ import {
   Download,
   Eye,
   Home,
-  Lightbulb,
   Loader2,
   Search,
   Store,
@@ -30,6 +28,8 @@ import { categoryStyle } from "@/lib/event-media";
 import { formatFcfa } from "@/lib/format";
 import { PAYMENT_PROVIDERS } from "@/components/PaymentLogos";
 import { DashboardShell } from "../DashboardShell";
+import { BuyerCell, Block, DATE, Dialog, FIELD, Pagination, Select, Stat, Tips, dateTime, downloadCsv } from "../list-ui";
+import type { ListMeta } from "../list-ui";
 
 type Status = "pending" | "paid" | "failed" | "expired" | "cancelled" | "refunded";
 type Row = {
@@ -58,7 +58,7 @@ type Detail = Row & {
 type Stats = { total: number; paid: number; pending: number; cancelled: number; revenue: number; commission: number };
 type ListResponse = {
   data: Row[];
-  meta: { current_page: number; last_page: number; total: number; from: number | null; to: number | null };
+  meta: ListMeta;
   stats: Stats;
   events: { id: number; title: string; categories: { id: number; name: string }[] }[];
 };
@@ -74,18 +74,6 @@ const STATUS_STYLE: Record<Status, { cls: string; icon: LucideIcon }> = {
   cancelled: { cls: "bg-red-50 text-red-700 ring-red-200", icon: CircleX },
   refunded: { cls: "bg-sky-50 text-sky-700 ring-sky-200", icon: Coins },
 };
-
-const dateTime = (iso: string, locale: string) => {
-  const d = new Date(iso);
-  const tag = locale === "en" ? "en-GB" : "fr-FR";
-  return {
-    date: new Intl.DateTimeFormat(tag, { day: "numeric", month: "short", year: "numeric", timeZone: "Africa/Niamey" }).format(d),
-    time: new Intl.DateTimeFormat(tag, { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Niamey" }).format(d),
-  };
-};
-
-const initials = (name: string) =>
-  name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("") || "?";
 
 /** Screen 28: bookings and orders of the organizer's events, with filters, details and CSV export. */
 export function OrganizerOrders() {
@@ -154,20 +142,9 @@ function OrdersBody() {
 
   async function exportCsv() {
     setExporting(true);
-    try {
-      const res = await fetch(`${API_URL}/organizer/orders/export?${params()}`, {
-        headers: { Authorization: `Bearer ${getToken() ?? ""}`, "X-Locale": locale },
-      });
-      if (!res.ok) throw new Error(String(res.status));
-      const url = URL.createObjectURL(await res.blob());
-      const a = Object.assign(document.createElement("a"), { href: url, download: `eventic-${t("fileName")}-${new Date().toISOString().slice(0, 10)}.csv` });
-      a.click();
-      URL.revokeObjectURL(url);
-    } catch {
-      setError(t("exportError"));
-    } finally {
-      setExporting(false);
-    }
+    const ok = await downloadCsv(`${API_URL}/organizer/orders/export?${params()}`, getToken(), locale, `eventic-${t("fileName")}-${new Date().toISOString().slice(0, 10)}.csv`);
+    if (!ok) setError(t("exportError"));
+    setExporting(false);
   }
 
   const nf = (n: number) => n.toLocaleString(locale === "en" ? "en-US" : "fr-FR");
@@ -339,7 +316,7 @@ function OrdersBody() {
                             )}
                           </td>
                           <td className="px-3 py-3">
-                            <BuyerCell buyer={r.buyer} />
+                            <BuyerCell name={r.buyer.name} line={r.buyer.email ?? r.buyer.phone} />
                           </td>
                           <td className="px-3 py-3">
                             <EventCell row={r} />
@@ -382,7 +359,7 @@ function OrdersBody() {
                     <li key={r.reference}>
                       <button type="button" onClick={() => open(r.reference)} className="block w-full p-4 text-left transition-colors hover:bg-brand-50/40">
                         <div className="flex items-start justify-between gap-3">
-                          <BuyerCell buyer={r.buyer} />
+                          <BuyerCell name={r.buyer.name} line={r.buyer.email ?? r.buyer.phone} />
                           <StatusBadge status={r.status} />
                         </div>
                         <p className="mt-2.5 line-clamp-1 text-sm font-semibold text-ink-900">{r.event.title}</p>
@@ -396,29 +373,7 @@ function OrdersBody() {
                 })}
               </ul>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ink-100 px-5 py-3.5 text-sm">
-                <p className="text-ink-500">{t("showing", { from: data.meta.from ?? 0, to: data.meta.to ?? 0, total: data.meta.total })}</p>
-                {data.meta.last_page > 1 && (
-                  <div className="flex items-center gap-1.5">
-                    <PageBtn label={t("prev")} disabled={page <= 1} onClick={() => setPage(page - 1)}>
-                      <ChevronLeft className="size-4" aria-hidden />
-                    </PageBtn>
-                    {Array.from({ length: data.meta.last_page }, (_, i) => i + 1)
-                      .filter((n) => n === 1 || n === data.meta.last_page || Math.abs(n - page) <= 1)
-                      .map((n, i, arr) => (
-                        <span key={n} className="flex items-center gap-1.5">
-                          {i > 0 && n - arr[i - 1]! > 1 && <span className="px-1 text-ink-400">…</span>}
-                          <PageBtn label={t("page", { n })} on={n === page} onClick={() => setPage(n)}>
-                            {n}
-                          </PageBtn>
-                        </span>
-                      ))}
-                    <PageBtn label={t("next")} disabled={page >= data.meta.last_page} onClick={() => setPage(page + 1)}>
-                      <ChevronRight className="size-4" aria-hidden />
-                    </PageBtn>
-                  </div>
-                )}
-              </div>
+              <Pagination meta={data.meta} page={page} setPage={setPage} showing={t("showing", { from: data.meta.from ?? 0, to: data.meta.to ?? 0, total: data.meta.total })} />
             </>
           )}
           {loading && data && (
@@ -443,74 +398,9 @@ function OrdersBody() {
 
       <div className="2xl:hidden">{s && <Analytics stats={s} />}</div>
 
-      <section className="flex flex-col gap-3 rounded-2xl bg-brand-50/70 p-5 ring-1 ring-brand-100 lg:flex-row lg:items-center lg:gap-6">
-        <h2 className="flex shrink-0 items-center gap-2 font-display text-base font-extrabold text-brand-800">
-          <Lightbulb className="size-5 text-amber-500" aria-hidden />
-          {t("tips")}
-        </h2>
-        <ul className="grid flex-1 gap-2 text-sm text-ink-700 md:grid-cols-3">
-          {(t.raw("tipsList") as string[]).map((tip) => (
-            <li key={tip} className="flex gap-2">
-              <span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand-500" aria-hidden />
-              {tip}
-            </li>
-          ))}
-        </ul>
-      </section>
+      <Tips title={t("tips")} tips={t.raw("tipsList") as string[]} />
 
       {detailOpen && selected && <OrderDialog reference={selected} onClose={() => setDetailOpen(false)} />}
-    </div>
-  );
-}
-
-const DATE =
-  "h-10 rounded-xl border border-ink-200 bg-white px-3 text-sm text-ink-900 outline-none transition-colors hover:border-ink-300 focus:border-brand-500 focus:ring-4 focus:ring-brand-100";
-
-const FIELD =
-  "h-11 w-full rounded-xl border border-ink-200 bg-white px-3.5 text-sm text-ink-900 outline-none transition-colors placeholder:text-ink-400 hover:border-ink-300 focus:border-brand-500 focus:ring-4 focus:ring-brand-100 disabled:bg-ink-50 disabled:text-ink-400";
-
-function Select({ label, value, onChange, disabled, children }: { label: string; value: string; onChange: (v: string) => void; disabled?: boolean; children: React.ReactNode }) {
-  return (
-    <label className="block min-w-0">
-      <span className="sr-only">{label}</span>
-      <select value={value} onChange={(e) => onChange(e.target.value)} disabled={disabled} className={cn(FIELD, "truncate pr-8")}>
-        {children}
-      </select>
-    </label>
-  );
-}
-
-const TONES = {
-  brand: "bg-brand-50 text-brand-600",
-  emerald: "bg-emerald-50 text-emerald-600",
-  amber: "bg-amber-50 text-amber-600",
-  red: "bg-red-50 text-red-600",
-};
-
-function Stat({ icon: Icon, tone, value, label, hint, className }: { icon: LucideIcon; tone: keyof typeof TONES; value: string; label: string; hint?: string; className?: string }) {
-  return (
-    <div className={cn("flex items-center gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-ink-100", className)} title={hint}>
-      <span className={cn("grid size-11 shrink-0 place-items-center rounded-xl", TONES[tone])}>
-        <Icon className="size-5" aria-hidden />
-      </span>
-      <div className="min-w-0">
-        <p className="truncate font-display text-xl font-extrabold tabular-nums text-ink-900">{value}</p>
-        <p className="text-xs leading-tight text-ink-500">{label}</p>
-      </div>
-    </div>
-  );
-}
-
-function BuyerCell({ buyer }: { buyer: Row["buyer"] }) {
-  return (
-    <div className="flex min-w-0 items-center gap-2.5">
-      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-brand-100 text-xs font-bold text-brand-700" aria-hidden>
-        {initials(buyer.name)}
-      </span>
-      <div className="min-w-0">
-        <p className="truncate font-semibold text-ink-900">{buyer.name}</p>
-        <p className="truncate text-xs text-ink-500">{buyer.email ?? buyer.phone ?? ""}</p>
-      </div>
     </div>
   );
 }
@@ -542,24 +432,6 @@ function StatusBadge({ status }: { status: Status }) {
       <Icon className="size-3.5" aria-hidden />
       {t(status)}
     </span>
-  );
-}
-
-function PageBtn({ label, on, disabled, onClick, children }: { label: string; on?: boolean; disabled?: boolean; onClick: () => void; children: React.ReactNode }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      aria-label={label}
-      aria-current={on ? "page" : undefined}
-      className={cn(
-        "grid size-9 place-items-center rounded-lg text-sm font-semibold tabular-nums transition-colors disabled:opacity-40",
-        on ? "bg-brand-600 text-white" : "text-ink-700 ring-1 ring-ink-200 hover:bg-brand-50 hover:text-brand-700",
-      )}
-    >
-      {children}
-    </button>
   );
 }
 
@@ -691,9 +563,7 @@ function OrderDialog({ reference, onClose }: { reference: string; onClose: () =>
   const provider = (key: string) => (key === "cash" ? tp("cash") : PAYMENT_PROVIDERS.find((p) => p.key === key)?.label ?? key);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="order-title">
-      <div className="absolute inset-0 bg-black/50 backdrop-blur-[2px]" onClick={onClose} aria-hidden />
-      <div className="relative max-h-[92svh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl">
+    <Dialog labelledBy="order-title" onClose={onClose}>
         <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-ink-100 bg-white px-5 py-4 sm:px-6">
           <div className="min-w-0">
             <h2 id="order-title" className="font-display text-lg font-extrabold text-ink-900">
@@ -799,17 +669,7 @@ function OrderDialog({ reference, onClose }: { reference: string; onClose: () =>
             )}
           </div>
         )}
-      </div>
-    </div>
-  );
-}
-
-function Block({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section className="rounded-2xl p-4 text-sm ring-1 ring-ink-100">
-      <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-500">{title}</h3>
-      {children}
-    </section>
+    </Dialog>
   );
 }
 
