@@ -1392,7 +1392,7 @@
         "money": "Amounts",
         "subtotal": "Tickets",
         "fee": "Service fee",
-        "commission": "EvenTIC commission ({rate}%)",
+        "commission": "Commission ({rate}%)",
         "net": "Net for you",
         "lines": "Breakdown",
         "ticketList": "{count, plural, one {# ticket} other {# tickets}}",
@@ -1528,6 +1528,94 @@
         "Export the list to CSV for a paper backup check.",
         "Filter by event and ticket type (e.g. VIP)."
       ]
+    },
+    "payouts": {
+      "meta": "Payouts & earnings",
+      "crumb": "Payouts & earnings",
+      "title": "Payouts & earnings",
+      "sub": "Track your earnings, request a payout and see your payout history.",
+      "request": "Request payout",
+      "close": "Close",
+      "empty": "No paid sales yet.",
+      "error": "The request could not be sent. Please try again.",
+      "stats": {
+        "earnings": "Total earnings",
+        "earningsHint": "Paid sales minus the EvenTIC commission",
+        "paidOut": "Paid out",
+        "pending": "Pending payout",
+        "available": "Available"
+      },
+      "chart": {
+        "title": "Earnings, last 6 months",
+        "label": "Net earnings per month",
+        "net": "Net",
+        "gross": "Sales",
+        "note": "Net amounts: paid sales minus the EvenTIC commission."
+      },
+      "breakdown": {
+        "title": "Sales breakdown",
+        "sales": "Sales",
+        "net": "Your earnings",
+        "commission": "Commission ({rate}%)",
+        "channels": "By channel",
+        "online": "Online",
+        "pos": "Box office"
+      },
+      "box": {
+        "title": "Request a payout",
+        "available": "Available amount",
+        "min": "Minimum payout",
+        "method": "Payout method",
+        "noMethod": "Not chosen yet",
+        "belowMin": "Payouts are possible from {min}.",
+        "how": "The EvenTIC team checks your request, then makes the transfer. You can follow its status in the history."
+      },
+      "events": {
+        "title": "Earnings by event",
+        "event": "Event",
+        "sold": "Tickets sold",
+        "gross": "Sales",
+        "commission": "Commission",
+        "net": "Net",
+        "status": "Status"
+      },
+      "history": {
+        "title": "Payout history",
+        "empty": "No payout requests yet.",
+        "cancel": "Cancel request"
+      },
+      "status": {
+        "requested": "Pending",
+        "approved": "Approved",
+        "paid": "Paid",
+        "rejected": "Rejected",
+        "cancelled": "Cancelled"
+      },
+      "methods": {
+        "wave": "Wave",
+        "airtel": "Airtel Money",
+        "nita": "NITA",
+        "amana": "AMANA",
+        "bank": "Bank transfer"
+      },
+      "form": {
+        "title": "Request a payout",
+        "sub": "Available: {available}. Minimum: {min}.",
+        "amount": "Amount",
+        "method": "Receive with",
+        "phone": "Phone number",
+        "iban": "Account number (RIB)",
+        "name": "Account holder name",
+        "remember": "Save these details for future payouts",
+        "cancel": "Cancel",
+        "submit": "Send request"
+      },
+      "tips": {
+        "title": "Good to know",
+        "a": "Earnings only count paid orders.",
+        "b": "You can cancel a request while it is pending.",
+        "c": "Check the number and the holder's name before sending."
+      }
     }
   },
   "checkout": {

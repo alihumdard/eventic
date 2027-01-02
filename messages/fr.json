@@ -1392,7 +1392,7 @@
         "money": "Montants",
         "subtotal": "Billets",
         "fee": "Frais de service",
-        "commission": "Commission EvenTIC ({rate} %)",
+        "commission": "Commission ({rate} %)",
         "net": "Net pour vous",
         "lines": "Détail",
         "ticketList": "{count, plural, one {# billet} other {# billets}}",
@@ -1528,6 +1528,94 @@
         "Exportez la liste en CSV pour un contrôle papier de secours.",
         "Filtrez par événement et par type de billet (ex. VIP)."
       ]
+    },
+    "payouts": {
+      "meta": "Paiements et revenus",
+      "crumb": "Paiements et revenus",
+      "title": "Paiements et revenus",
+      "sub": "Suivez vos gains, demandez un virement et consultez l'historique de vos paiements.",
+      "request": "Demander un virement",
+      "close": "Fermer",
+      "empty": "Aucune vente payée pour le moment.",
+      "error": "La demande n'a pas pu être envoyée. Réessayez.",
+      "stats": {
+        "earnings": "Gains totaux",
+        "earningsHint": "Ventes payées moins la commission EvenTIC",
+        "paidOut": "Déjà versé",
+        "pending": "Virement en attente",
+        "available": "Disponible"
+      },
+      "chart": {
+        "title": "Gains des 6 derniers mois",
+        "label": "Gains nets par mois",
+        "net": "Net",
+        "gross": "Ventes",
+        "note": "Montants nets : ventes payées moins la commission EvenTIC."
+      },
+      "breakdown": {
+        "title": "Répartition des ventes",
+        "sales": "Ventes",
+        "net": "Vos gains",
+        "commission": "Commission ({rate} %)",
+        "channels": "Par canal",
+        "online": "En ligne",
+        "pos": "Guichet"
+      },
+      "box": {
+        "title": "Demander un virement",
+        "available": "Montant disponible",
+        "min": "Virement minimum",
+        "method": "Moyen de paiement",
+        "noMethod": "Pas encore choisi",
+        "belowMin": "Le virement est possible à partir de {min}.",
+        "how": "L'équipe EvenTIC vérifie votre demande puis effectue le virement. Vous voyez son statut dans l'historique."
+      },
+      "events": {
+        "title": "Gains par événement",
+        "event": "Événement",
+        "sold": "Billets vendus",
+        "gross": "Ventes",
+        "commission": "Commission",
+        "net": "Net",
+        "status": "Statut"
+      },
+      "history": {
+        "title": "Historique des virements",
+        "empty": "Aucune demande de virement pour le moment.",
+        "cancel": "Annuler la demande"
+      },
+      "status": {
+        "requested": "En attente",
+        "approved": "Validé",
+        "paid": "Versé",
+        "rejected": "Refusé",
+        "cancelled": "Annulé"
+      },
+      "methods": {
+        "wave": "Wave",
+        "airtel": "Airtel Money",
+        "nita": "NITA",
+        "amana": "AMANA",
+        "bank": "Virement bancaire"
+      },
+      "form": {
+        "title": "Demander un virement",
+        "sub": "Disponible : {available}. Minimum : {min}.",
+        "amount": "Montant",
+        "method": "Recevoir par",
+        "phone": "Numéro de téléphone",
+        "iban": "Numéro de compte (RIB)",
+        "name": "Nom du titulaire",
+        "remember": "Enregistrer ces coordonnées pour les prochains virements",
+        "cancel": "Annuler",
+        "submit": "Envoyer la demande"
+      },
+      "tips": {
+        "title": "Bon à savoir",
+        "a": "Les gains comptent uniquement les commandes payées.",
+        "b": "Vous pouvez annuler une demande tant qu'elle est en attente.",
+        "c": "Vérifiez bien le numéro et le nom du titulaire avant d'envoyer."
+      }
     }
   },
   "checkout": {
