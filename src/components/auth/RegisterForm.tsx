@@ -235,7 +235,20 @@ export function RegisterForm({ initialType = "buyer" }: { initialType?: AccountT
             aria-describedby={errors.terms ? "reg-terms-error" : undefined}
             className="mt-0.5 size-[18px] shrink-0 cursor-pointer rounded border-ink-300 accent-brand-600"
           />
-          {t("terms")}
+          <span>
+            {t.rich("terms", {
+              terms: (c) => (
+                <Link href="/legal/terms" target="_blank" className="font-semibold text-brand-700 underline-offset-2 hover:underline">
+                  {c}
+                </Link>
+              ),
+              privacy: (c) => (
+                <Link href="/legal/privacy" target="_blank" className="font-semibold text-brand-700 underline-offset-2 hover:underline">
+                  {c}
+                </Link>
+              ),
+            })}
+          </span>
         </label>
         <FieldError id="reg-terms-error" text={errors.terms} />
       </div>

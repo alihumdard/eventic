@@ -93,6 +93,14 @@ export async function Footer() {
           <p className="text-brand-200">
             © {new Date().getFullYear()} <span translate="no" className="font-semibold text-white">EvenTIC</span>. {t("rights")}
           </p>
+          <p className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-brand-200 sm:order-last">
+            <Link href="/legal/terms" className="hover:text-white">
+              {t("terms")}
+            </Link>
+            <Link href="/legal/privacy" className="hover:text-white">
+              {t("privacy")}
+            </Link>
+          </p>
           <p className="max-w-xs text-brand-300 sm:max-w-none">{t("signature")}</p>
         </div>
       </div>

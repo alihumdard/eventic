@@ -32,6 +32,7 @@ import {
   ScanLine,
   Store,
   Building2,
+  Newspaper,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
@@ -121,6 +122,7 @@ export function DashboardShell({
                   { href: "/admin/organizers", label: t("nav.adminOrganizers"), icon: Building2 },
                   { href: "/admin/events", label: t("nav.adminEvents"), icon: CalendarDays },
                   { href: "/admin/payouts", label: t("nav.adminPayouts"), icon: Wallet },
+                  { href: "/admin/content", label: t("nav.adminContent"), icon: Newspaper },
                   { href: "/admin/settings", label: t("nav.adminSettings"), icon: Settings },
                 ],
               },

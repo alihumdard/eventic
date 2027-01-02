@@ -377,6 +377,32 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
+      {/* ---- Partners (logos from Admin > Content; hidden while there are none) */}
+      {home.partners.length > 0 && (
+        <section className="border-t border-ink-100 bg-white py-10">
+          <div className="container-page">
+            <h2 className="text-center font-display text-xl font-extrabold text-ink-900">{t("ourPartners")}</h2>
+            <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
+              {home.partners.map((p) => {
+                // eslint-disable-next-line @next/next/no-img-element
+                const logo = <img src={p.logo_url} alt={p.name} title={p.name} loading="lazy" className="h-12 w-auto max-w-40 object-contain opacity-80 grayscale transition hover:opacity-100 hover:grayscale-0 sm:h-14" />;
+                return (
+                  <li key={p.name}>
+                    {p.url ? (
+                      <a href={p.url} target="_blank" rel="noopener noreferrer">
+                        {logo}
+                      </a>
+                    ) : (
+                      logo
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
+      )}
+
       {/* ---- Newsletter --------------------------------------------------- */}
       <section className="bg-brand-800">
         <div className="container-page flex flex-col gap-6 py-10 lg:flex-row lg:items-center lg:justify-between">

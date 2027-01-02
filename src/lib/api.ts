@@ -79,3 +79,23 @@ export async function upload<T>(path: string, file: File, { locale }: { locale?:
   }
   return data as T;
 }
+
+/** Posts a multipart form (fields and files). Same errors as upload(). */
+export async function sendForm<T>(path: string, form: FormData, { locale }: { locale?: string } = {}): Promise<T> {
+  const token = getToken();
+  const res = await fetch(`${API_URL}${path}`, {
+    method: "POST",
+    headers: {
+      Accept: "application/json",
+      ...(locale ? { "X-Locale": locale } : {}),
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+    body: form,
+  });
+  const data = await res.json().catch(() => null);
+  if (!res.ok) {
+    const first = data?.errors ? (Object.values(data.errors)[0] as string[] | undefined)?.[0] : undefined;
+    throw new ApiError(res.status, first ?? data?.message ?? res.statusText, data?.errors ?? {});
+  }
+  return data as T;
+}

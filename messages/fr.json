@@ -215,7 +215,8 @@
       "adAlt": "Publicité : les meilleurs forfaits internet chez Airtel, 600 Mo à 350 F pour 24 h",
       "slogan": "N°1 de la billetterie numérique",
       "logoAlt": "EvenTIC, billetterie et sécurité événementielle : 1er dans la billetterie numérique"
-    }
+    },
+    "ourPartners": "Ils nous accompagnent"
   },
   "footer": {
     "about": "Une plateforme bilingue (français / anglais) de billetterie en ligne, de vente au guichet et de contrôle d'accès sécurisé.",
@@ -231,7 +232,9 @@
     "rights": "Tous droits réservés.",
     "signature": "Une billetterie moderne pour vos concerts, conférences, festivals et plus encore.",
     "language": "Langue",
-    "acceptedPayments": "Paiements acceptés"
+    "acceptedPayments": "Paiements acceptés",
+    "terms": "Conditions d'utilisation",
+    "privacy": "Confidentialité"
   },
   "events": {
     "metaTitle": "Événements",
@@ -764,7 +767,7 @@
       "confirm": "Confirmation",
       "confirmPlaceholder": "Retapez le mot de passe",
       "mismatch": "Les mots de passe ne correspondent pas.",
-      "terms": "J'accepte les conditions d'utilisation et la politique de confidentialité.",
+      "terms": "J'accepte les <terms>conditions d'utilisation</terms> et la <privacy>politique de confidentialité</privacy>.",
       "termsRequired": "Vous devez accepter les conditions pour continuer.",
       "organizerNote": "Votre compte organisateur sera vérifié par l'équipe EvenTIC.",
       "submit": "Créer mon compte",
@@ -843,6 +846,7 @@
       "scan": "Contrôle des billets",
       "adminOrganizers": "Organisateurs",
       "adminPayouts": "Paiements organisateurs",
+      "adminContent": "Contenu",
       "adminSettings": "Réglages",
       "adminEvents": "Événements"
     },
@@ -2546,6 +2550,97 @@
         },
         "view": "Voir la page",
         "cancel": "Annuler l'événement"
+      },
+      "content": {
+        "meta": "Contenu",
+        "titleA": "Contenu du",
+        "titleB": "site",
+        "sub": "Messages reçus, logos des partenaires et pages légales.",
+        "tabs": {
+          "messages": "Messages",
+          "partners": "Partenaires",
+          "pages": "Pages légales"
+        },
+        "messages": {
+          "filters": {
+            "all": "Tous",
+            "unread": "Non lus",
+            "read": "Lus"
+          },
+          "search": "Nom, e-mail ou texte",
+          "empty": "Aucun message pour le moment.",
+          "noSubject": "Sans sujet",
+          "showing": "{from}–{to} sur {total}",
+          "received": "Reçu le {date} à {time}",
+          "close": "Fermer",
+          "from": "De",
+          "email": "E-mail",
+          "phone": "Téléphone",
+          "reply": "Répondre par e-mail",
+          "call": "Appeler",
+          "markUnread": "Marquer non lu",
+          "delete": "Supprimer",
+          "confirmDelete": "Supprimer ce message ?",
+          "yesDelete": "Oui, supprimer",
+          "no": "Non"
+        },
+        "partners": {
+          "title": "Logos des partenaires",
+          "add": "Ajouter",
+          "hint": "Ils apparaissent sur la page d'accueil, dans cet ordre. Rien ne s'affiche tant que la liste est vide.",
+          "empty": "Aucun partenaire pour le moment.",
+          "noLink": "Sans lien",
+          "up": "Monter",
+          "down": "Descendre",
+          "edit": "Modifier",
+          "delete": "Supprimer",
+          "confirmDelete": "Supprimer le partenaire « {name} » ?",
+          "addTitle": "Nouveau partenaire",
+          "editTitle": "Modifier le partenaire",
+          "close": "Fermer",
+          "logo": "Logo",
+          "chooseLogo": "Choisir un logo",
+          "changeLogo": "Changer le logo",
+          "logoHint": "PNG, JPG, WEBP ou SVG, 1 Mo au plus. Un fond transparent rend mieux.",
+          "logoRequired": "Choisissez un logo.",
+          "name": "Nom",
+          "url": "Site web",
+          "optional": "(facultatif)",
+          "cancel": "Annuler",
+          "save": "Enregistrer"
+        },
+        "pages": {
+          "notice": "Ces textes engagent la plateforme : collez ici le texte fourni ou validé par le client (ou son juriste). EvenTIC ne les rédige pas. Tant qu'une page n'est pas publiée, le site affiche « document en préparation ».",
+          "name": {
+            "terms": "Conditions d'utilisation",
+            "privacy": "Politique de confidentialité"
+          },
+          "defaultFr": {
+            "terms": "Conditions générales d'utilisation",
+            "privacy": "Politique de confidentialité"
+          },
+          "defaultEn": {
+            "terms": "Terms of use",
+            "privacy": "Privacy policy"
+          },
+          "online": "En ligne",
+          "offline": "Non publiée",
+          "lang": {
+            "fr": "Français",
+            "en": "English"
+          },
+          "pageTitle": "Titre",
+          "body": "Texte",
+          "bodyPlaceholder": "Collez le texte ici…",
+          "formatHint": "Texte simple : une ligne vide sépare deux paragraphes, « ## » au début d'une ligne en fait un titre, « - » une liste.",
+          "enHint": "Facultatif. Sans texte anglais, le site anglais affiche le texte français.",
+          "publish": "Publier",
+          "saveOnline": "Enregistrer",
+          "saveDraft": "Enregistrer sans publier",
+          "unpublish": "Retirer du site",
+          "view": "Voir la page",
+          "needBody": "Ajoutez le texte français pour pouvoir publier."
+        }
       }
     }
   },
@@ -2833,5 +2928,14 @@
       "next": "Suivant",
       "page": "Page {page} sur {last}"
     }
+  },
+  "legal": {
+    "names": {
+      "terms": "Conditions d'utilisation",
+      "privacy": "Politique de confidentialité"
+    },
+    "pendingTitle": "Document en préparation",
+    "pendingText": "Ce texte sera publié ici prochainement. Pour toute question, écrivez-nous.",
+    "contact": "Nous contacter"
   }
 }

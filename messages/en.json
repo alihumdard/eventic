@@ -215,7 +215,8 @@
       "adAlt": "Advertisement: the best internet bundles at Airtel, 600 MB for 350 F for 24 h",
       "slogan": "No. 1 in digital ticketing",
       "logoAlt": "EvenTIC, event ticketing and security: No. 1 in digital ticketing"
-    }
+    },
+    "ourPartners": "They support us"
   },
   "footer": {
     "about": "A complete, bilingual (French / English) platform for online ticketing, on-site sales and secure access control.",
@@ -231,7 +232,9 @@
     "rights": "All rights reserved.",
     "signature": "A modern ticketing solution for concerts, conferences, festivals and more.",
     "language": "Language",
-    "acceptedPayments": "Accepted payments"
+    "acceptedPayments": "Accepted payments",
+    "terms": "Terms of use",
+    "privacy": "Privacy"
   },
   "events": {
     "metaTitle": "Events",
@@ -764,7 +767,7 @@
       "confirm": "Confirm password",
       "confirmPlaceholder": "Retype the password",
       "mismatch": "Passwords do not match.",
-      "terms": "I agree to the Terms of Service and the Privacy Policy.",
+      "terms": "I agree to the <terms>Terms of use</terms> and the <privacy>Privacy policy</privacy>.",
       "termsRequired": "You must accept the terms to continue.",
       "organizerNote": "Your organizer account will be reviewed by the EvenTIC team.",
       "submit": "Create my account",
@@ -843,6 +846,7 @@
       "scan": "Ticket check",
       "adminOrganizers": "Organizers",
       "adminPayouts": "Organizer payouts",
+      "adminContent": "Content",
       "adminSettings": "Settings",
       "adminEvents": "Events"
     },
@@ -2546,6 +2550,97 @@
         },
         "view": "View the page",
         "cancel": "Cancel the event"
+      },
+      "content": {
+        "meta": "Content",
+        "titleA": "Site",
+        "titleB": "content",
+        "sub": "Messages received, partner logos and legal pages.",
+        "tabs": {
+          "messages": "Messages",
+          "partners": "Partners",
+          "pages": "Legal pages"
+        },
+        "messages": {
+          "filters": {
+            "all": "All",
+            "unread": "Unread",
+            "read": "Read"
+          },
+          "search": "Name, e-mail or text",
+          "empty": "No messages yet.",
+          "noSubject": "No subject",
+          "showing": "{from}–{to} of {total}",
+          "received": "Received on {date} at {time}",
+          "close": "Close",
+          "from": "From",
+          "email": "E-mail",
+          "phone": "Phone",
+          "reply": "Reply by e-mail",
+          "call": "Call",
+          "markUnread": "Mark as unread",
+          "delete": "Delete",
+          "confirmDelete": "Delete this message?",
+          "yesDelete": "Yes, delete",
+          "no": "No"
+        },
+        "partners": {
+          "title": "Partner logos",
+          "add": "Add",
+          "hint": "They appear on the home page, in this order. Nothing shows while the list is empty.",
+          "empty": "No partners yet.",
+          "noLink": "No link",
+          "up": "Move up",
+          "down": "Move down",
+          "edit": "Edit",
+          "delete": "Delete",
+          "confirmDelete": "Delete the partner “{name}”?",
+          "addTitle": "New partner",
+          "editTitle": "Edit partner",
+          "close": "Close",
+          "logo": "Logo",
+          "chooseLogo": "Choose a logo",
+          "changeLogo": "Change the logo",
+          "logoHint": "PNG, JPG, WEBP or SVG, 1 MB at most. A transparent background looks best.",
+          "logoRequired": "Choose a logo.",
+          "name": "Name",
+          "url": "Website",
+          "optional": "(optional)",
+          "cancel": "Cancel",
+          "save": "Save"
+        },
+        "pages": {
+          "notice": "These texts bind the platform: paste here the text supplied or approved by the client (or their lawyer). EvenTIC does not write them. Until a page is published, the site shows “document in preparation”.",
+          "name": {
+            "terms": "Terms of use",
+            "privacy": "Privacy policy"
+          },
+          "defaultFr": {
+            "terms": "Conditions générales d'utilisation",
+            "privacy": "Politique de confidentialité"
+          },
+          "defaultEn": {
+            "terms": "Terms of use",
+            "privacy": "Privacy policy"
+          },
+          "online": "Online",
+          "offline": "Not published",
+          "lang": {
+            "fr": "Français",
+            "en": "English"
+          },
+          "pageTitle": "Title",
+          "body": "Text",
+          "bodyPlaceholder": "Paste the text here…",
+          "formatHint": "Plain text: a blank line separates paragraphs, “## ” at the start of a line makes a heading, “- ” a list.",
+          "enHint": "Optional. Without an English text, the English site shows the French text.",
+          "publish": "Publish",
+          "saveOnline": "Save",
+          "saveDraft": "Save without publishing",
+          "unpublish": "Take off the site",
+          "view": "View the page",
+          "needBody": "Add the French text to be able to publish."
+        }
       }
     }
   },
@@ -2833,5 +2928,14 @@
       "next": "Next",
       "page": "Page {page} of {last}"
     }
+  },
+  "legal": {
+    "names": {
+      "terms": "Terms of use",
+      "privacy": "Privacy policy"
+    },
+    "pendingTitle": "Document in preparation",
+    "pendingText": "This text will be published here soon. For any question, write to us.",
+    "contact": "Contact us"
   }
 }
