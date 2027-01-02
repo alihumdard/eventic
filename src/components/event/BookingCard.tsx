@@ -15,11 +15,13 @@ export function BookingCard({
   categories,
   maxPerOrder,
   onSale,
+  cancelled = false,
 }: {
   slug: string;
   categories: TicketCategory[];
   maxPerOrder: number;
   onSale: boolean;
+  cancelled?: boolean;
 }) {
   const t = useTranslations("event");
   const locale = useLocale();
@@ -134,7 +136,7 @@ export function BookingCard({
                 <ArrowRight className="size-4" aria-hidden />
               </Link>
             ) : (
-              <p className="mt-4 rounded-xl bg-rose-50 px-4 py-3 text-center text-sm font-semibold text-rose-700">{t("soldOut")}</p>
+              <p className="mt-4 rounded-xl bg-rose-50 px-4 py-3 text-center text-sm font-semibold text-rose-700">{cancelled ? t("cancelled") : t("soldOut")}</p>
             )}
           </>
         ) : (

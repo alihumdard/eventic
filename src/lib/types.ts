@@ -39,6 +39,8 @@ export interface EventSummary {
   poster_url: string | null;
   is_featured: boolean;
   is_on_sale: boolean;
+  /** Only on the event page: "cancelled" shows the cancellation notice. */
+  status?: string;
   max_tickets_per_order: number;
   price_from: number | null;
   currency: string;

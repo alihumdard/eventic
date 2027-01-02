@@ -39,6 +39,7 @@ import { categoryStyle } from "@/lib/event-media";
 import { formatEventDate, formatEventTime, formatFcfa } from "@/lib/format";
 import type { OrgEvent } from "@/lib/organizer-events";
 import { DashboardShell } from "../DashboardShell";
+import { CancelEventDialog } from "./CancelEventDialog";
 
 type Filter = "all" | "published" | "draft" | "cancelled" | "past";
 type SortCol = "date" | "tickets" | "revenue";
@@ -112,6 +113,7 @@ function MyEventsBody() {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(null);
   const [busyId, setBusyId] = useState<number | null>(null);
+  const [cancelling, setCancelling] = useState<Row | null>(null);
 
   // Debounced search
   useEffect(() => {
@@ -147,7 +149,12 @@ function MyEventsBody() {
     setPage(1);
   };
 
-  async function act(row: Row, action: "duplicate" | "unpublish" | "delete") {
+  async function act(row: Row, action: "duplicate" | "unpublish" | "delete" | "cancel") {
+    if (action === "cancel") {
+      setNotice(null);
+      setCancelling(row);
+      return;
+    }
     if (action === "delete" && !window.confirm(t("confirmDelete", { title: row.title }))) return;
     if (action === "unpublish" && !window.confirm(t("confirmUnpublish", { title: row.title }))) return;
     setNotice(null);
@@ -179,6 +186,19 @@ function MyEventsBody() {
 
   return (
     <div className="space-y-6">
+      {cancelling && (
+        <CancelEventDialog
+          title={cancelling.title}
+          sold={cancelling.sold}
+          endpoint={`/organizer/events/${cancelling.id}/cancel`}
+          onClose={() => setCancelling(null)}
+          onDone={async (message) => {
+            setCancelling(null);
+            setNotice({ ok: true, text: message });
+            await load();
+          }}
+        />
+      )}
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-ink-500">
         <Home className="size-3.5" aria-hidden />
         <Link href="/organizer" className="hover:text-brand-700">
@@ -567,7 +587,7 @@ function PageBtn({ label, on, disabled, onClick, children }: { label: string; on
 }
 
 /** Edit and view icons, plus a menu: duplicate, publish (drafts), back to draft, delete (empty drafts). */
-function RowActions({ row, busy, onAct, compact }: { row: Row; busy: boolean; onAct: (r: Row, a: "duplicate" | "unpublish" | "delete") => void; compact?: boolean }) {
+function RowActions({ row, busy, onAct, compact }: { row: Row; busy: boolean; onAct: (r: Row, a: "duplicate" | "unpublish" | "delete" | "cancel") => void; compact?: boolean }) {
   const t = useTranslations("dashboard.events.actions");
   const router = useRouter();
   const [menu, setMenu] = useState<{ top: number; right: number } | null>(null);
@@ -591,7 +611,7 @@ function RowActions({ row, busy, onAct, compact }: { row: Row; busy: boolean; on
   const open = () => {
     const r = btn.current?.getBoundingClientRect();
     if (!r) return;
-    const height = 200;
+    const height = 240;
     const top = r.bottom + 6 + height > window.innerHeight ? Math.max(8, r.top - 6 - height) : r.bottom + 6;
     setMenu({ top, right: window.innerWidth - r.right });
   };
@@ -652,7 +672,7 @@ function RowActions({ row, busy, onAct, compact }: { row: Row; busy: boolean; on
                 {t("publish")}
               </button>
             )}
-            {row.status === "published" && (
+            {row.status === "published" && row.sold === 0 && (
               <button
                 role="menuitem"
                 type="button"
@@ -664,6 +684,20 @@ function RowActions({ row, busy, onAct, compact }: { row: Row; busy: boolean; on
               >
                 <Undo2 className="size-4" aria-hidden />
                 {t("unpublish")}
+              </button>
+            )}
+            {row.status === "published" && !row.over && (
+              <button
+                role="menuitem"
+                type="button"
+                className={cn(item, "text-red-600 hover:bg-red-50 hover:text-red-700")}
+                onClick={() => {
+                  setMenu(null);
+                  onAct(row, "cancel");
+                }}
+              >
+                <CalendarX2 className="size-4" aria-hidden />
+                {t("cancel")}
               </button>
             )}
             {row.deletable && (

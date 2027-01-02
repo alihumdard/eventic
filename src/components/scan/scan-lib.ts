@@ -1,7 +1,7 @@
 // Screen 34 helpers: types, offline store (manifest + queue) and feedback sounds.
 
 export type ScanResult = "valid" | "verified" | "already_used" | "wrong_event" | "void" | "invalid";
-export type ScanEvent = { id: number; title: string; category: string; poster_url: string | null; starts_at: string | null; ends_at: string | null; venue: string };
+export type ScanEvent = { id: number; title: string; category: string; poster_url: string | null; starts_at: string | null; ends_at: string | null; venue: string; cancelled?: boolean };
 export type ScanStats = { tickets: number; checked_in: number; pending: number; void: number; scans: number; refused: number };
 export type ScanTicket = {
   code: string;

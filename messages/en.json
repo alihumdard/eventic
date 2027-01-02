@@ -330,7 +330,10 @@
       "parking": "Parking",
       "security": "On-site security",
       "seating": "Seated venue"
-    }
+    },
+    "cancelled": "Event cancelled",
+    "cancelledTitle": "This event is cancelled",
+    "cancelledText": "The organizer cancelled this event. Sales are closed and tickets already bought are no longer valid. Buyers were told by e-mail; the EvenTIC team contacts them about refunds."
   },
   "about": {
     "metaTitle": "About us",
@@ -1309,7 +1312,8 @@
         "duplicate": "Duplicate",
         "publish": "Publish",
         "unpublish": "Back to draft",
-        "delete": "Delete"
+        "delete": "Delete",
+        "cancel": "Cancel the event"
       },
       "confirmDelete": "Delete \"{title}\"? This cannot be undone.",
       "confirmUnpublish": "Take \"{title}\" off the website? Tickets already sold stay valid.",
@@ -1330,7 +1334,22 @@
         "Track your sales and revenue regularly.",
         "Duplicate an event to save time on a new edition."
       ],
-      "noDate": "Date to be set"
+      "noDate": "Date to be set",
+      "cancel": {
+        "title": "Cancel the event",
+        "intro": "“{title}” will be cancelled for everyone. This cannot be undone.",
+        "effects": "What happens:",
+        "stop": "Sales stop (online and at the box office).",
+        "void": "{count, plural, =0 {No ticket sold.} one {# ticket sold will be voided: the scanner will refuse it.} other {# tickets sold will be voided: the scanner will refuse them.}}",
+        "mail": "Each buyer gets an e-mail with your reason.",
+        "money": "The earnings of this event are taken out of your balance: EvenTIC uses them to refund the buyers.",
+        "reason": "Reason for cancelling",
+        "reasonHint": "It is sent to the buyers. For example: the artist is ill, the venue is no longer available.",
+        "confirm": "I understand this cancellation cannot be undone.",
+        "submit": "Cancel the event",
+        "back": "Go back",
+        "done": "Event cancelled."
+      }
     },
     "orders": {
       "meta": "Bookings and orders",
@@ -2170,7 +2189,8 @@
         "b": "Download the offline list before doors open.",
         "c": "When in doubt, type the code by hand.",
         "d": "Check the ticket type (VIP, etc.) before letting people in."
-      }
+      },
+      "cancelledEvent": "This event is cancelled: all its tickets are refused at the entrance."
     },
     "admin": {
       "home": {

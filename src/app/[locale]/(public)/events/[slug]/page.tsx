@@ -31,6 +31,7 @@ import {
   UtensilsCrossed,
   Baby,
   type LucideIcon,
+  CalendarX2,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { buttonClasses } from "@/components/ui/Button";
@@ -88,7 +89,8 @@ export default async function EventPage({ params }: Props) {
   const place = [event.venue_name, event.venue_address, event.city].filter(Boolean).join(", ");
   const mapQuery = encodeURIComponent(place);
   const categories = event.ticket_categories ?? [];
-  const onSale = event.is_on_sale && categories.some((c) => !c.sold_out);
+  const cancelled = event.status === "cancelled";
+  const onSale = !cancelled && event.is_on_sale && categories.some((c) => !c.sold_out);
 
   const tabs = [
     { id: "overview", label: t("tabOverview"), icon: Info },
@@ -162,10 +164,19 @@ export default async function EventPage({ params }: Props) {
 
       {/* ---- Body: content + booking aside -------------------------------- */}
       <div className="container-page relative z-10 -mt-16 sm:-mt-20">
+        {cancelled && (
+          <div role="alert" className="mb-4 flex items-start gap-3 rounded-2xl bg-rose-600 px-4 py-3.5 text-white shadow-lg sm:px-5">
+            <CalendarX2 className="mt-0.5 size-5 shrink-0" aria-hidden />
+            <p className="text-sm leading-relaxed">
+              <strong className="block font-display text-base">{t("cancelledTitle")}</strong>
+              {t("cancelledText")}
+            </p>
+          </div>
+        )}
         <div className="grid grid-cols-1 gap-8 rounded-3xl bg-white p-4 shadow-[0_20px_60px_rgb(46_16_101/0.10)] ring-1 ring-ink-100 sm:p-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-10 lg:p-8">
           <aside className="flex min-w-0 flex-col gap-6 lg:order-2 lg:row-span-2">
             <div className="flex flex-col gap-6 lg:sticky lg:top-24">
-              <BookingCard slug={event.slug} categories={categories} maxPerOrder={event.max_tickets_per_order} onSale={onSale} />
+              <BookingCard slug={event.slug} categories={categories} maxPerOrder={event.max_tickets_per_order} onSale={onSale} cancelled={cancelled} />
 
               {/* Practical info */}
               <div className="rounded-3xl bg-white p-5 ring-1 ring-ink-100 sm:p-6">

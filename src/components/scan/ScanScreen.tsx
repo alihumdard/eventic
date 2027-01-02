@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import {
   AlertTriangle,
+  Ban,
   CalendarDays,
   CheckCircle2,
   CircleAlert,
@@ -242,6 +243,13 @@ function ScanBody() {
           <button type="button" onClick={() => setError(null)} className="font-semibold underline">
             {t("dismiss")}
           </button>
+        </div>
+      )}
+
+      {events?.find((e) => e.id === eventId)?.cancelled && (
+        <div role="alert" className="flex items-center gap-3 rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-800 ring-1 ring-red-200">
+          <Ban className="size-5 shrink-0" aria-hidden />
+          {t("cancelledEvent")}
         </div>
       )}
 
