@@ -1616,6 +1616,92 @@
         "b": "You can cancel a request while it is pending.",
         "c": "Check the number and the holder's name before sending."
       }
+    },
+    "reports": {
+      "meta": "Reports & analytics",
+      "crumb": "Reports & analytics",
+      "titleA": "Reports &",
+      "titleB": "analytics",
+      "sub": "Follow your sales, your attendees and how each event performs.",
+      "period": "Period",
+      "from": "From",
+      "to": "To",
+      "event": "Event",
+      "allEvents": "All events",
+      "presets": {
+        "7": "7 days",
+        "30": "30 days",
+        "90": "90 days",
+        "365": "12 months"
+      },
+      "export": "Export",
+      "exportPdf": "PDF report",
+      "exportCsv": "CSV table (Excel)",
+      "exportError": "The export failed. Please try again.",
+      "fileName": "report",
+      "noCompare": "No comparison yet",
+      "compareNote": "Percentages compare with the previous {days} days.",
+      "empty": "No paid sales in this period.",
+      "others": "Others",
+      "stats": {
+        "orders": "Paid orders",
+        "tickets": "Tickets issued",
+        "revenue": "Sales",
+        "commission": "Commission ({rate}%)",
+        "commissionNote": "On each ticket sold",
+        "net": "Net earnings"
+      },
+      "trend": {
+        "title": "Sales over time",
+        "metric": "Data shown",
+        "revenue": "Sales",
+        "tickets": "Tickets",
+        "orders": "Orders"
+      },
+      "types": {
+        "title": "Tickets by type",
+        "tickets": "tickets"
+      },
+      "insights": {
+        "title": "Key insights",
+        "average": "Average order value",
+        "attendance": "Attendance rate (started events)",
+        "attendanceLater": "Attendance rate: shown once the event starts",
+        "bestDay": "Best day: {date}",
+        "bestMonth": "Best month: {date}",
+        "noSales": "No sales in this period yet",
+        "topEvent": "Best-selling event"
+      },
+      "events": {
+        "title": "Event performance",
+        "all": "See my events",
+        "event": "Event",
+        "date": "Date",
+        "sold": "Tickets sold",
+        "revenue": "Sales",
+        "net": "Net earnings",
+        "attendance": "Attendance",
+        "more": "{count, plural, one {# more event} other {# more events}} in the export.",
+        "note": "Tickets, sales and earnings in the chosen period. Attendance = tickets scanned at the entrance."
+      },
+      "channels": {
+        "title": "Sales by channel",
+        "orders": "orders",
+        "online": "Online",
+        "pos": "Box office"
+      },
+      "payments": {
+        "title": "Payments by method",
+        "count": "{count, plural, one {# payment} other {# payments}}",
+        "cash": "Cash",
+        "other": "Other"
+      },
+      "tips": {
+        "title": "Tips",
+        "a": "Compare two periods to see whether your sales are growing.",
+        "b": "See which ticket type sells best to adjust your prices.",
+        "c": "Export the PDF report for your partners or your accounting."
+      }
     }
   },
   "checkout": {

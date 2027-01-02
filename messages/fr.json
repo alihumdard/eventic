@@ -1616,6 +1616,92 @@
         "b": "Vous pouvez annuler une demande tant qu'elle est en attente.",
         "c": "Vérifiez bien le numéro et le nom du titulaire avant d'envoyer."
       }
+    },
+    "reports": {
+      "meta": "Rapports et statistiques",
+      "crumb": "Rapports et statistiques",
+      "titleA": "Rapports et",
+      "titleB": "statistiques",
+      "sub": "Suivez vos ventes, vos participants et la performance de chaque événement.",
+      "period": "Période",
+      "from": "Du",
+      "to": "Au",
+      "event": "Événement",
+      "allEvents": "Tous les événements",
+      "presets": {
+        "7": "7 jours",
+        "30": "30 jours",
+        "90": "90 jours",
+        "365": "12 mois"
+      },
+      "export": "Exporter",
+      "exportPdf": "Rapport PDF",
+      "exportCsv": "Tableau CSV (Excel)",
+      "exportError": "L'export a échoué. Réessayez.",
+      "fileName": "rapport",
+      "noCompare": "Pas de comparaison",
+      "compareNote": "Les pourcentages comparent aux {days} jours précédents.",
+      "empty": "Aucune vente payée sur cette période.",
+      "others": "Autres",
+      "stats": {
+        "orders": "Commandes payées",
+        "tickets": "Billets émis",
+        "revenue": "Ventes",
+        "commission": "Commission ({rate} %)",
+        "commissionNote": "Sur chaque billet vendu",
+        "net": "Gains nets"
+      },
+      "trend": {
+        "title": "Évolution des ventes",
+        "metric": "Donnée affichée",
+        "revenue": "Ventes",
+        "tickets": "Billets",
+        "orders": "Commandes"
+      },
+      "types": {
+        "title": "Billets par type",
+        "tickets": "billets"
+      },
+      "insights": {
+        "title": "Points clés",
+        "average": "Panier moyen par commande",
+        "attendance": "Taux de présence (événements commencés)",
+        "attendanceLater": "Taux de présence : visible dès le début de l'événement",
+        "bestDay": "Meilleur jour : {date}",
+        "bestMonth": "Meilleur mois : {date}",
+        "noSales": "Pas encore de vente sur la période",
+        "topEvent": "Événement le plus vendu"
+      },
+      "events": {
+        "title": "Performance des événements",
+        "all": "Voir mes événements",
+        "event": "Événement",
+        "date": "Date",
+        "sold": "Billets vendus",
+        "revenue": "Ventes",
+        "net": "Gains nets",
+        "attendance": "Présence",
+        "more": "{count, plural, one {# autre événement} other {# autres événements}} dans l'export.",
+        "note": "Billets, ventes et gains sur la période choisie. Présence = billets scannés à l'entrée."
+      },
+      "channels": {
+        "title": "Ventes par canal",
+        "orders": "commandes",
+        "online": "En ligne",
+        "pos": "Guichet"
+      },
+      "payments": {
+        "title": "Paiements par moyen",
+        "count": "{count, plural, one {# paiement} other {# paiements}}",
+        "cash": "Espèces",
+        "other": "Autre"
+      },
+      "tips": {
+        "title": "Conseils",
+        "a": "Comparez deux périodes pour voir si vos ventes progressent.",
+        "b": "Regardez quel type de billet se vend le mieux pour ajuster vos prix.",
+        "c": "Exportez le rapport PDF pour vos partenaires ou votre comptabilité."
+      }
     }
   },
   "checkout": {
