@@ -1702,6 +1702,102 @@
         "b": "Regardez quel type de billet se vend le mieux pour ajuster vos prix.",
         "c": "Exportez le rapport PDF pour vos partenaires ou votre comptabilité."
       }
+    },
+    "profile": {
+      "meta": "Profil organisateur",
+      "crumb": "Profil organisateur",
+      "titleA": "Profil",
+      "titleB": "organisateur",
+      "sub": "Gérez votre organisation, vos coordonnées, votre compte de versement et la sécurité de votre compte.",
+      "error": "Le profil n'a pas pu être chargé. Réessayez.",
+      "tabsLabel": "Sections du profil",
+      "tabs": {
+        "organization": "Organisation",
+        "personal": "Profil personnel",
+        "payout": "Versements",
+        "security": "Sécurité",
+        "preferences": "Préférences"
+      },
+      "verified": "Organisateur vérifié",
+      "by": "Compte de {name}",
+      "emailVerified": "E-mail vérifié",
+      "emailUnverified": "E-mail non vérifié",
+      "status": {
+        "verified": "Organisateur vérifié",
+        "pending": "Vérification en cours",
+        "other": "Compte non actif",
+        "short": {
+          "verified": "Vérifié",
+          "pending": "En cours",
+          "other": "Inactif",
+          "no": "Non vérifié"
+        }
+      },
+      "stats": {
+        "events": "{count, plural, one {Événement} other {Événements}}",
+        "tickets": "Billets émis",
+        "revenue": "Ventes payées",
+        "commission": "Commission EvenTIC"
+      },
+      "completion": {
+        "title": "Profil complété",
+        "personal": "Nom et téléphone",
+        "avatar": "Photo de profil",
+        "organization": "Détails de l'organisation",
+        "logo": "Logo de l'organisation",
+        "email": "E-mail vérifié",
+        "payout": "Compte de versement"
+      },
+      "verification": {
+        "title": "Vérification du compte",
+        "organizer": "Organisateur",
+        "email": "Adresse e-mail",
+        "okNote": "Votre organisation a été vérifiée par l'équipe EvenTIC.",
+        "pendingNote": "L'équipe EvenTIC vérifie votre organisation. Vous pouvez déjà préparer vos événements."
+      },
+      "quick": {
+        "title": "Actions rapides",
+        "organization": "Modifier l'organisation",
+        "payout": "Compte de versement",
+        "password": "Changer le mot de passe",
+        "earnings": "Voir mes revenus"
+      },
+      "save": "Enregistrer",
+      "discard": "Annuler les modifications",
+      "org": {
+        "title": "Organisation",
+        "sub": "Le nom de l'organisation apparaît sur vos pages d'événement.",
+        "name": "Nom de l'organisation",
+        "email": "E-mail de contact",
+        "emailHint": "Utilisé par l'équipe EvenTIC pour vous joindre.",
+        "phone": "Téléphone de contact",
+        "city": "Ville",
+        "description": "Présentation",
+        "descriptionPlaceholder": "Présentez votre organisation en quelques lignes.",
+        "logo": "Logo",
+        "logoHint": "JPG, PNG ou WebP, 2 Mo maximum. Une image carrée rend mieux.",
+        "choose": "Choisir un logo",
+        "change": "Changer",
+        "remove": "Supprimer",
+        "errName": "Entrez le nom de l'organisation.",
+        "errPhone": "Numéro invalide.",
+        "errEmail": "Adresse e-mail invalide."
+      },
+      "payout": {
+        "title": "Compte de versement",
+        "sub": "Là où EvenTIC vous verse vos gains.",
+        "current": "Compte actuel",
+        "method": "Moyen de versement",
+        "password": "Mot de passe actuel",
+        "passwordHint": "Demandé pour protéger vos gains.",
+        "note": "Ce compte est proposé par défaut quand vous demandez un virement. Les virements déjà demandés gardent leur compte.",
+        "save": "Enregistrer le compte",
+        "earnings": "Paiements et revenus",
+        "errPhone": "Entrez un numéro valide, par ex. +227 90 00 00 00.",
+        "errAccount": "Entrez le numéro de compte.",
+        "errName": "Entrez le nom du titulaire.",
+        "errPassword": "Entrez votre mot de passe actuel."
+      }
     }
   },
   "checkout": {

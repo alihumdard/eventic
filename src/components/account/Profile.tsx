@@ -42,12 +42,12 @@ export type ProfileData = {
   can_delete: boolean;
 };
 type Form = { name: string; email: string; phone: string; locale: "fr" | "en"; current_password: string };
-type Notice = { ok: boolean; text: string } | null;
+export type Notice = { ok: boolean; text: string } | null;
 
 const PHONE = /^\+?[0-9 ]{8,18}$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function firstErrors(e: unknown): Record<string, string> {
+export function firstErrors(e: unknown): Record<string, string> {
   if (e instanceof ApiError) return Object.fromEntries(Object.entries(e.errors).map(([k, v]) => [k, v[0]]));
   return {};
 }
@@ -99,7 +99,7 @@ export function Profile() {
   );
 }
 
-function Card({ icon: Icon, title, sub, children, className }: { icon: LucideIcon; title: string; sub?: string; children: React.ReactNode; className?: string }) {
+export function Card({ icon: Icon, title, sub, children, className }: { icon: LucideIcon; title: string; sub?: string; children: React.ReactNode; className?: string }) {
   return (
     <section className={cn("rounded-2xl border border-ink-100 bg-white p-5 shadow-sm sm:p-6", className)}>
       <div className="flex items-start gap-3 border-b border-ink-100 pb-4">
@@ -114,7 +114,7 @@ function Card({ icon: Icon, title, sub, children, className }: { icon: LucideIco
   );
 }
 
-function NoticeLine({ notice }: { notice: Notice }) {
+export function NoticeLine({ notice }: { notice: Notice }) {
   if (!notice) return null;
   return (
     <p role="status" className={cn("flex items-start gap-2 rounded-lg px-3 py-2 text-sm", notice.ok ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-700")}>
@@ -124,14 +124,14 @@ function NoticeLine({ notice }: { notice: Notice }) {
   );
 }
 
-function inputCls(error?: string) {
+export function inputCls(error?: string) {
   return cn(
     "h-11 w-full rounded-lg border bg-white px-3.5 text-sm text-ink-900 placeholder:text-ink-400 focus:outline-none focus:ring-4",
     error ? "border-red-400 focus:ring-red-100" : "border-ink-200 focus:border-brand-500 focus:ring-brand-100",
   );
 }
 
-function Field({ label, error, hint, className, children }: { label: string; error?: string; hint?: string; className?: string; children: React.ReactNode }) {
+export function Field({ label, error, hint, className, children }: { label: string; error?: string; hint?: string; className?: string; children: React.ReactNode }) {
   return (
     <label className={cn("block", className)}>
       <span className="mb-1.5 block text-sm font-semibold text-ink-800">{label}</span>
@@ -143,7 +143,7 @@ function Field({ label, error, hint, className, children }: { label: string; err
 
 // ---- Personal information + photo ---------------------------------------------------------------
 
-function PersonalCard({ data, onSaved }: { data: ProfileData; onSaved: (d: ProfileData) => void }) {
+export function PersonalCard({ data, onSaved }: { data: ProfileData; onSaved: (d: ProfileData) => void }) {
   const t = useTranslations("account.profile");
   const locale = useLocale();
   const initial = (): Form => ({ name: data.name, email: data.email, phone: data.phone ?? "", locale: data.locale, current_password: "" });
@@ -295,7 +295,7 @@ function PersonalCard({ data, onSaved }: { data: ProfileData; onSaved: (d: Profi
 
 // ---- Password ----------------------------------------------------------------------------------
 
-function SecurityCard({ data, onSaved }: { data: ProfileData; onSaved: (d: ProfileData) => void }) {
+export function SecurityCard({ data, onSaved }: { data: ProfileData; onSaved: (d: ProfileData) => void }) {
   const t = useTranslations("account.profile");
   const locale = useLocale();
   const [open, setOpen] = useState(false);

@@ -1702,6 +1702,102 @@
         "b": "See which ticket type sells best to adjust your prices.",
         "c": "Export the PDF report for your partners or your accounting."
       }
+    },
+    "profile": {
+      "meta": "Organizer profile",
+      "crumb": "Organizer profile",
+      "titleA": "Organizer",
+      "titleB": "profile",
+      "sub": "Manage your organization, your details, your payout account and the security of your account.",
+      "error": "The profile could not be loaded. Please try again.",
+      "tabsLabel": "Profile sections",
+      "tabs": {
+        "organization": "Organization",
+        "personal": "Personal profile",
+        "payout": "Payouts",
+        "security": "Security",
+        "preferences": "Preferences"
+      },
+      "verified": "Verified organizer",
+      "by": "Account of {name}",
+      "emailVerified": "Email verified",
+      "emailUnverified": "Email not verified",
+      "status": {
+        "verified": "Verified organizer",
+        "pending": "Verification in progress",
+        "other": "Account not active",
+        "short": {
+          "verified": "Verified",
+          "pending": "In progress",
+          "other": "Inactive",
+          "no": "Not verified"
+        }
+      },
+      "stats": {
+        "events": "{count, plural, one {Event} other {Events}}",
+        "tickets": "Tickets issued",
+        "revenue": "Paid sales",
+        "commission": "EvenTIC commission"
+      },
+      "completion": {
+        "title": "Profile completion",
+        "personal": "Name and phone",
+        "avatar": "Profile photo",
+        "organization": "Organization details",
+        "logo": "Organization logo",
+        "email": "Email verified",
+        "payout": "Payout account"
+      },
+      "verification": {
+        "title": "Account verification",
+        "organizer": "Organizer",
+        "email": "Email address",
+        "okNote": "Your organization was verified by the EvenTIC team.",
+        "pendingNote": "The EvenTIC team is checking your organization. You can already prepare your events."
+      },
+      "quick": {
+        "title": "Quick actions",
+        "organization": "Edit organization",
+        "payout": "Payout account",
+        "password": "Change password",
+        "earnings": "See my earnings"
+      },
+      "save": "Save",
+      "discard": "Discard changes",
+      "org": {
+        "title": "Organization",
+        "sub": "The organization name appears on your event pages.",
+        "name": "Organization name",
+        "email": "Contact email",
+        "emailHint": "Used by the EvenTIC team to reach you.",
+        "phone": "Contact phone",
+        "city": "City",
+        "description": "About",
+        "descriptionPlaceholder": "Introduce your organization in a few lines.",
+        "logo": "Logo",
+        "logoHint": "JPG, PNG or WebP, 2 MB max. A square image looks best.",
+        "choose": "Choose a logo",
+        "change": "Change",
+        "remove": "Remove",
+        "errName": "Enter the organization name.",
+        "errPhone": "Invalid number.",
+        "errEmail": "Invalid email address."
+      },
+      "payout": {
+        "title": "Payout account",
+        "sub": "Where EvenTIC sends your earnings.",
+        "current": "Current account",
+        "method": "Payout method",
+        "password": "Current password",
+        "passwordHint": "Asked to protect your earnings.",
+        "note": "This account is suggested when you request a payout. Payouts already requested keep their account.",
+        "save": "Save account",
+        "earnings": "Payouts & earnings",
+        "errPhone": "Enter a valid number, e.g. +227 90 00 00 00.",
+        "errAccount": "Enter the account number.",
+        "errName": "Enter the account holder name.",
+        "errPassword": "Enter your current password."
+      }
     }
   },
   "checkout": {
