@@ -28,6 +28,9 @@ import {
   Wallet,
   X,
   UserCog,
+  ClipboardCheck,
+  ScanLine,
+  Store,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
@@ -65,7 +68,8 @@ export function DashboardShell({
   orgStatus,
   children,
 }: {
-  role: Role;
+  /** Who may see this page (the super admin always may). */
+  role: Role | Role[];
   /** Organizer verification status, shown under the name. */
   orgStatus?: string | null;
   children: React.ReactNode;
@@ -77,7 +81,9 @@ export function DashboardShell({
   const [drawer, setDrawer] = useState(false);
   const [hidden, setHidden] = useState(false);
 
-  const allowed = !!user && (user.role === role || user.role === "super_admin");
+  const roles = Array.isArray(role) ? role : [role];
+  const allowed = !!user && (roles.includes(user.role) || user.role === "super_admin");
+  const staff = user?.role === "box_office" || user?.role === "gate";
 
   useEffect(() => {
     if (loading) return;
@@ -90,7 +96,21 @@ export function DashboardShell({
   useEffect(() => setDrawer(false), [pathname]);
 
   const groups: NavGroup[] = useMemo(
-    () => [
+    () =>
+      staff
+        ? [
+            {
+              items:
+                user?.role === "gate"
+                  ? [{ href: "/scan", label: t("nav.scan"), icon: ScanLine, exact: true }]
+                  : [
+                      { href: "/pos", label: t("nav.pos"), icon: Store, exact: true },
+                      { href: "/pos/close", label: t("nav.posClose"), icon: ClipboardCheck },
+                    ],
+            },
+            { items: [{ href: "/contact?subject=support#contact-form", label: t("nav.support"), icon: Headphones, exact: true }] },
+          ]
+        : [
       { items: [{ href: "/organizer", label: t("nav.dashboard"), icon: LayoutDashboard, exact: true }] },
       {
         label: t("nav.groups.manage"),
@@ -114,6 +134,7 @@ export function DashboardShell({
             ],
           },
           { href: "/organizer/staff", label: t("nav.staff"), icon: UserCog },
+          { href: "/pos", label: t("nav.pos"), icon: Store, exact: true },
         ],
       },
       {
@@ -132,7 +153,7 @@ export function DashboardShell({
         ],
       },
     ],
-    [t],
+    [t, staff, user?.role],
   );
 
   if (loading || !allowed) {
@@ -244,7 +265,7 @@ export function DashboardShell({
                   <span className="truncate">{status.text}</span>
                 </span>
               ) : (
-                <span className="block text-xs text-ink-500">{t("role.organizer")}</span>
+                <span className="block text-xs text-ink-500">{t(`role.${user.role === "super_admin" ? "admin" : user.role}`)}</span>
               )}
             </span>
             <button
@@ -277,7 +298,7 @@ export function DashboardShell({
 
         <div className="ml-auto flex items-center gap-2 sm:gap-3">
           <LanguageSwitcher />
-          <UserMenu name={user.name} role={t("role.organizer")} onSignOut={signOut} />
+          <UserMenu name={user.name} role={t(`role.${user.role === "super_admin" ? "admin" : user.role}`)} staff={staff} onSignOut={signOut} />
         </div>
       </header>
 
@@ -356,7 +377,7 @@ function NavSub({ entry, isActive }: { entry: NavParent; isActive: (i: NavLeaf) 
 }
 
 /** Avatar, name and role; opens a small menu (profile, settings, website, log out). */
-function UserMenu({ name, role, onSignOut }: { name: string; role: string; onSignOut: () => void }) {
+function UserMenu({ name, role, staff, onSignOut }: { name: string; role: string; staff: boolean; onSignOut: () => void }) {
   const t = useTranslations("dashboard");
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -403,14 +424,18 @@ function UserMenu({ name, role, onSignOut }: { name: string; role: string; onSig
             <p className="text-xs text-ink-500">{role}</p>
           </div>
           <div className="py-1">
-            <Link role="menuitem" href="/organizer/profile" className={item}>
-              <UserRound className="size-4 text-ink-500" aria-hidden />
-              {t("nav.profile")}
-            </Link>
-            <Link role="menuitem" href="/organizer/settings" className={item}>
-              <Settings className="size-4 text-ink-500" aria-hidden />
-              {t("nav.settings")}
-            </Link>
+            {!staff && (
+              <>
+                <Link role="menuitem" href="/organizer/profile" className={item}>
+                  <UserRound className="size-4 text-ink-500" aria-hidden />
+                  {t("nav.profile")}
+                </Link>
+                <Link role="menuitem" href="/organizer/settings" className={item}>
+                  <Settings className="size-4 text-ink-500" aria-hidden />
+                  {t("nav.settings")}
+                </Link>
+              </>
+            )}
             <Link role="menuitem" href="/" className={item}>
               <ExternalLink className="size-4 text-ink-500" aria-hidden />
               {t("top.viewSite")}

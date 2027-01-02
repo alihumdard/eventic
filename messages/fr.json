@@ -822,13 +822,20 @@
       "support": "Aide et support",
       "eventsGroup": "Événements",
       "salesGroup": "Ventes",
-      "staff": "Mon équipe"
+      "staff": "Mon équipe",
+      "pos": "Guichet (POS)",
+      "posClose": "Clôture de caisse",
+      "scan": "Contrôle des billets"
     },
     "role": {
       "organizer": "Organisateur",
       "verified": "Compte vérifié",
       "pending": "En attente de vérification",
-      "suspended": "Compte suspendu"
+      "suspended": "Compte suspendu",
+      "box_office": "Agent de guichet",
+      "gate": "Agent d'entrée",
+      "admin": "Super admin",
+      "buyer": "Acheteur"
     },
     "help": {
       "title": "Besoin d'aide ?",
@@ -1886,6 +1893,149 @@
         "a": "Créez un compte par personne pour savoir qui a vendu ou scanné quoi.",
         "b": "Attribuez seulement les événements où l'agent travaille.",
         "c": "Désactivez un compte dès qu'un agent ne travaille plus avec vous."
+      }
+    },
+    "pos": {
+      "meta": "Guichet",
+      "titleA": "Vente au",
+      "titleB": "guichet",
+      "sub": "Vendez des billets sur place, encaissez en espèces ou par mobile money et imprimez les billets.",
+      "error": "Une erreur est survenue. Réessayez.",
+      "close": "Fermer",
+      "printError": "Impossible d'ouvrir le PDF. Réessayez.",
+      "open": {
+        "title": "Ouvrir la caisse",
+        "sub": "Choisissez l'événement où vous vendez aujourd'hui.",
+        "event": "Événement",
+        "noneTitle": "Aucun événement disponible",
+        "noneText": "Aucun événement publié et en cours ne vous est attribué pour le guichet. Demandez à l'organisateur de vous l'attribuer.",
+        "left": "{count, plural, =0 {Complet} one {# billet restant} other {# billets restants}}",
+        "float": "Fonds de caisse",
+        "floatHint": "Montant en espèces dans la caisse à l'ouverture (monnaie). Laissez 0 si vide.",
+        "go": "Ouvrir la caisse",
+        "history": "Voir les caisses précédentes"
+      },
+      "stats": {
+        "tickets": "Billets vendus",
+        "total": "Total encaissé",
+        "cash": "Espèces",
+        "mobile": "Mobile money",
+        "checkedIn": "Entrées validées"
+      },
+      "event": {
+        "title": "Événement",
+        "sold": "Vendus",
+        "float": "Fonds de caisse",
+        "opened": "Caisse ouverte à {time}",
+        "close": "Fermer la caisse"
+      },
+      "types": {
+        "title": "Types de billets",
+        "left": "{count, plural, one {# restant} other {# restants}}",
+        "soldOut": "Complet",
+        "less": "Retirer un billet {name}",
+        "more": "Ajouter un billet {name}"
+      },
+      "sale": {
+        "title": "Vente en cours ({count})",
+        "clear": "Vider",
+        "empty": "Ajoutez des billets avec le bouton +.",
+        "remove": "Retirer {name}",
+        "total": "Total",
+        "method": "Mode de paiement",
+        "cash": "Espèces",
+        "received": "Montant reçu",
+        "change": "Monnaie à rendre",
+        "missing": "Manque {amount}",
+        "payerPhone": "Numéro du payeur",
+        "payerHint": "Le client valide le paiement sur son téléphone.",
+        "buyer": "Nom du client (facultatif)",
+        "buyerPlaceholder": "Client au guichet",
+        "errPhone": "Saisissez un numéro de téléphone valide.",
+        "goCash": "Encaisser {total}",
+        "goMobile": "Envoyer la demande · {total}"
+      },
+      "recent": {
+        "title": "Ventes récentes",
+        "empty": "Aucune vente pour l'instant.",
+        "ref": "Référence",
+        "tickets": "Billets",
+        "amount": "Montant",
+        "payment": "Paiement",
+        "time": "Heure",
+        "actions": "Actions",
+        "print": "Imprimer",
+        "pending": "En attente"
+      },
+      "done": {
+        "paid": "Vente réussie",
+        "cancelled": "Vente annulée",
+        "failed": "Paiement refusé",
+        "waiting": "En attente du paiement",
+        "waitText": "Demande {provider} envoyée au {phone}. Le client doit valider sur son téléphone.",
+        "failedText": "Le paiement n'a pas abouti. Réessayez avec un autre numéro ou encaissez en espèces.",
+        "next": "Nouvelle vente",
+        "print": "{count, plural, one {Imprimer le billet} other {Imprimer les # billets}}",
+        "printA4": "PDF A4",
+        "cancel": "Annuler la vente",
+        "takeCash": "Encaisser en espèces",
+        "retry": "Renvoyer la demande"
+      },
+      "tips": {
+        "title": "Conseils guichet",
+        "a": "Comptez la monnaie devant le client avant de valider la vente.",
+        "b": "Pour le mobile money, attendez la confirmation à l'écran avant de remettre les billets.",
+        "c": "Fermez la caisse en fin de journée et imprimez le rapport pour l'organisateur."
+      },
+      "closing": {
+        "meta": "Fermer la caisse",
+        "back": "Retour au guichet",
+        "titleA": "Fermeture de",
+        "titleB": "caisse",
+        "sub": "Comptez les espèces, fermez la caisse et imprimez le rapport de fin de journée.",
+        "noneTitle": "Aucune caisse ouverte",
+        "noneText": "Ouvrez une caisse au guichet pour commencer à vendre.",
+        "openOne": "Aller au guichet",
+        "pending": "{count, plural, one {# vente est en attente de paiement : elle sera vérifiée puis annulée si elle n'est pas payée.} other {# ventes sont en attente de paiement : elles seront vérifiées puis annulées si elles ne sont pas payées.}}",
+        "count": "Comptage des espèces",
+        "counted": "Espèces comptées",
+        "note": "Remarque (facultatif)",
+        "notePlaceholder": "Ex. : écart expliqué, billet abîmé…",
+        "go": "Fermer la caisse",
+        "confirm": "Une fois fermée, la caisse ne peut plus vendre. Confirmer ?",
+        "cancel": "Annuler",
+        "yes": "Oui, fermer",
+        "tipsTitle": "Avant de fermer",
+        "tipA": "Comptez les espèces deux fois.",
+        "tipB": "Notez la raison de tout écart dans la remarque.",
+        "tipC": "Remettez le rapport signé et les espèces à l'organisateur."
+      },
+      "report": {
+        "title": "Rapport de caisse n° {id}",
+        "print": "Imprimer (ticket)",
+        "printA4": "PDF A4",
+        "opened": "Ouverture",
+        "closed": "Fermeture",
+        "orders": "Ventes",
+        "tickets": "Billets",
+        "cancelled": "Ventes annulées",
+        "total": "Total encaissé",
+        "cashBox": "Espèces",
+        "expected": "Espèces attendues",
+        "counted": "Espèces comptées",
+        "balanced": "Caisse juste",
+        "over": "Excédent de {amount}",
+        "short": "Manque de {amount}",
+        "byMethod": "Par mode de paiement",
+        "byCategory": "Par type de billet",
+        "ordersCount": "{count, plural, one {# vente} other {# ventes}}",
+        "hide": "Masquer le rapport"
+      },
+      "history": {
+        "title": "Caisses précédentes",
+        "empty": "Aucune caisse fermée.",
+        "tickets": "{count, plural, one {# billet} other {# billets}}",
+        "report": "Rapport"
       }
     }
   },

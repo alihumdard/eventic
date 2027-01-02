@@ -822,13 +822,20 @@
       "support": "Help & support",
       "eventsGroup": "Events",
       "salesGroup": "Sales",
-      "staff": "My staff"
+      "staff": "My staff",
+      "pos": "Box office (POS)",
+      "posClose": "Close the till",
+      "scan": "Ticket check"
     },
     "role": {
       "organizer": "Organizer",
       "verified": "Verified",
       "pending": "Pending verification",
-      "suspended": "Account suspended"
+      "suspended": "Account suspended",
+      "box_office": "Box office agent",
+      "gate": "Gate agent",
+      "admin": "Super admin",
+      "buyer": "Buyer"
     },
     "help": {
       "title": "Need help?",
@@ -1886,6 +1893,149 @@
         "a": "Create one account per person to know who sold or scanned what.",
         "b": "Only assign the events where the agent works.",
         "c": "Deactivate an account as soon as an agent stops working with you."
+      }
+    },
+    "pos": {
+      "meta": "Box office",
+      "titleA": "Box office",
+      "titleB": "sales",
+      "sub": "Sell tickets on site, take cash or mobile money and print the tickets.",
+      "error": "Something went wrong. Try again.",
+      "close": "Close",
+      "printError": "Could not open the PDF. Try again.",
+      "open": {
+        "title": "Open the till",
+        "sub": "Choose the event you are selling for today.",
+        "event": "Event",
+        "noneTitle": "No event available",
+        "noneText": "No published, ongoing event is assigned to you for the box office. Ask the organizer to assign you.",
+        "left": "{count, plural, =0 {Sold out} one {# ticket left} other {# tickets left}}",
+        "float": "Opening float",
+        "floatHint": "Cash in the till at opening (change). Leave 0 if empty.",
+        "go": "Open the till",
+        "history": "See previous tills"
+      },
+      "stats": {
+        "tickets": "Tickets sold",
+        "total": "Total taken",
+        "cash": "Cash",
+        "mobile": "Mobile money",
+        "checkedIn": "Checked in"
+      },
+      "event": {
+        "title": "Event",
+        "sold": "Sold",
+        "float": "Opening float",
+        "opened": "Till opened at {time}",
+        "close": "Close the till"
+      },
+      "types": {
+        "title": "Ticket types",
+        "left": "{count} left",
+        "soldOut": "Sold out",
+        "less": "Remove one {name} ticket",
+        "more": "Add one {name} ticket"
+      },
+      "sale": {
+        "title": "Current sale ({count})",
+        "clear": "Clear",
+        "empty": "Add tickets with the + button.",
+        "remove": "Remove {name}",
+        "total": "Total",
+        "method": "Payment method",
+        "cash": "Cash",
+        "received": "Amount received",
+        "change": "Change due",
+        "missing": "{amount} short",
+        "payerPhone": "Payer's number",
+        "payerHint": "The customer approves the payment on their phone.",
+        "buyer": "Customer name (optional)",
+        "buyerPlaceholder": "Walk-in customer",
+        "errPhone": "Enter a valid phone number.",
+        "goCash": "Take {total}",
+        "goMobile": "Send request · {total}"
+      },
+      "recent": {
+        "title": "Recent sales",
+        "empty": "No sales yet.",
+        "ref": "Reference",
+        "tickets": "Tickets",
+        "amount": "Amount",
+        "payment": "Payment",
+        "time": "Time",
+        "actions": "Actions",
+        "print": "Print",
+        "pending": "Pending"
+      },
+      "done": {
+        "paid": "Sale complete",
+        "cancelled": "Sale cancelled",
+        "failed": "Payment refused",
+        "waiting": "Waiting for payment",
+        "waitText": "{provider} request sent to {phone}. The customer must approve it on their phone.",
+        "failedText": "The payment did not go through. Retry with another number or take cash.",
+        "next": "New sale",
+        "print": "{count, plural, one {Print the ticket} other {Print the # tickets}}",
+        "printA4": "A4 PDF",
+        "cancel": "Cancel the sale",
+        "takeCash": "Take cash instead",
+        "retry": "Send the request again"
+      },
+      "tips": {
+        "title": "Box office tips",
+        "a": "Count the change in front of the customer before completing the sale.",
+        "b": "For mobile money, wait for the confirmation on screen before handing over the tickets.",
+        "c": "Close the till at the end of the day and print the report for the organizer."
+      },
+      "closing": {
+        "meta": "Close the till",
+        "back": "Back to the box office",
+        "titleA": "Close the",
+        "titleB": "till",
+        "sub": "Count the cash, close the till and print the end-of-day report.",
+        "noneTitle": "No open till",
+        "noneText": "Open a till at the box office to start selling.",
+        "openOne": "Go to the box office",
+        "pending": "{count, plural, one {# sale is waiting for payment: it will be checked, then cancelled if unpaid.} other {# sales are waiting for payment: they will be checked, then cancelled if unpaid.}}",
+        "count": "Cash count",
+        "counted": "Cash counted",
+        "note": "Note (optional)",
+        "notePlaceholder": "E.g. reason for a difference, damaged note…",
+        "go": "Close the till",
+        "confirm": "Once closed, the till cannot sell any more. Confirm?",
+        "cancel": "Cancel",
+        "yes": "Yes, close",
+        "tipsTitle": "Before closing",
+        "tipA": "Count the cash twice.",
+        "tipB": "Write the reason for any difference in the note.",
+        "tipC": "Hand the signed report and the cash to the organizer."
+      },
+      "report": {
+        "title": "Till report #{id}",
+        "print": "Print (receipt)",
+        "printA4": "A4 PDF",
+        "opened": "Opened",
+        "closed": "Closed",
+        "orders": "Sales",
+        "tickets": "Tickets",
+        "cancelled": "Cancelled sales",
+        "total": "Total taken",
+        "cashBox": "Cash",
+        "expected": "Expected cash",
+        "counted": "Cash counted",
+        "balanced": "Till balanced",
+        "over": "{amount} over",
+        "short": "{amount} short",
+        "byMethod": "By payment method",
+        "byCategory": "By ticket type",
+        "ordersCount": "{count, plural, one {# sale} other {# sales}}",
+        "hide": "Hide the report"
+      },
+      "history": {
+        "title": "Previous tills",
+        "empty": "No closed till yet.",
+        "tickets": "{count, plural, one {# ticket} other {# tickets}}",
+        "report": "Report"
       }
     }
   },
