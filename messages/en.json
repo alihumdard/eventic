@@ -1308,6 +1308,127 @@
         "Duplicate an event to save time on a new edition."
       ],
       "noDate": "Date to be set"
+    },
+    "orders": {
+      "meta": "Bookings and orders",
+      "crumb": "Bookings",
+      "titleA": "Bookings &",
+      "titleB": "orders",
+      "sub": "View, filter and track every booking for your events, online and at the box office.",
+      "stats": {
+        "total": "Bookings",
+        "paid": "Confirmed",
+        "pending": "Pending",
+        "cancelled": "Cancelled or expired",
+        "cancelledHint": "Orders that were never paid: cancelled, expired or payment refused.",
+        "revenue": "Sales",
+        "revenueHint": "Total of paid tickets, before the 3% EvenTIC commission."
+      },
+      "filters": {
+        "event": "Event",
+        "allEvents": "All events",
+        "ticket": "Ticket type",
+        "allTickets": "All tickets",
+        "pickEvent": "Tickets: choose an event",
+        "status": "Status",
+        "allStatus": "All statuses",
+        "channel": "Channel",
+        "allChannels": "Online and box office",
+        "period": "Period",
+        "from": "From",
+        "to": "To",
+        "statuses": {
+          "paid": "Confirmed",
+          "pending": "Pending",
+          "cancelled": "Cancelled or expired",
+          "refunded": "Refunded"
+        }
+      },
+      "search": "Name, email, phone or order no.…",
+      "export": "Export (CSV)",
+      "exportError": "The export could not be downloaded. Please try again.",
+      "fileName": "bookings",
+      "clear": "Clear filters",
+      "cols": {
+        "order": "Order",
+        "buyer": "Buyer",
+        "event": "Event",
+        "qty": "Qty",
+        "amount": "Amount",
+        "status": "Status",
+        "date": "Date",
+        "actions": "Actions"
+      },
+      "status": {
+        "paid": "Confirmed",
+        "pending": "Pending",
+        "failed": "Failed",
+        "expired": "Expired",
+        "cancelled": "Cancelled",
+        "refunded": "Refunded"
+      },
+      "channel": {
+        "online": "Online",
+        "pos": "Box office"
+      },
+      "view": "View order {ref}",
+      "empty": "No bookings yet",
+      "emptyText": "Orders for your published events will show here from the first sale.",
+      "emptyFilter": "No bookings match these filters",
+      "showing": "{from}–{to} of {total} bookings",
+      "prev": "Previous page",
+      "next": "Next page",
+      "page": "Page {n}",
+      "detail": {
+        "title": "Order details",
+        "none": "Select an order.",
+        "error": "This order could not be loaded.",
+        "order": "Order",
+        "buyer": "Buyer",
+        "event": "Event",
+        "tickets": "Tickets",
+        "amount": "Amount",
+        "status": "Status",
+        "full": "View full order",
+        "close": "Close",
+        "placed": "Placed on {date}",
+        "money": "Amounts",
+        "subtotal": "Tickets",
+        "fee": "Service fee",
+        "commission": "EvenTIC commission ({rate}%)",
+        "net": "Net for you",
+        "lines": "Breakdown",
+        "ticketList": "{count, plural, one {# ticket} other {# tickets}}",
+        "seat": "Seat",
+        "payments": "Payments"
+      },
+      "ticket": {
+        "valid": "Valid",
+        "used": "Used",
+        "void": "Void"
+      },
+      "payment": {
+        "pending": "Pending",
+        "success": "Successful",
+        "failed": "Failed",
+        "expired": "Expired",
+        "refunded": "Refunded",
+        "cash": "Cash"
+      },
+      "analytics": {
+        "title": "Booking analytics",
+        "paid": "Confirmed",
+        "pending": "Pending",
+        "cancelled": "Cancelled or expired",
+        "revenue": "Sales",
+        "commission": "of which EvenTIC commission"
+      },
+      "tips": "Tips",
+      "tipsList": [
+        "Filter by event and ticket type to prepare check-in.",
+        "Export to CSV for your accounts (opens in Excel).",
+        "A pending order confirms itself as soon as the buyer approves the payment."
+      ]
     }
   },
   "checkout": {

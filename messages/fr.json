@@ -1308,6 +1308,127 @@
         "Dupliquez un événement pour gagner du temps sur une nouvelle édition."
       ],
       "noDate": "Date à définir"
+    },
+    "orders": {
+      "meta": "Réservations et commandes",
+      "crumb": "Réservations",
+      "titleA": "Réservations &",
+      "titleB": "commandes",
+      "sub": "Consultez, filtrez et suivez toutes les réservations de vos événements, en ligne et au guichet.",
+      "stats": {
+        "total": "Réservations",
+        "paid": "Confirmées",
+        "pending": "En attente",
+        "cancelled": "Annulées ou expirées",
+        "cancelledHint": "Commandes jamais payées : annulées, expirées ou paiement refusé.",
+        "revenue": "Ventes",
+        "revenueHint": "Total des billets payés, avant la commission EvenTIC de 3 %."
+      },
+      "filters": {
+        "event": "Événement",
+        "allEvents": "Tous les événements",
+        "ticket": "Type de billet",
+        "allTickets": "Tous les billets",
+        "pickEvent": "Billets : choisissez un événement",
+        "status": "Statut",
+        "allStatus": "Tous les statuts",
+        "channel": "Canal",
+        "allChannels": "En ligne et guichet",
+        "period": "Période",
+        "from": "Du",
+        "to": "Au",
+        "statuses": {
+          "paid": "Confirmées",
+          "pending": "En attente",
+          "cancelled": "Annulées ou expirées",
+          "refunded": "Remboursées"
+        }
+      },
+      "search": "Nom, e-mail, téléphone ou n° de commande…",
+      "export": "Exporter (CSV)",
+      "exportError": "L'export n'a pas pu être téléchargé. Réessayez.",
+      "fileName": "reservations",
+      "clear": "Effacer les filtres",
+      "cols": {
+        "order": "Commande",
+        "buyer": "Acheteur",
+        "event": "Événement",
+        "qty": "Qté",
+        "amount": "Montant",
+        "status": "Statut",
+        "date": "Date",
+        "actions": "Actions"
+      },
+      "status": {
+        "paid": "Confirmée",
+        "pending": "En attente",
+        "failed": "Échouée",
+        "expired": "Expirée",
+        "cancelled": "Annulée",
+        "refunded": "Remboursée"
+      },
+      "channel": {
+        "online": "En ligne",
+        "pos": "Guichet"
+      },
+      "view": "Voir la commande {ref}",
+      "empty": "Aucune réservation pour l'instant",
+      "emptyText": "Les commandes de vos événements publiés apparaîtront ici dès la première vente.",
+      "emptyFilter": "Aucune réservation ne correspond à ces filtres",
+      "showing": "{from}–{to} sur {total} réservations",
+      "prev": "Page précédente",
+      "next": "Page suivante",
+      "page": "Page {n}",
+      "detail": {
+        "title": "Détails de la commande",
+        "none": "Sélectionnez une commande.",
+        "error": "Impossible de charger cette commande.",
+        "order": "Commande",
+        "buyer": "Acheteur",
+        "event": "Événement",
+        "tickets": "Billets",
+        "amount": "Montant",
+        "status": "Statut",
+        "full": "Voir la commande complète",
+        "close": "Fermer",
+        "placed": "Passée le {date}",
+        "money": "Montants",
+        "subtotal": "Billets",
+        "fee": "Frais de service",
+        "commission": "Commission EvenTIC ({rate} %)",
+        "net": "Net pour vous",
+        "lines": "Détail",
+        "ticketList": "{count, plural, one {# billet} other {# billets}}",
+        "seat": "Place",
+        "payments": "Paiements"
+      },
+      "ticket": {
+        "valid": "Valide",
+        "used": "Utilisé",
+        "void": "Annulé"
+      },
+      "payment": {
+        "pending": "En attente",
+        "success": "Réussi",
+        "failed": "Échoué",
+        "expired": "Expiré",
+        "refunded": "Remboursé",
+        "cash": "Espèces"
+      },
+      "analytics": {
+        "title": "Analyse des réservations",
+        "paid": "Confirmées",
+        "pending": "En attente",
+        "cancelled": "Annulées ou expirées",
+        "revenue": "Ventes",
+        "commission": "dont commission EvenTIC"
+      },
+      "tips": "Conseils",
+      "tipsList": [
+        "Filtrez par événement et par type de billet pour préparer l'accueil.",
+        "Exportez en CSV pour votre comptabilité (s'ouvre dans Excel).",
+        "Une commande en attente se confirme toute seule dès que l'acheteur valide le paiement."
+      ]
     }
   },
   "checkout": {
