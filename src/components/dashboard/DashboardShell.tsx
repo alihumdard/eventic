@@ -119,6 +119,7 @@ export function DashboardShell({
                 items: [
                   { href: "/admin/organizers", label: t("nav.adminOrganizers"), icon: Building2 },
                   { href: "/admin/payouts", label: t("nav.adminPayouts"), icon: Wallet },
+                  { href: "/admin/settings", label: t("nav.adminSettings"), icon: Settings },
                 ],
               },
               {

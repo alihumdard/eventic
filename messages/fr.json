@@ -829,7 +829,8 @@
       "posClose": "Clôture de caisse",
       "scan": "Contrôle des billets",
       "adminOrganizers": "Organisateurs",
-      "adminPayouts": "Paiements organisateurs"
+      "adminPayouts": "Paiements organisateurs",
+      "adminSettings": "Réglages"
     },
     "role": {
       "organizer": "Organisateur",
@@ -2364,6 +2365,99 @@
           "a": "Vérifiez que le nom du titulaire correspond à l'organisateur.",
           "b": "Enregistrez le virement seulement après confirmation de l'opérateur.",
           "c": "Gardez la référence de transaction : elle est affichée à l'organisateur."
+        }
+      },
+      "settings": {
+        "meta": "Réglages de la plateforme",
+        "titleA": "Réglages de la",
+        "titleB": "plateforme",
+        "sub": "Commission, frais, moyens de paiement, témoignages et contenu du site.",
+        "tabs": {
+          "fees": "Commission et frais",
+          "payments": "Moyens de paiement",
+          "testimonials": "Témoignages",
+          "content": "Contenu"
+        },
+        "password": "Votre mot de passe",
+        "passwordHint": "Demandé pour modifier l'argent et les clés.",
+        "fees": {
+          "title": "Commission et frais",
+          "rate": "Commission de la plateforme",
+          "rateHint": "Prélevée sur chaque billet vendu (3 % selon le cahier des charges). Un taux propre à un organisateur reste prioritaire.",
+          "fee": "Frais de service acheteur",
+          "feeHint": "Ajoutés à chaque commande en ligne. 0 = aucun frais. Jamais au guichet.",
+          "min": "Paiement minimum organisateur",
+          "minHint": "Plus petit montant qu'un organisateur peut demander.",
+          "save": "Enregistrer",
+          "example": "Exemple pour un billet à 10 000 FCFA",
+          "exTicket": "Prix du billet",
+          "exFee": "Frais de service",
+          "exBuyer": "Payé par l'acheteur",
+          "exCommission": "Commission EvenTIC ({rate} %)",
+          "exOrganizer": "Revenu de l'organisateur",
+          "future": "Les changements s'appliquent aux nouvelles commandes ; les commandes passées gardent leur taux."
+        },
+        "payments": {
+          "sandbox": "Mode démo actif (EVENTIC_PAYMENTS_SANDBOX) : les paiements sont simulés quelles que soient les clés. Désactivez-le sur le serveur de production.",
+          "security": "Les clés sont chiffrées dans la base de données et ne sont jamais réaffichées. Chaque modification est inscrite au journal d'audit (sans les valeurs).",
+          "connected": "Connecté",
+          "notConnected": "Non connecté",
+          "noApi": "API à venir",
+          "noApiText": "Aucune API publique n'est disponible pour ce moyen de paiement. Il sera branché dès que l'opérateur ou un agrégateur fournira sa documentation.",
+          "fields": {
+            "api_key": "Clé API",
+            "webhook_secret": "Secret du webhook",
+            "base_url": "URL de l'API",
+            "webhook_ips": "IP autorisées du webhook (facultatif)",
+            "client_id": "Client ID",
+            "client_secret": "Client secret",
+            "country": "Code pays"
+          },
+          "source": {
+            "settings": "enregistré ici",
+            "env": "fichier .env du serveur"
+          },
+          "keep": "Laisser vide pour garder ({hint})",
+          "empty": "Non renseigné",
+          "toggle": "Afficher ou masquer",
+          "remove": "Supprimer cette clé",
+          "webhook": "URL de webhook à donner à l'opérateur",
+          "copy": "Copier",
+          "save": "Enregistrer les clés"
+        },
+        "testimonials": {
+          "title": "Témoignages de la page d'accueil",
+          "add": "Ajouter",
+          "rule": "Publiez uniquement de vrais témoignages, avec l'accord de la personne. Les exemples de démonstration (« Exemple : … ») doivent être masqués ou supprimés avant le lancement.",
+          "empty": "Aucun témoignage. La section est masquée sur la page d'accueil.",
+          "up": "Monter",
+          "down": "Descendre",
+          "stars": "{n} sur 5",
+          "shown": "Affiché",
+          "hidden": "Masqué",
+          "edit": "Modifier",
+          "delete": "Supprimer",
+          "cancel": "Annuler",
+          "confirmTitle": "Supprimer ce témoignage ?",
+          "confirmText": "Le témoignage de {name} sera supprimé définitivement.",
+          "addTitle": "Nouveau témoignage",
+          "editTitle": "Modifier le témoignage",
+          "name": "Nom de la personne",
+          "role": "Rôle (FR)",
+          "roleEn": "Rôle (EN)",
+          "quoteFr": "Témoignage (FR)",
+          "quoteEn": "Témoignage (EN, facultatif)",
+          "rating": "Note",
+          "approve": "Afficher sur la page d'accueil",
+          "consent": "En publiant, vous confirmez que la personne a donné son accord.",
+          "save": "Enregistrer"
+        },
+        "content": {
+          "title": "Vidéo « Comment ça marche »",
+          "text": "Vidéo affichée sur la page d'accueil, dans la section « Voir EvenTIC en action ». Sans vidéo, la section est masquée.",
+          "video": "Lien de la vidéo",
+          "videoHint": "YouTube, Vimeo ou un fichier .mp4.",
+          "save": "Enregistrer"
         }
       }
     }
