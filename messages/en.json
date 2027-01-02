@@ -821,7 +821,8 @@
       },
       "support": "Help & support",
       "eventsGroup": "Events",
-      "salesGroup": "Sales"
+      "salesGroup": "Sales",
+      "staff": "My staff"
     },
     "role": {
       "organizer": "Organizer",
@@ -1797,6 +1798,94 @@
         "errAccount": "Enter the account number.",
         "errName": "Enter the account holder name.",
         "errPassword": "Enter your current password."
+      }
+    },
+    "staff": {
+      "meta": "My staff",
+      "crumb": "My staff",
+      "title": "My staff",
+      "sub": "Create accounts for your box office and gate agents, and choose which events they work on.",
+      "add": "Add an agent",
+      "close": "Close",
+      "list": "Agents",
+      "error": "The action could not be done. Please try again.",
+      "stats": {
+        "total": "Agents",
+        "boxOffice": "Box office",
+        "gate": "Gate control",
+        "active": "Active accounts"
+      },
+      "emptyTitle": "No agent yet",
+      "emptyText": "Add a box office agent to sell on site, or a gate agent to scan tickets at the entrance.",
+      "suspended": "Deactivated",
+      "lastLogin": "Last login: {date}",
+      "neverLogged": "Never logged in",
+      "roles": {
+        "box_office": "Box office",
+        "gate": "Gate control"
+      },
+      "roleText": {
+        "box_office": "Sells and prints tickets on site, takes cash or mobile money.",
+        "gate": "Scans and validates tickets at the entrance."
+      },
+      "rolesTitle": "Roles",
+      "rolesNote": "An agent only sees the events you assign.",
+      "events": "{count, plural, =0 {No event} one {# event} other {# events}}",
+      "sold": "{count, plural, =0 {No sales} one {# sale} other {# sales}} · {amount}",
+      "scanned": "{count, plural, =0 {No entries scanned} one {# entry scanned} other {# entries scanned}}",
+      "edit": "Edit",
+      "newPassword": "New password",
+      "delete": "Delete",
+      "form": {
+        "addTitle": "Add an agent",
+        "addSub": "A password is created automatically and shown once.",
+        "editTitle": "Edit agent",
+        "role": "Role",
+        "name": "Name",
+        "namePlaceholder": "e.g. Box office 2 or Moussa Issa",
+        "email": "Login email",
+        "emailHint": "The agent logs in with this email.",
+        "phone": "Phone (optional)",
+        "events": "Assigned events",
+        "all": "Select all",
+        "none": "Clear all",
+        "noEvents": "Create an event first to assign it.",
+        "draft": "draft",
+        "eventsHint": "{count, plural, =0 {No event chosen: the agent cannot do anything yet.} one {# event chosen.} other {# events chosen.}}",
+        "active": "Active account",
+        "activeHint": "Untick to block this agent's login. They are signed out at once.",
+        "cancel": "Cancel",
+        "save": "Save",
+        "create": "Create account",
+        "errName": "Enter a name.",
+        "errEmail": "Invalid email address.",
+        "errPhone": "Invalid number."
+      },
+      "confirm": {
+        "passwordTitle": "New password for {name}?",
+        "passwordText": "The old password stops working and the agent is signed out of their devices.",
+        "passwordGo": "Create a new password",
+        "deleteTitle": "Delete {name}?",
+        "deleteText": "If this agent already sold or scanned tickets, the account is kept for your reports and only deactivated.",
+        "deleteGo": "Delete"
+      },
+      "creds": {
+        "createdTitle": "Account created",
+        "resetTitle": "New password",
+        "url": "Login address",
+        "email": "Email",
+        "password": "Password",
+        "once": "Write down or copy this password now: it will not be shown again. If it is lost, create a new one.",
+        "copy": "Copy credentials",
+        "copied": "Copied",
+        "done": "I wrote it down",
+        "copyText": "Hello {name}, here are your EvenTIC access details.\nLogin: {url}\nEmail: {email}\nPassword: {password}"
+      },
+      "tips": {
+        "title": "Tips",
+        "a": "Create one account per person to know who sold or scanned what.",
+        "b": "Only assign the events where the agent works.",
+        "c": "Deactivate an account as soon as an agent stops working with you."
       }
     }
   },

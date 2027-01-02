@@ -821,7 +821,8 @@
       },
       "support": "Aide et support",
       "eventsGroup": "Événements",
-      "salesGroup": "Ventes"
+      "salesGroup": "Ventes",
+      "staff": "Mon équipe"
     },
     "role": {
       "organizer": "Organisateur",
@@ -1797,6 +1798,94 @@
         "errAccount": "Entrez le numéro de compte.",
         "errName": "Entrez le nom du titulaire.",
         "errPassword": "Entrez votre mot de passe actuel."
+      }
+    },
+    "staff": {
+      "meta": "Mon équipe",
+      "crumb": "Mon équipe",
+      "title": "Mon équipe",
+      "sub": "Créez les comptes de vos agents de guichet et de contrôle d'entrée, et choisissez sur quels événements ils travaillent.",
+      "add": "Ajouter un agent",
+      "close": "Fermer",
+      "list": "Agents",
+      "error": "L'action n'a pas pu être faite. Réessayez.",
+      "stats": {
+        "total": "Agents",
+        "boxOffice": "Guichet",
+        "gate": "Contrôle d'entrée",
+        "active": "Comptes actifs"
+      },
+      "emptyTitle": "Pas encore d'agent",
+      "emptyText": "Ajoutez un agent de guichet pour vendre sur place, ou un agent de contrôle pour scanner les billets à l'entrée.",
+      "suspended": "Désactivé",
+      "lastLogin": "Dernière connexion : {date}",
+      "neverLogged": "Jamais connecté",
+      "roles": {
+        "box_office": "Guichet",
+        "gate": "Contrôle d'entrée"
+      },
+      "roleText": {
+        "box_office": "Vend et imprime des billets sur place, encaisse en espèces ou mobile money.",
+        "gate": "Scanne et valide les billets à l'entrée."
+      },
+      "rolesTitle": "Rôles",
+      "rolesNote": "Un agent ne voit que les événements que vous lui attribuez.",
+      "events": "{count, plural, =0 {Aucun événement} one {# événement} other {# événements}}",
+      "sold": "{count, plural, =0 {Aucune vente} one {# vente} other {# ventes}} · {amount}",
+      "scanned": "{count, plural, =0 {Aucune entrée scannée} one {# entrée scannée} other {# entrées scannées}}",
+      "edit": "Modifier",
+      "newPassword": "Nouveau mot de passe",
+      "delete": "Supprimer",
+      "form": {
+        "addTitle": "Ajouter un agent",
+        "addSub": "Un mot de passe est créé automatiquement et affiché une seule fois.",
+        "editTitle": "Modifier l'agent",
+        "role": "Rôle",
+        "name": "Nom",
+        "namePlaceholder": "ex. Guichet 2 ou Moussa Issa",
+        "email": "E-mail de connexion",
+        "emailHint": "L'agent se connecte avec cet e-mail.",
+        "phone": "Téléphone (facultatif)",
+        "events": "Événements attribués",
+        "all": "Tout cocher",
+        "none": "Tout décocher",
+        "noEvents": "Créez d'abord un événement pour pouvoir l'attribuer.",
+        "draft": "brouillon",
+        "eventsHint": "{count, plural, =0 {Aucun événement choisi : l'agent ne pourra rien faire pour l'instant.} one {# événement choisi.} other {# événements choisis.}}",
+        "active": "Compte actif",
+        "activeHint": "Décochez pour bloquer la connexion de cet agent. Il est déconnecté tout de suite.",
+        "cancel": "Annuler",
+        "save": "Enregistrer",
+        "create": "Créer le compte",
+        "errName": "Entrez un nom.",
+        "errEmail": "Adresse e-mail invalide.",
+        "errPhone": "Numéro invalide."
+      },
+      "confirm": {
+        "passwordTitle": "Nouveau mot de passe pour {name} ?",
+        "passwordText": "L'ancien mot de passe ne marchera plus et l'agent sera déconnecté de ses appareils.",
+        "passwordGo": "Créer un nouveau mot de passe",
+        "deleteTitle": "Supprimer {name} ?",
+        "deleteText": "Si cet agent a déjà vendu ou scanné des billets, son compte est gardé pour vos rapports et seulement désactivé.",
+        "deleteGo": "Supprimer"
+      },
+      "creds": {
+        "createdTitle": "Compte créé",
+        "resetTitle": "Nouveau mot de passe",
+        "url": "Adresse de connexion",
+        "email": "E-mail",
+        "password": "Mot de passe",
+        "once": "Notez ou copiez ce mot de passe maintenant : il ne sera plus affiché. En cas d'oubli, créez-en un nouveau.",
+        "copy": "Copier les identifiants",
+        "copied": "Copié",
+        "done": "J'ai noté",
+        "copyText": "Bonjour {name}, voici vos accès EvenTIC.\nConnexion : {url}\nE-mail : {email}\nMot de passe : {password}"
+      },
+      "tips": {
+        "title": "Conseils",
+        "a": "Créez un compte par personne pour savoir qui a vendu ou scanné quoi.",
+        "b": "Attribuez seulement les événements où l'agent travaille.",
+        "c": "Désactivez un compte dès qu'un agent ne travaille plus avec vous."
       }
     }
   },

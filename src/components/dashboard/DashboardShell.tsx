@@ -27,6 +27,7 @@ import {
   Users,
   Wallet,
   X,
+  UserCog,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
@@ -112,6 +113,7 @@ export function DashboardShell({
               { href: "/organizer/attendees", label: t("nav.attendees"), icon: Users },
             ],
           },
+          { href: "/organizer/staff", label: t("nav.staff"), icon: UserCog },
         ],
       },
       {
