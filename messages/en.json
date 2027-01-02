@@ -2037,6 +2037,123 @@
         "tickets": "{count, plural, one {# ticket} other {# tickets}}",
         "report": "Report"
       }
+    },
+    "scan": {
+      "meta": "Ticket check",
+      "titleA": "QR scanner and",
+      "titleB": "ticket check",
+      "sub": "Scan QR codes, verify tickets and follow entries in real time.",
+      "dismiss": "Close",
+      "event": "Event",
+      "noneTitle": "No event to check",
+      "noneText": "No published, ongoing event is assigned to you for access control. Ask the organizer to assign you.",
+      "scanTitle": "Scan the ticket QR code",
+      "stats": {
+        "tickets": "Tickets issued",
+        "checkedIn": "Checked in",
+        "pending": "Not yet in",
+        "refused": "Refused scans"
+      },
+      "mode": {
+        "title": "Verification mode",
+        "camera": "QR scanner",
+        "manual": "Manual entry"
+      },
+      "settings": {
+        "title": "Entry settings",
+        "autoCheckIn": "Check in on scan",
+        "sound": "Sound and vibration",
+        "details": "Show ticket details",
+        "single": "Each ticket can enter only once."
+      },
+      "camera": {
+        "idle": "Tap “Turn on camera”, then aim at the ticket QR code.",
+        "starting": "Opening the camera…",
+        "start": "Turn on camera",
+        "stop": "Stop the camera",
+        "upload": "Upload a QR image",
+        "torch": "Flashlight",
+        "denied": "Camera access denied. Allow the camera in the browser settings.",
+        "https": "The camera only works on a secure page (https).",
+        "failed": "Could not open the camera. Use manual entry.",
+        "noQr": "No readable QR code in this image."
+      },
+      "manual": {
+        "title": "Manual entry",
+        "hint": "Type the 10-character code printed under the ticket QR code.",
+        "label": "Ticket code",
+        "go": "Check the ticket"
+      },
+      "result": {
+        "title": "Verification result",
+        "empty": "Scan a ticket to see the result here.",
+        "holder": "Holder",
+        "category": "Ticket",
+        "order": "Order",
+        "code": "Code",
+        "usedAt": "Already in",
+        "checkIn": "Check in",
+        "offline": "Offline: will be synced"
+      },
+      "results": {
+        "valid": {
+          "title": "Valid ticket",
+          "text": "Checked in. Let them in.",
+          "short": "Checked in"
+        },
+        "verified": {
+          "title": "Valid ticket",
+          "text": "The ticket is not used yet. Check in to let them in.",
+          "short": "Verified"
+        },
+        "already_used": {
+          "title": "Already used",
+          "text": "This ticket has already entered. Refuse entry.",
+          "short": "Already used"
+        },
+        "wrong_event": {
+          "title": "Other event",
+          "text": "This ticket is for another event.",
+          "short": "Other event"
+        },
+        "void": {
+          "title": "Cancelled ticket",
+          "text": "This ticket was cancelled or refunded.",
+          "short": "Cancelled"
+        },
+        "invalid": {
+          "title": "Invalid ticket",
+          "text": "Unknown code or altered QR code. Refuse entry.",
+          "short": "Invalid"
+        }
+      },
+      "recent": {
+        "title": "Recent scans",
+        "empty": "No scans yet.",
+        "unknown": "Unknown ticket",
+        "offline": "offline"
+      },
+      "offline": {
+        "title": "Offline mode",
+        "none": "Download the ticket list before doors open to keep scanning without a connection.",
+        "have": "{count} tickets saved on this device (updated at {time}).",
+        "download": "Download the list",
+        "update": "Update the list",
+        "sync": "{count, plural, one {Sync # scan} other {Sync # scans}}",
+        "ready": "{count} tickets saved. Scanning will work without a connection.",
+        "synced": "{count, plural, one {# scan synced} other {# scans synced}}{conflicts, plural, =0 {.} other {, # already used.}}",
+        "syncFailed": "Could not sync. Try again when the connection is back.",
+        "noList": "No connection and no offline list for this event.",
+        "banner": "No connection: scans are checked against the saved list and will sync when the network is back.",
+        "bannerNoList": "No connection and no offline list: tickets cannot be checked."
+      },
+      "tips": {
+        "title": "Access control tips",
+        "a": "Hold the QR code 15–20 cm from the camera, in good light.",
+        "b": "Download the offline list before doors open.",
+        "c": "When in doubt, type the code by hand.",
+        "d": "Check the ticket type (VIP, etc.) before letting people in."
+      }
     }
   },
   "checkout": {

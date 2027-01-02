@@ -2037,6 +2037,123 @@
         "tickets": "{count, plural, one {# billet} other {# billets}}",
         "report": "Rapport"
       }
+    },
+    "scan": {
+      "meta": "Contrôle des billets",
+      "titleA": "Scanner QR et",
+      "titleB": "contrôle des billets",
+      "sub": "Scannez les QR codes, vérifiez les billets et suivez les entrées en temps réel.",
+      "dismiss": "Fermer",
+      "event": "Événement",
+      "noneTitle": "Aucun événement à contrôler",
+      "noneText": "Aucun événement publié et en cours ne vous est attribué pour le contrôle d'accès. Demandez à l'organisateur de vous l'attribuer.",
+      "scanTitle": "Scanner le QR code du billet",
+      "stats": {
+        "tickets": "Billets émis",
+        "checkedIn": "Entrées validées",
+        "pending": "Pas encore entrés",
+        "refused": "Scans refusés"
+      },
+      "mode": {
+        "title": "Mode de vérification",
+        "camera": "Scanner QR",
+        "manual": "Saisie manuelle"
+      },
+      "settings": {
+        "title": "Réglages d'entrée",
+        "autoCheckIn": "Valider l'entrée au scan",
+        "sound": "Son et vibration",
+        "details": "Afficher les infos du billet",
+        "single": "Chaque billet ne peut entrer qu'une seule fois."
+      },
+      "camera": {
+        "idle": "Appuyez sur « Activer la caméra » puis visez le QR code du billet.",
+        "starting": "Ouverture de la caméra…",
+        "start": "Activer la caméra",
+        "stop": "Arrêter la caméra",
+        "upload": "Importer une image du QR",
+        "torch": "Lampe torche",
+        "denied": "Accès à la caméra refusé. Autorisez la caméra dans les réglages du navigateur.",
+        "https": "La caméra ne fonctionne que sur une page sécurisée (https).",
+        "failed": "Impossible d'ouvrir la caméra. Utilisez la saisie manuelle.",
+        "noQr": "Aucun QR code lisible sur cette image."
+      },
+      "manual": {
+        "title": "Saisie manuelle",
+        "hint": "Tapez le code à 10 caractères imprimé sous le QR code du billet.",
+        "label": "Code du billet",
+        "go": "Vérifier le billet"
+      },
+      "result": {
+        "title": "Résultat de la vérification",
+        "empty": "Scannez un billet pour voir le résultat ici.",
+        "holder": "Titulaire",
+        "category": "Billet",
+        "order": "Commande",
+        "code": "Code",
+        "usedAt": "Déjà entré",
+        "checkIn": "Valider l'entrée",
+        "offline": "Hors ligne : sera synchronisé"
+      },
+      "results": {
+        "valid": {
+          "title": "Billet valide",
+          "text": "Entrée validée. Laissez passer.",
+          "short": "Entrée validée"
+        },
+        "verified": {
+          "title": "Billet valide",
+          "text": "Le billet n'est pas encore utilisé. Validez l'entrée pour laisser passer.",
+          "short": "Vérifié"
+        },
+        "already_used": {
+          "title": "Déjà utilisé",
+          "text": "Ce billet est déjà entré. Refusez l'entrée.",
+          "short": "Déjà utilisé"
+        },
+        "wrong_event": {
+          "title": "Autre événement",
+          "text": "Ce billet est pour un autre événement.",
+          "short": "Autre événement"
+        },
+        "void": {
+          "title": "Billet annulé",
+          "text": "Ce billet a été annulé ou remboursé.",
+          "short": "Annulé"
+        },
+        "invalid": {
+          "title": "Billet invalide",
+          "text": "Code inconnu ou QR code modifié. Refusez l'entrée.",
+          "short": "Invalide"
+        }
+      },
+      "recent": {
+        "title": "Derniers scans",
+        "empty": "Aucun scan pour l'instant.",
+        "unknown": "Billet inconnu",
+        "offline": "hors ligne"
+      },
+      "offline": {
+        "title": "Mode hors ligne",
+        "none": "Téléchargez la liste des billets avant l'ouverture des portes pour continuer à scanner sans connexion.",
+        "have": "{count} billets enregistrés sur cet appareil (mis à jour à {time}).",
+        "download": "Télécharger la liste",
+        "update": "Mettre à jour la liste",
+        "sync": "{count, plural, one {Synchroniser # scan} other {Synchroniser # scans}}",
+        "ready": "{count} billets enregistrés. Le scan fonctionnera sans connexion.",
+        "synced": "{count, plural, one {# scan synchronisé} other {# scans synchronisés}}{conflicts, plural, =0 {.} one {, dont # déjà utilisé.} other {, dont # déjà utilisés.}}",
+        "syncFailed": "Synchronisation impossible. Réessayez quand la connexion revient.",
+        "noList": "Pas de connexion et aucune liste hors ligne pour cet événement.",
+        "banner": "Pas de connexion : les scans sont vérifiés avec la liste enregistrée et seront synchronisés au retour du réseau.",
+        "bannerNoList": "Pas de connexion et aucune liste hors ligne : les billets ne peuvent pas être vérifiés."
+      },
+      "tips": {
+        "title": "Conseils contrôle d'accès",
+        "a": "Tenez le QR code à 15–20 cm de la caméra, bien éclairé.",
+        "b": "Téléchargez la liste hors ligne avant l'ouverture des portes.",
+        "c": "En cas de doute, utilisez la saisie manuelle du code.",
+        "d": "Vérifiez le type de billet (VIP, etc.) avant de laisser passer."
+      }
     }
   },
   "checkout": {

@@ -135,6 +135,7 @@ export function DashboardShell({
           },
           { href: "/organizer/staff", label: t("nav.staff"), icon: UserCog },
           { href: "/pos", label: t("nav.pos"), icon: Store, exact: true },
+          { href: "/scan", label: t("nav.scan"), icon: ScanLine, exact: true },
         ],
       },
       {
