@@ -817,7 +817,9 @@
       "groups": {
         "manage": "Gestion",
         "finance": "Finances",
-        "account": "Compte"
+        "account": "Compte",
+        "platform": "Plateforme",
+        "operations": "Opérations"
       },
       "support": "Aide et support",
       "eventsGroup": "Événements",
@@ -825,7 +827,9 @@
       "staff": "Mon équipe",
       "pos": "Guichet (POS)",
       "posClose": "Clôture de caisse",
-      "scan": "Contrôle des billets"
+      "scan": "Contrôle des billets",
+      "adminOrganizers": "Organisateurs",
+      "adminPayouts": "Paiements organisateurs"
     },
     "role": {
       "organizer": "Organisateur",
@@ -1590,7 +1594,9 @@
       "history": {
         "title": "Historique des virements",
         "empty": "Aucune demande de virement pour le moment.",
-        "cancel": "Annuler la demande"
+        "cancel": "Annuler la demande",
+        "reason": "Motif du refus : {reason}",
+        "transfer": "Virement : {ref}"
       },
       "status": {
         "requested": "En attente",
@@ -2153,6 +2159,212 @@
         "b": "Téléchargez la liste hors ligne avant l'ouverture des portes.",
         "c": "En cas de doute, utilisez la saisie manuelle du code.",
         "d": "Vérifiez le type de billet (VIP, etc.) avant de laisser passer."
+      }
+    },
+    "admin": {
+      "home": {
+        "meta": "Administration",
+        "titleA": "Tableau de bord",
+        "titleB": "plateforme",
+        "sub": "Ventes, commission et activité de toute la plateforme EvenTIC.",
+        "period": "Période",
+        "periods": {
+          "7": "7 j",
+          "30": "30 j",
+          "90": "90 j",
+          "365": "12 mois"
+        },
+        "kpi": {
+          "gross": "Ventes de billets",
+          "commission": "Commission EvenTIC",
+          "orders": "Commandes payées",
+          "tickets": "Billets vendus",
+          "change": "{value} % vs période précédente",
+          "noPrev": "Pas de période précédente"
+        },
+        "trend": {
+          "title": "Évolution",
+          "gross": "Ventes",
+          "commission": "Commission",
+          "orders": "{count, plural, =0 {aucune commande} one {# commande} other {# commandes}}"
+        },
+        "platform": {
+          "title": "Plateforme",
+          "events": "Événements en ligne",
+          "organizers": "Organisateurs vérifiés",
+          "pending": "Organisateurs à valider",
+          "payouts": "{count, plural, =0 {Aucune demande de paiement} one {# demande de paiement à traiter} other {# demandes de paiement à traiter}}",
+          "balances": "Soldes des organisateurs",
+          "balancesHint": "Montant dû aux organisateurs",
+          "review": "Examiner"
+        },
+        "top": {
+          "events": "Meilleurs événements",
+          "organizers": "Meilleurs organisateurs",
+          "commission": "commission {amount}"
+        },
+        "providers": {
+          "title": "Par moyen de paiement",
+          "cash": "Espèces (guichet)"
+        },
+        "recent": {
+          "title": "Dernières commandes payées"
+        },
+        "channels": {
+          "online": "En ligne",
+          "pos": "Guichet"
+        },
+        "empty": "Aucune vente sur cette période."
+      },
+      "organizers": {
+        "meta": "Organisateurs",
+        "titleA": "Organisateurs et",
+        "titleB": "validation",
+        "sub": "Vérifiez les nouveaux organisateurs, suspendez ou rétablissez un compte et réglez la commission.",
+        "pendingBanner": "{count, plural, one {# organisateur attend votre validation.} other {# organisateurs attendent votre validation.}}",
+        "tabs": {
+          "all": "Tous",
+          "pending": "À valider",
+          "verified": "Vérifiés",
+          "suspended": "Suspendus"
+        },
+        "status": {
+          "pending": "À valider",
+          "verified": "Vérifié",
+          "suspended": "Suspendu"
+        },
+        "search": "Rechercher un nom, un e-mail, un téléphone…",
+        "empty": "Aucun organisateur ne correspond.",
+        "showing": "{from}–{to} sur {total}",
+        "cols": {
+          "events": "Événements publiés",
+          "sales": "Ventes",
+          "rate": "Commission"
+        },
+        "close": "Fermer",
+        "cancel": "Annuler",
+        "since": "Inscrit le {date}",
+        "suspendedFor": "Suspendu : {note}",
+        "fig": {
+          "sales": "Ventes",
+          "commission": "Commission",
+          "balance": "Solde",
+          "paidOut": "Déjà versé"
+        },
+        "payoutAccount": "Compte de paiement",
+        "noPayoutAccount": "Aucun compte de paiement renseigné.",
+        "rate": {
+          "title": "Commission de cet organisateur",
+          "hint": "Vide = taux de la plateforme ({rate} %).",
+          "save": "Enregistrer",
+          "reset": "Revenir au taux plateforme",
+          "future": "S'applique aux prochaines commandes seulement."
+        },
+        "eventsTitle": "{count, plural, one {# événement} other {# événements}} (10 derniers)",
+        "eventStatus": {
+          "draft": "Brouillon",
+          "published": "Publié",
+          "ended": "Terminé",
+          "cancelled": "Annulé"
+        },
+        "historyTitle": "Historique",
+        "actions": {
+          "verified": "Vérifié",
+          "suspended": "Suspendu",
+          "restored": "Rétabli",
+          "commission": "Commission modifiée"
+        },
+        "actionsBtn": {
+          "verify": "Vérifier l'organisateur",
+          "suspend": "Suspendre",
+          "restore": "Rétablir"
+        },
+        "suspend": {
+          "reason": "Motif de la suspension",
+          "placeholder": "Ex. : documents manquants, plainte de clients…",
+          "effect": "Ses événements disparaissent du site et ne sont plus vendus en ligne. Les billets déjà vendus restent valides.",
+          "confirm": "Suspendre le compte"
+        }
+      },
+      "payouts": {
+        "meta": "Paiements organisateurs",
+        "titleA": "Validation des",
+        "titleB": "paiements",
+        "sub": "Approuvez les demandes des organisateurs, faites le virement puis enregistrez-le.",
+        "stats": {
+          "requested": "{count, plural, =0 {Aucune demande en attente} one {# demande en attente} other {# demandes en attente}}",
+          "approved": "{count, plural, =0 {Aucun virement à faire} one {# virement à faire} other {# virements à faire}}",
+          "month": "Versé ce mois-ci",
+          "paid": "{count, plural, =0 {Total versé} one {Total versé (# paiement)} other {Total versé (# paiements)}}"
+        },
+        "tabs": {
+          "requested": "En attente",
+          "approved": "À virer",
+          "paid": "Versés",
+          "rejected": "Refusés",
+          "all": "Tous"
+        },
+        "status": {
+          "requested": "En attente",
+          "approved": "À virer",
+          "paid": "Versé",
+          "rejected": "Refusé",
+          "cancelled": "Annulé par l'organisateur"
+        },
+        "empty": {
+          "requested": "Aucune demande en attente.",
+          "approved": "Aucun virement à faire.",
+          "paid": "Aucun paiement versé.",
+          "rejected": "Aucune demande refusée.",
+          "all": "Aucune demande de paiement."
+        },
+        "search": "Rechercher une référence, un organisateur, un numéro…",
+        "showing": "{from}–{to} sur {total}",
+        "requestedOn": "demandé le {date}",
+        "balance": "Solde : {amount}",
+        "close": "Fermer",
+        "cancel": "Annuler",
+        "act": {
+          "approve": "Approuver",
+          "pay": "Enregistrer le virement",
+          "reject": "Refuser"
+        },
+        "dialog": {
+          "organizer": "Organisateur",
+          "amount": "Montant",
+          "method": "Moyen",
+          "account": "Numéro / compte",
+          "holder": "Titulaire",
+          "balance": "Solde actuel",
+          "copy": "Copier le numéro",
+          "overBalance": "Le montant dépasse le solde actuel de l'organisateur.",
+          "ref": "Référence du virement",
+          "refPlaceholder": "Ex. : identifiant de transaction Wave",
+          "note": "Remarque (facultatif)",
+          "reason": "Motif du refus (visible par l'organisateur)",
+          "reasonPlaceholder": "Ex. : numéro de compte à vérifier",
+          "approve": {
+            "title": "Approuver la demande",
+            "text": "Vous confirmez que la demande est correcte. Vous enregistrerez le virement une fois fait.",
+            "go": "Approuver"
+          },
+          "pay": {
+            "title": "Enregistrer le virement",
+            "text": "Faites le virement vers le compte ci-dessous, puis saisissez sa référence. Le solde de l'organisateur sera diminué.",
+            "go": "Confirmer le virement"
+          },
+          "reject": {
+            "title": "Refuser la demande",
+            "text": "Le montant redevient disponible pour l'organisateur.",
+            "go": "Refuser la demande"
+          }
+        },
+        "tips": {
+          "title": "Bonnes pratiques",
+          "a": "Vérifiez que le nom du titulaire correspond à l'organisateur.",
+          "b": "Enregistrez le virement seulement après confirmation de l'opérateur.",
+          "c": "Gardez la référence de transaction : elle est affichée à l'organisateur."
+        }
       }
     }
   },

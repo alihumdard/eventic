@@ -16,7 +16,7 @@ import { Dialog, FIELD, Stat, Tips, dateTime } from "../list-ui";
 const METHODS = ["wave", "airtel", "nita", "amana", "bank"] as const;
 type Method = (typeof METHODS)[number];
 type PayoutStatus = "requested" | "approved" | "paid" | "rejected" | "cancelled";
-type Payout = { reference: string; amount: number; method: Method; account: string; status: PayoutStatus; requested_at: string; paid_at: string | null; transaction_ref: string | null };
+type Payout = { reference: string; amount: number; method: Method; account: string; status: PayoutStatus; requested_at: string; paid_at: string | null; transaction_ref: string | null; reason?: string | null };
 type EventRow = { id: number; title: string; category: string; poster_url: string | null; starts_at: string | null; status: string; capacity: number; sold: number; gross: number; commission: number; net: number };
 type Data = {
   summary: { sales: number; commission: number; earnings: number; paid_out: number; pending: number; balance: number; available: number };
@@ -375,6 +375,8 @@ function PayoutsBody() {
                     <p className="truncate text-xs text-ink-500">
                       {p.reference} · {t(`methods.${p.method}`)} {p.account} · {d.date} {d.time}
                     </p>
+                    {p.status === "rejected" && p.reason && <p className="mt-0.5 text-xs text-red-700">{t("history.reason", { reason: p.reason })}</p>}
+                    {p.status === "paid" && p.transaction_ref && <p className="mt-0.5 text-xs text-emerald-700">{t("history.transfer", { ref: p.transaction_ref })}</p>}
                   </div>
                   <Pill cls={PAYOUT_STYLE[p.status]}>{t(`status.${p.status}`)}</Pill>
                   {p.status === "requested" && (

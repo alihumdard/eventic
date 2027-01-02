@@ -817,7 +817,9 @@
       "groups": {
         "manage": "Manage",
         "finance": "Finance",
-        "account": "Account"
+        "account": "Account",
+        "platform": "Platform",
+        "operations": "Operations"
       },
       "support": "Help & support",
       "eventsGroup": "Events",
@@ -825,7 +827,9 @@
       "staff": "My staff",
       "pos": "Box office (POS)",
       "posClose": "Close the till",
-      "scan": "Ticket check"
+      "scan": "Ticket check",
+      "adminOrganizers": "Organizers",
+      "adminPayouts": "Organizer payouts"
     },
     "role": {
       "organizer": "Organizer",
@@ -1590,7 +1594,9 @@
       "history": {
         "title": "Payout history",
         "empty": "No payout requests yet.",
-        "cancel": "Cancel request"
+        "cancel": "Cancel request",
+        "reason": "Reason: {reason}",
+        "transfer": "Transfer: {ref}"
       },
       "status": {
         "requested": "Pending",
@@ -2153,6 +2159,212 @@
         "b": "Download the offline list before doors open.",
         "c": "When in doubt, type the code by hand.",
         "d": "Check the ticket type (VIP, etc.) before letting people in."
+      }
+    },
+    "admin": {
+      "home": {
+        "meta": "Administration",
+        "titleA": "Platform",
+        "titleB": "dashboard",
+        "sub": "Sales, commission and activity across the whole EvenTIC platform.",
+        "period": "Period",
+        "periods": {
+          "7": "7 d",
+          "30": "30 d",
+          "90": "90 d",
+          "365": "12 mo"
+        },
+        "kpi": {
+          "gross": "Ticket sales",
+          "commission": "EvenTIC commission",
+          "orders": "Paid orders",
+          "tickets": "Tickets sold",
+          "change": "{value}% vs previous period",
+          "noPrev": "No previous period"
+        },
+        "trend": {
+          "title": "Trend",
+          "gross": "Sales",
+          "commission": "Commission",
+          "orders": "{count, plural, =0 {no orders} one {# order} other {# orders}}"
+        },
+        "platform": {
+          "title": "Platform",
+          "events": "Events online",
+          "organizers": "Verified organizers",
+          "pending": "Organizers to review",
+          "payouts": "{count, plural, =0 {No payout requests} one {# payout request to handle} other {# payout requests to handle}}",
+          "balances": "Organizer balances",
+          "balancesHint": "Amount owed to organizers",
+          "review": "Review"
+        },
+        "top": {
+          "events": "Top events",
+          "organizers": "Top organizers",
+          "commission": "commission {amount}"
+        },
+        "providers": {
+          "title": "By payment method",
+          "cash": "Cash (box office)"
+        },
+        "recent": {
+          "title": "Latest paid orders"
+        },
+        "channels": {
+          "online": "Online",
+          "pos": "Box office"
+        },
+        "empty": "No sales in this period."
+      },
+      "organizers": {
+        "meta": "Organizers",
+        "titleA": "Organizers and",
+        "titleB": "approval",
+        "sub": "Verify new organizers, suspend or restore an account and set the commission.",
+        "pendingBanner": "{count, plural, one {# organizer is waiting for your approval.} other {# organizers are waiting for your approval.}}",
+        "tabs": {
+          "all": "All",
+          "pending": "To review",
+          "verified": "Verified",
+          "suspended": "Suspended"
+        },
+        "status": {
+          "pending": "To review",
+          "verified": "Verified",
+          "suspended": "Suspended"
+        },
+        "search": "Search a name, email, phone…",
+        "empty": "No organizer matches.",
+        "showing": "{from}–{to} of {total}",
+        "cols": {
+          "events": "Published events",
+          "sales": "Sales",
+          "rate": "Commission"
+        },
+        "close": "Close",
+        "cancel": "Cancel",
+        "since": "Joined {date}",
+        "suspendedFor": "Suspended: {note}",
+        "fig": {
+          "sales": "Sales",
+          "commission": "Commission",
+          "balance": "Balance",
+          "paidOut": "Paid out"
+        },
+        "payoutAccount": "Payout account",
+        "noPayoutAccount": "No payout account yet.",
+        "rate": {
+          "title": "Commission for this organizer",
+          "hint": "Empty = platform rate ({rate}%).",
+          "save": "Save",
+          "reset": "Back to platform rate",
+          "future": "Applies to future orders only."
+        },
+        "eventsTitle": "{count, plural, one {# event} other {# events}} (latest 10)",
+        "eventStatus": {
+          "draft": "Draft",
+          "published": "Published",
+          "ended": "Ended",
+          "cancelled": "Cancelled"
+        },
+        "historyTitle": "History",
+        "actions": {
+          "verified": "Verified",
+          "suspended": "Suspended",
+          "restored": "Restored",
+          "commission": "Commission changed"
+        },
+        "actionsBtn": {
+          "verify": "Verify organizer",
+          "suspend": "Suspend",
+          "restore": "Restore"
+        },
+        "suspend": {
+          "reason": "Reason for suspension",
+          "placeholder": "E.g. missing documents, customer complaints…",
+          "effect": "Their events leave the website and stop selling online. Tickets already sold stay valid.",
+          "confirm": "Suspend the account"
+        }
+      },
+      "payouts": {
+        "meta": "Organizer payouts",
+        "titleA": "Payout",
+        "titleB": "approval",
+        "sub": "Approve organizer requests, make the transfer, then record it.",
+        "stats": {
+          "requested": "{count, plural, =0 {No pending requests} one {# pending request} other {# pending requests}}",
+          "approved": "{count, plural, =0 {No transfers to make} one {# transfer to make} other {# transfers to make}}",
+          "month": "Paid this month",
+          "paid": "{count, plural, =0 {Total paid} one {Total paid (# payout)} other {Total paid (# payouts)}}"
+        },
+        "tabs": {
+          "requested": "Pending",
+          "approved": "To transfer",
+          "paid": "Paid",
+          "rejected": "Rejected",
+          "all": "All"
+        },
+        "status": {
+          "requested": "Pending",
+          "approved": "To transfer",
+          "paid": "Paid",
+          "rejected": "Rejected",
+          "cancelled": "Cancelled by organizer"
+        },
+        "empty": {
+          "requested": "No pending requests.",
+          "approved": "No transfers to make.",
+          "paid": "No payouts paid.",
+          "rejected": "No rejected requests.",
+          "all": "No payout requests."
+        },
+        "search": "Search a reference, organizer, number…",
+        "showing": "{from}–{to} of {total}",
+        "requestedOn": "requested {date}",
+        "balance": "Balance: {amount}",
+        "close": "Close",
+        "cancel": "Cancel",
+        "act": {
+          "approve": "Approve",
+          "pay": "Record transfer",
+          "reject": "Reject"
+        },
+        "dialog": {
+          "organizer": "Organizer",
+          "amount": "Amount",
+          "method": "Method",
+          "account": "Number / account",
+          "holder": "Holder",
+          "balance": "Current balance",
+          "copy": "Copy the number",
+          "overBalance": "The amount is above the organizer's current balance.",
+          "ref": "Transfer reference",
+          "refPlaceholder": "E.g. Wave transaction ID",
+          "note": "Note (optional)",
+          "reason": "Reason (shown to the organizer)",
+          "reasonPlaceholder": "E.g. account number to check",
+          "approve": {
+            "title": "Approve the request",
+            "text": "You confirm the request is correct. You will record the transfer once it is made.",
+            "go": "Approve"
+          },
+          "pay": {
+            "title": "Record the transfer",
+            "text": "Send the money to the account below, then enter its reference. The organizer's balance will go down.",
+            "go": "Confirm transfer"
+          },
+          "reject": {
+            "title": "Reject the request",
+            "text": "The amount becomes available to the organizer again.",
+            "go": "Reject the request"
+          }
+        },
+        "tips": {
+          "title": "Good practice",
+          "a": "Check that the holder name matches the organizer.",
+          "b": "Record the transfer only once the operator has confirmed it.",
+          "c": "Keep the transaction reference: the organizer sees it."
+        }
       }
     }
   },

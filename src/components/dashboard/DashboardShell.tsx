@@ -31,6 +31,7 @@ import {
   ClipboardCheck,
   ScanLine,
   Store,
+  Building2,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
@@ -110,7 +111,26 @@ export function DashboardShell({
             },
             { items: [{ href: "/contact?subject=support#contact-form", label: t("nav.support"), icon: Headphones, exact: true }] },
           ]
-        : [
+        : user?.role === "super_admin"
+          ? [
+              { items: [{ href: "/admin", label: t("nav.dashboard"), icon: LayoutDashboard, exact: true }] },
+              {
+                label: t("nav.groups.platform"),
+                items: [
+                  { href: "/admin/organizers", label: t("nav.adminOrganizers"), icon: Building2 },
+                  { href: "/admin/payouts", label: t("nav.adminPayouts"), icon: Wallet },
+                ],
+              },
+              {
+                label: t("nav.groups.operations"),
+                items: [
+                  { href: "/pos", label: t("nav.pos"), icon: Store, exact: true },
+                  { href: "/scan", label: t("nav.scan"), icon: ScanLine, exact: true },
+                ],
+              },
+              { items: [{ href: "/contact?subject=support#contact-form", label: t("nav.support"), icon: Headphones, exact: true }] },
+            ]
+          : [
       { items: [{ href: "/organizer", label: t("nav.dashboard"), icon: LayoutDashboard, exact: true }] },
       {
         label: t("nav.groups.manage"),
