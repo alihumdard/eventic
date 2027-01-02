@@ -30,6 +30,9 @@ const PILL: Record<string, string> = {
   approved: "bg-sky-50 text-sky-700 ring-sky-200",
   suspended: "bg-red-50 text-red-700 ring-red-200",
   rejected: "bg-red-50 text-red-700 ring-red-200",
+  published: "bg-emerald-50 text-emerald-700 ring-emerald-200",
+  draft: "bg-amber-50 text-amber-700 ring-amber-200",
+  ended: "bg-ink-100 text-ink-600 ring-ink-200",
   cancelled: "bg-ink-100 text-ink-600 ring-ink-200",
 };
 

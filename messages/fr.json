@@ -843,7 +843,8 @@
       "scan": "Contrôle des billets",
       "adminOrganizers": "Organisateurs",
       "adminPayouts": "Paiements organisateurs",
-      "adminSettings": "Réglages"
+      "adminSettings": "Réglages",
+      "adminEvents": "Événements"
     },
     "role": {
       "organizer": "Organisateur",
@@ -2489,6 +2490,62 @@
           "videoHint": "YouTube, Vimeo ou un fichier .mp4.",
           "save": "Enregistrer"
         }
+      },
+      "events": {
+        "meta": "Événements",
+        "titleA": "Tous les",
+        "titleB": "événements",
+        "sub": "Les événements de tous les organisateurs, leurs ventes, et les remboursements des événements annulés.",
+        "refundsBanner": "{count, plural, one {# commande d'un événement annulé reste à rembourser.} other {# commandes d'événements annulés restent à rembourser.}}",
+        "tabs": {
+          "all": "Tous",
+          "upcoming": "À venir",
+          "draft": "Brouillons",
+          "past": "Terminés",
+          "cancelled": "Annulés"
+        },
+        "search": "Rechercher un événement, un lieu, un organisateur",
+        "empty": "Aucun événement ici.",
+        "showing": "{from}–{to} sur {total}",
+        "cols": {
+          "sold": "Billets",
+          "sales": "Ventes",
+          "commission": "Commission"
+        },
+        "status": {
+          "published": "Publié",
+          "draft": "Brouillon",
+          "ended": "Terminé",
+          "cancelled": "Annulé"
+        },
+        "close": "Fermer",
+        "cancelledBy": "Annulé par {by} le {date}",
+        "fig": {
+          "sold": "Billets vendus",
+          "sales": "Ventes",
+          "commission": "Commission",
+          "checkedIn": "Entrées validées"
+        },
+        "channels": "En ligne : {online} ({onlineOrders} commandes) · Guichet : {pos} ({posOrders} commandes)",
+        "cat": {
+          "name": "Catégorie",
+          "price": "Prix",
+          "sold": "Vendus"
+        },
+        "refunds": {
+          "title": "Remboursements : {due} à faire sur {total}",
+          "hint": "Renvoyez l'argent à l'acheteur par le même moyen, puis notez la référence du transfert.",
+          "cash": "Espèces (guichet)",
+          "mark": "Marquer remboursé",
+          "ref": "Référence du transfert",
+          "refPlaceholder": "Référence du transfert (ex. WV-123456)",
+          "save": "Enregistrer",
+          "back": "Retour",
+          "done": "Remboursé",
+          "doneWith": "Référence {ref} · {date}"
+        },
+        "view": "Voir la page",
+        "cancel": "Annuler l'événement"
       }
     }
   },

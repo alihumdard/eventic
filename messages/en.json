@@ -843,7 +843,8 @@
       "scan": "Ticket check",
       "adminOrganizers": "Organizers",
       "adminPayouts": "Organizer payouts",
-      "adminSettings": "Settings"
+      "adminSettings": "Settings",
+      "adminEvents": "Events"
     },
     "role": {
       "organizer": "Organizer",
@@ -2489,6 +2490,62 @@
           "videoHint": "YouTube, Vimeo or an .mp4 file.",
           "save": "Save"
         }
+      },
+      "events": {
+        "meta": "Events",
+        "titleA": "All",
+        "titleB": "events",
+        "sub": "Every organizer's events, their sales, and the refunds of cancelled events.",
+        "refundsBanner": "{count, plural, one {# order of a cancelled event still has to be refunded.} other {# orders of cancelled events still have to be refunded.}}",
+        "tabs": {
+          "all": "All",
+          "upcoming": "Upcoming",
+          "draft": "Drafts",
+          "past": "Ended",
+          "cancelled": "Cancelled"
+        },
+        "search": "Search an event, a venue, an organizer",
+        "empty": "No events here.",
+        "showing": "{from}–{to} of {total}",
+        "cols": {
+          "sold": "Tickets",
+          "sales": "Sales",
+          "commission": "Commission"
+        },
+        "status": {
+          "published": "Published",
+          "draft": "Draft",
+          "ended": "Ended",
+          "cancelled": "Cancelled"
+        },
+        "close": "Close",
+        "cancelledBy": "Cancelled by {by} on {date}",
+        "fig": {
+          "sold": "Tickets sold",
+          "sales": "Sales",
+          "commission": "Commission",
+          "checkedIn": "Checked in"
+        },
+        "channels": "Online: {online} ({onlineOrders} orders) · Box office: {pos} ({posOrders} orders)",
+        "cat": {
+          "name": "Category",
+          "price": "Price",
+          "sold": "Sold"
+        },
+        "refunds": {
+          "title": "Refunds: {due} to do out of {total}",
+          "hint": "Send the money back to the buyer the same way, then write down the transfer reference.",
+          "cash": "Cash (box office)",
+          "mark": "Mark refunded",
+          "ref": "Transfer reference",
+          "refPlaceholder": "Transfer reference (e.g. WV-123456)",
+          "save": "Save",
+          "back": "Back",
+          "done": "Refunded",
+          "doneWith": "Reference {ref} · {date}"
+        },
+        "view": "View the page",
+        "cancel": "Cancel the event"
       }
     }
   },
